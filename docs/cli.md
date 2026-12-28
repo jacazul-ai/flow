@@ -304,6 +304,9 @@ metadata collections. Native initiative and task titles are required and may
 contain at most 120 Unicode characters. Titles longer than 79 characters are
 accepted with a warning; titles over 120 characters fail with an `ACTION:`
 prompt telling the operator to move context into the open description.
+`rename` applies the same limit and warning to the new initiative name,
+leaves the name unchanged on rejection, and can repair an existing over-limit
+name by giving it a valid replacement.
 
 Legacy migration extracts a leading `[MODE]` before validation. A migrated title
 longer than 120 characters keeps its complete cleaned source in metadata,

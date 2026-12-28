@@ -124,6 +124,9 @@ func (s *Store) RenameInitiative(ctx context.Context, projectID string, oldName 
 	if projectID == "" || oldName == "" || newName == "" {
 		return errors.New("project ID and initiative names are required")
 	}
+	if err := task.ValidateTitle(newName); err != nil {
+		return fmt.Errorf("initiative %q: %w", newName, err)
+	}
 	initiative, err := s.FindInitiative(ctx, projectID, oldName)
 	if err != nil {
 		return err

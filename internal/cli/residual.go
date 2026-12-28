@@ -100,6 +100,9 @@ func (cmd *RenameCommand) Execute(args []string) error {
 	if err := store.ClearCache(cmd.appOpts.Context(), cmd.appOpts.ProjectID, cmd.appOpts.SessionID, ""); err != nil {
 		return err
 	}
+	if task.TitleNeedsWarning(strings.TrimSpace(args[1])) {
+		fmt.Fprintf(cmd.appOpts.Out(), "WARNING: initiative title exceeds %d characters\n", task.TitleWarningLength)
+	}
 	fmt.Fprintf(cmd.appOpts.Out(), "Renamed initiative %s to %s\n", args[0], args[1])
 	return nil
 }

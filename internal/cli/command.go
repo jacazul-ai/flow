@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/jacazul-ai/flow/internal/config"
+	"github.com/jacazul-ai/flow/internal/task"
 )
 
 // HelpCommand renders agent-facing workflow guidance.
@@ -733,9 +734,12 @@ var helpEntries = []helpEntry{
 		summary:   "Rename an initiative",
 		usage:     "jczl-flow rename <old-name> <new-name>",
 		role:      "Use this to rename an initiative while preserving its task identities.",
-		effects:   []string{"Updates the initiative name and keeps task, focus, and ticket relationships intact."},
-		examples:  []string{"jczl-flow rename old-plan new-plan"},
-		next:      "Run 'jczl-flow status <new-name>' to verify the rename.",
+		effects: []string{
+			"Updates the initiative name and keeps task, focus, and ticket relationships intact.",
+			fmt.Sprintf("Warns for a new name longer than %d Unicode characters; rejects one longer than %d without renaming.", task.TitleWarningLength, task.TitleMaxLength),
+		},
+		examples: []string{"jczl-flow rename old-plan new-plan"},
+		next:     "Run 'jczl-flow status <new-name>' to verify the rename.",
 	},
 	{
 		name:      "urgent",

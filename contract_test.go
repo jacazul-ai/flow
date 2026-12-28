@@ -1238,3 +1238,85 @@ func TestNoteInvalidatesFocusedStatusCache(t *testing.T) {
 		t.Fatalf("status after note = %q, err %v; want refreshed context", output, err)
 	}
 }
+
+func TestRenameInitiativeTitleLimits(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		length      int
+		wantWarning bool
+		wantError   bool
+	}{
+		{"short", 79, false, false},
+		{"warning start", 80, true, false},
+		{"maximum", 120, true, false},
+		{"over maximum", 121, false, true},
+		{"owner reproduction", 200, false, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			harness := testharness.NewHarness(t, "project", "session")
+			if output, err := runFlow(t, harness, "plan", "original", "Existing task"); err != nil {
+				t.Fatalf("create plan: %v\n%s", err, output)
+			}
+			// Use multibyte runes: the limit is Unicode characters, not bytes.
+			newName := strings.Repeat("é", tc.length)
+			output, err := runFlow(t, harness, "rename", "original", newName)
+			if tc.wantError {
+				if err == nil || !strings.Contains(output, "title exceeds 120 characters") ||
+					!strings.Contains(output, "ACTION: Move additional context into description") {
+					t.Fatalf("rename output = %q, err %v; want actionable rejection", output, err)
+				}
+				plans, planErr := runFlow(t, harness, "plans", "--format", "json", "--force")
+				if planErr != nil || !strings.Contains(plans, "original") || strings.Contains(plans, newName) {
+					t.Fatalf("rejected rename changed initiatives: %s, %v", plans, planErr)
+				}
+				if output, err := runFlow(t, harness, "plan", "original", "More work"); err != nil {
+					t.Fatalf("plan after rejected rename: %v\n%s", err, output)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatalf("rename valid title: %v\n%s", err, output)
+			}
+			const warning = "WARNING: initiative title exceeds 79 characters"
+			if got := strings.Contains(output, warning); got != tc.wantWarning {
+				t.Fatalf("rename warning = %v, want %v; output %q", got, tc.wantWarning, output)
+			}
+			status, err := runFlow(t, harness, "status", newName, "--force")
+			if err != nil || !strings.Contains(status, "Existing task") {
+				t.Fatalf("renamed initiative lost its task: %v\n%s", err, status)
+			}
+		})
+	}
+}
+
+func TestRenameInitiativeCanRepairExistingOverLimitName(t *testing.T) {
+	harness := testharness.NewHarness(t, "project", "session")
+	if output, err := runFlow(t, harness, "plan", "original", "Existing task"); err != nil {
+		t.Fatalf("create plan: %v\n%s", err, output)
+	}
+
+	// Simulate a database written by an earlier version of rename.
+	oldName := strings.Repeat("é", 121)
+	db, err := sql.Open("sqlite", harness.DatabasePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = db.Exec("UPDATE initiatives SET name = ? WHERE project_id = ? AND name = ?", oldName, harness.ProjectID, "original")
+	if closeErr := db.Close(); closeErr != nil {
+		t.Fatal(closeErr)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if output, err := runFlow(t, harness, "rename", oldName, "repaired"); err != nil {
+		t.Fatalf("repair old name: %v\n%s", err, output)
+	}
+	if output, err := runFlow(t, harness, "plan", "repaired", "More work"); err != nil {
+		t.Fatalf("plan after repair: %v\n%s", err, output)
+	}
+	status, err := runFlow(t, harness, "status", "repaired", "--force")
+	if err != nil || !strings.Contains(status, "Existing task") || !strings.Contains(status, "More work") {
+		t.Fatalf("repaired initiative lost its tasks: %v\n%s", err, status)
+	}
+}

@@ -84,7 +84,8 @@ The tests verify that:
 - every hub link resolves and every reference is routed from the hub;
 - every visible command appears in its topic's reference and in the index;
 - every mode, annotation kind and alias, title limit, due form, and runtime
-  name appears in the reference that owns it;
+  name appears in the reference that owns it; the initiatives reference
+  explains the title limits shared by `plan` and `rename`;
 - no file exposes `jczl-flow`, `TODO`, or template syntax;
 - schema upgrades are silent when unnecessary, announced before automatic
   application when pending, and rejected when the database is newer;

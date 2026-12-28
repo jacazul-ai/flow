@@ -215,6 +215,9 @@ jczl-flow outcome <first-uuid> "Schema defined"
 jczl-flow done <first-uuid>
 ```
 
+Initiative names in `plan` and `rename` are limited to 120 Unicode characters;
+names longer than 79 characters produce a warning.
+
 `done` requires an `OUTCOME` and reports the next task released by the chain.
 Use `jczl-flow help <command>` for prerequisites, side effects, recovery actions,
 and the next valid command.

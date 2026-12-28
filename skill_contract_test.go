@@ -95,6 +95,9 @@ func TestSkillOutWritesLinkedTree(t *testing.T) {
 	if !strings.Contains(tree["references/tasks.md"], "Outputs show the mode beside the task: `[DESIGN] Close the contract`") {
 		t.Fatalf("tasks skill missing the task title format:\n%s", tree["references/tasks.md"])
 	}
+	if got := strings.Join(strings.Fields(tree["references/initiatives.md"]), " "); !strings.Contains(got, "warns for names longer than 79 Unicode characters and rejects names longer than 120 without renaming") {
+		t.Fatalf("initiatives skill missing rename title limits:\n%s", tree["references/initiatives.md"])
+	}
 	for _, expected := range []string{
 		"only plans with open tasks, the 15 most urgent open tasks",
 		"3 most recently closed plans",
