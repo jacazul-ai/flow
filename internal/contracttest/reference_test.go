@@ -46,10 +46,13 @@ func TestTaskReferencesStayInsideTheProject(t *testing.T) {
 	before := pinnedTasks(t, alpha, "shared")
 	history := mustFlow(t, alpha, "history", "task", alphaID)
 
-	for _, args := range taskReferenceCommands(alphaID, betaID) {
-		code, stdout, stderr := run(t, context.Background(), flowEnv(beta), args...)
-		if code == 0 || !strings.Contains(stderr, "not found") || !strings.Contains(stderr, "ACTION:") {
-			t.Errorf("beta %v = code %d, stdout %q, stderr %q; want an actionable not found", args, code, stdout, stderr)
+	// A full ID is refused like a short one: knowing it gives no access.
+	for _, reference := range []string{alphaID, before[0].ID} {
+		for _, args := range taskReferenceCommands(reference, betaID) {
+			code, stdout, stderr := run(t, context.Background(), flowEnv(beta), args...)
+			if code == 0 || !strings.Contains(stderr, "not found") || !strings.Contains(stderr, "ACTION:") {
+				t.Errorf("beta %v = code %d, stdout %q, stderr %q; want an actionable not found", args, code, stdout, stderr)
+			}
 		}
 	}
 	if after := pinnedTasks(t, alpha, "shared"); !slices.Equal(after, before) {

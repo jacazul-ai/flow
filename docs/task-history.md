@@ -66,7 +66,8 @@ jczl-flow history ini <initiative-reference>
 jczl-flow history plan <initiative-reference>
 ```
 
-Task references resolve full or unambiguous short UUIDs. Initiative references
+Task references resolve full UUIDs or unambiguous literal prefixes inside the
+selected project, even when projects share a database. Initiative references
 resolve an exact project-scoped name, a full ID, or an unambiguous ID prefix of
 at least eight characters. The `initiative`, `ini`, and `plan` forms are
 aliases with identical behavior. A bare `jczl-flow history <reference>` is
