@@ -122,7 +122,7 @@ func TestDryRunDoesNotRequireOrMutateAStore(t *testing.T) {
 	if err != nil {
 		t.Fatalf("dry-run import: %v", err)
 	}
-	if result.Created != 1 || result.Annotations != 0 {
+	if result.Created != 2 || result.Annotations != 0 {
 		t.Fatalf("dry-run result = %#v, want one planned task", result)
 	}
 }

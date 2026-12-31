@@ -298,6 +298,12 @@ Dry-run is the default and must not create or mutate the target database. It
 only renders the report and exit status. It must validate the same bundle and
 produce the same warnings/errors that apply would produce.
 
+The `Records:` line shows the counts of a first apply: `created` includes
+initiatives and tasks, and an annotation the source repeats counts once. The
+dry-run does not read the target, so for a database that already has records
+it still shows them as `created`, while apply reports them as `updated` and
+does not count annotations it already has.
+
 After reviewing the report, apply the exact same snapshot and target:
 
 ```bash

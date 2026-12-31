@@ -812,6 +812,7 @@ func commandSpecs() []CommandSpec {
 				"Preflights task, invokes it without a shell, and passes the explicit Taskwarrior data directory.",
 				"Applies only explicitly configured legacy annotation and mode mappings.",
 				"Maps initiatives, UUIDs, dependencies, metadata, annotations, focus, and sessions.",
+				"The dry-run reports the counts of a first apply; records the database already has are shown as created, and apply reports them as updated.",
 				"Persists apply-time migration issues for later inspection.",
 				"Never imports derived caches or calls a ticket broker.",
 			},

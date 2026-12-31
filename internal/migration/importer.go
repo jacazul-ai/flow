@@ -84,7 +84,9 @@ func NewImporter(store *sqlite.Store) *Importer {
 	return &Importer{store: store}
 }
 
-// DryRun validates a bundle and reports the changes without writing.
+// DryRun validates a bundle and reports, without writing, what a first apply
+// would count. It does not read the target, so records that already exist
+// there still show as created.
 func (i *Importer) DryRun(ctx context.Context, bundle task.ImportBundle) (task.ImportResult, error) {
 	if err := bundle.Validate(); err != nil {
 		return task.ImportResult{}, err
@@ -96,11 +98,17 @@ func (i *Importer) DryRun(ctx context.Context, bundle task.ImportBundle) (task.I
 	for _, imported := range bundle.Tasks {
 		tagCount += len(imported.Tags)
 	}
+	// The store keeps one copy of an annotation the source repeats.
+	annotations := make(map[task.ImportedAnnotation]struct{}, len(bundle.Annotations))
+	for _, annotation := range bundle.Annotations {
+		annotations[annotation] = struct{}{}
+	}
 	return task.ImportResult{
-		Created:      len(bundle.Tasks),
+		Created:      len(bundle.Initiatives) + len(bundle.Tasks),
 		Dependencies: len(bundle.Dependencies),
-		Annotations:  len(bundle.Annotations),
+		Annotations:  len(annotations),
 		Tags:         tagCount,
+		History:      len(bundle.History),
 		Issues:       len(bundle.Issues),
 	}, nil
 }

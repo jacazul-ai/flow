@@ -19,7 +19,7 @@ ERROR: task 22222222-2222-4222-8222-222222222222 dependency "missing": unresolve
 ERROR: task 33333333-3333-4333-8333-333333333333 dependencies: invalid dependency reference true
 WARNING: session global: task reference "nowhere" not found
 Migration dry-run: no changes written
-Records: created=7 updated=0 unchanged=0 dependencies=5 annotations=6 tags=3 history=0 issues=19
+Records: created=11 updated=0 unchanged=0 dependencies=5 annotations=5 tags=3 history=2 issues=19
 ERROR: migration completed with record errors
 ACTION: Review the ERROR entries and correct the source snapshot before rerunning
 == apply

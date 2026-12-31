@@ -72,8 +72,8 @@ cat "$TASK_EXPORT_FILE"
 	if !strings.Contains(string(args), "rc.data.location="+taskData) || !strings.Contains(string(args), "export") {
 		t.Fatalf("task arguments = %q, want explicit data location and export", args)
 	}
-	if !strings.Contains(stdout, "Records: created=1") {
-		t.Fatalf("stdout = %q, want one imported record", stdout)
+	if !strings.Contains(stdout, "Records: created=2 ") {
+		t.Fatalf("stdout = %q, want one imported task and its initiative", stdout)
 	}
 }
 
@@ -110,8 +110,8 @@ JSON
 	if code != 0 {
 		t.Fatalf("migration exit = %d, stdout=%q, stderr=%q; want explicit binary", code, stdout, stderr)
 	}
-	if !strings.Contains(stdout, "Records: created=1") {
-		t.Fatalf("stdout = %q, want one imported record", stdout)
+	if !strings.Contains(stdout, "Records: created=2 ") {
+		t.Fatalf("stdout = %q, want one imported task and its initiative", stdout)
 	}
 	if strings.Contains(stderr, "decoy task selected") {
 		t.Fatalf("stderr = %q, explicit binary fell back to PATH", stderr)
@@ -932,8 +932,8 @@ func TestMigrationCanonicalLauncherSnapshotPreservesShape(t *testing.T) {
 	if err != nil {
 		t.Fatalf("canonical dry-run: %v\n%s", err, output)
 	}
-	if !strings.Contains(output, "Records: created=1961") {
-		t.Fatalf("canonical dry-run = %q, want 1961 planned tasks", output)
+	if !strings.Contains(output, "Records: created=2186 ") {
+		t.Fatalf("canonical dry-run = %q, want 1961 tasks and 225 initiatives", output)
 	}
 	if _, err := os.Stat(harness.DatabasePath); !os.IsNotExist(err) {
 		t.Fatalf("canonical dry-run created target database: %v", err)
@@ -1197,6 +1197,31 @@ func TestMigrationDerivesInitiativeStatusAndOutcome(t *testing.T) {
 	for _, want := range []string{`description="Closed task" mode="" status="completed" outcome="first"`, `description="Done task" mode="" status="completed" outcome="field wins"`} {
 		if !strings.Contains(rows, want) {
 			t.Errorf("tasks = %s, want %s", rows, want)
+		}
+	}
+}
+
+// Operators decide on the dry-run, so it must announce what a first apply
+// does: initiatives and history count, and a repeated annotation does not.
+func TestMigrationDryRunCountsMatchFirstApply(t *testing.T) {
+	t.Parallel()
+
+	harness := testharness.NewHarness(t, "project-alpha", "session")
+	source := harness.WriteFile(t, "source.json", []byte(`[
+  {"uuid": "11111111-1111-4111-8111-111111111111", "project": "one", "description": "First", "status": "pending", "tags": ["a", "b"],
+   "annotations": [{"entry": "20200101T000000Z", "description": "NOTE: same"}, {"entry": "20200101T000000Z", "description": "NOTE: same"}],
+   "history": [{"source_event_id": "e1", "sequence": 1, "event_type": "create", "occurred_at": "20200101T000000Z"}]},
+  {"uuid": "22222222-2222-4222-8222-222222222222", "project": "two", "description": "Second", "status": "pending",
+   "depends": ["11111111-1111-4111-8111-111111111111"]}
+]`))
+	want := "Records: created=4 updated=0 unchanged=0 dependencies=1 annotations=1 tags=2 history=1 issues=0\n"
+	for _, mode := range []string{"--dry-run", "--apply"} {
+		output, err := runFlow(t, harness, "migrate", "taskwarrior", "--source", source, mode)
+		if err != nil {
+			t.Fatalf("migrate %s: %v\n%s", mode, err, output)
+		}
+		if !strings.Contains(output, want) {
+			t.Errorf("migrate %s = %q, want %q", mode, output, want)
 		}
 	}
 }

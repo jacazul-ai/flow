@@ -90,8 +90,8 @@ func TestMigrateAPIDryRunReportsWithoutCreatingDatabase(t *testing.T) {
 	if result.Applied {
 		t.Fatalf("dry-run result = %+v, want not applied", result)
 	}
-	if result.Records.Created != 1 || result.Records.Annotations != 1 || result.Records.Tags != 1 {
-		t.Fatalf("dry-run records = %+v, want one task, annotation, and tag", result.Records)
+	if result.Records.Created != 2 || result.Records.Annotations != 1 || result.Records.Tags != 1 {
+		t.Fatalf("dry-run records = %+v, want one initiative, task, annotation, and tag", result.Records)
 	}
 	assertNoDatabaseFiles(t, env.DatabasePath)
 }
