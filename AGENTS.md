@@ -208,6 +208,10 @@ Adopt the following composition style for `flow`:
   them through a small consumer-owned handoff: a command embeds `appContext`
   instead of copying its `SetAppOptions`. Never use package globals or hidden
   mutable configuration.
+- Put behavior that several commands share on `appContext`, as a short method
+  the command calls, instead of repeating a chain such as
+  `cmd.appOpts.<Option>.<Method>(...)` in each command. What only one command
+  needs stays in that command.
 - Keep the process boundary responsible for `os.Exit`, help rendering, version
   output, stderr formatting, and exit status. Command packages return errors
   and never terminate the process themselves.
