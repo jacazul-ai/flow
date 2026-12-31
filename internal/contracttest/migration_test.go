@@ -1225,3 +1225,33 @@ func TestMigrationDryRunCountsMatchFirstApply(t *testing.T) {
 		}
 	}
 }
+
+// status and ponder answer from a cache, so an import that left it alone would
+// hide the records it just changed.
+func TestMigrationApplyInvalidatesReportCache(t *testing.T) {
+	t.Parallel()
+
+	harness := testharness.NewHarness(t, "project-alpha", "session")
+	apply := func(title string) {
+		t.Helper()
+		source := harness.WriteFile(t, "source.json", fmt.Appendf(nil, `[
+  {"uuid": "11111111-1111-4111-8111-111111111111", "project": "parity", "description": %q, "status": "pending"}
+]`, title))
+		mustFlow(t, harness, "migrate", "taskwarrior", "--source", source, "--apply")
+	}
+
+	reports := []string{"status", "ponder"}
+	apply("Old title")
+	for _, report := range reports {
+		mustFlow(t, harness, report)
+		if output := mustFlow(t, harness, report); !strings.Contains(output, "[cached]") {
+			t.Fatalf("second %s = %q, want the cached signal before the import", report, output)
+		}
+	}
+	apply("New title")
+	for _, report := range reports {
+		if output := mustFlow(t, harness, report); !strings.Contains(output, "New title") {
+			t.Errorf("%s after import = %q, want the new title", report, output)
+		}
+	}
+}

@@ -10,7 +10,8 @@ import (
 	"github.com/jacazul-ai/flow/internal/task"
 )
 
-// ApplyImport validates a bundle and persists it in one transaction.
+// ApplyImport validates a bundle and persists it in one transaction. A bundle
+// is a complete snapshot: it cannot refer to a record only the database has.
 func (s *Store) ApplyImport(ctx context.Context, bundle task.ImportBundle) (task.ImportResult, error) {
 	if err := bundle.Validate(); err != nil {
 		return task.ImportResult{}, err
