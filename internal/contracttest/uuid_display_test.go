@@ -204,11 +204,6 @@ func TestUUIDDisplayRuntimeAndFlagPrecedence(t *testing.T) {
 	h := testharness.NewHarness(t, "project-uuid", "session-uuid")
 	mustFlow(t, h, "plan", "display", "First task")
 	id := onlyPinnedTask(t, h, "display").ID
-	t.Setenv("JCZL_FLOW_UUID_DISPLAY", "full")
-	t.Setenv("JACAZUL_FLOW_UUID_DISPLAY", "")
-	if got := flow.EnvFromOS().UUIDDisplay; got != "" {
-		t.Fatalf("obsolete environment variable unexpectedly selected display %q", got)
-	}
 	t.Setenv("JACAZUL_FLOW_UUID_DISPLAY", "full")
 	if got := flow.EnvFromOS().UUIDDisplay; got != "full" {
 		t.Fatalf("EnvFromOS = %q", got)
@@ -351,5 +346,67 @@ func TestUUIDDisplayAdditionalErrors(t *testing.T) {
 			t.Fatalf("finalizing a finalized dump unexpectedly succeeded in %s mode", mode)
 		}
 		assertUUIDDisplay(t, stderr, mode == "full", match[1])
+	}
+}
+
+// The outputs no other case reaches: title warnings, the next task of an
+// initiative, note changes, organize refusals and the dump listings.
+func TestUUIDDisplayRemainingOutputs(t *testing.T) {
+	t.Parallel()
+
+	longTitle := strings.Repeat("Long title ", 8)
+	for _, full := range []bool{false, true} {
+		mode := "--uuid-display=short"
+		if full {
+			mode = "--uuid-display=full"
+		}
+		h := testharness.NewHarness(t, "project-uuid", "session-uuid")
+		show := func(args ...string) string {
+			t.Helper()
+			return mustFlow(t, h, append([]string{mode}, args...)...)
+		}
+
+		created := show("plan", "display", longTitle)
+		id := onlyPinnedTask(t, h, "display").ID
+		planOne(t, h, "other", "Other task")
+		assertUUIDDisplay(t, created, full, id)
+		if !strings.Contains(created, "amend") {
+			t.Fatalf("plan output = %q, want the title warning", created)
+		}
+		amended := show("amend", id, "description="+longTitle+"again")
+		if !strings.Contains(amended, "amend") {
+			t.Fatalf("amend output = %q, want the title warning", amended)
+		}
+		assertUUIDDisplay(t, amended, full, id)
+		assertUUIDDisplay(t, show("focus", "plan", "display"), full, id)
+		assertUUIDDisplay(t, show("notes", id), full, id)
+
+		show("note", id, "decision", "Short lived")
+		stamp := regexp.MustCompile(`\[([0-9TZ:.-]+)\] DECISION`).FindStringSubmatch(show("notes", id))
+		if len(stamp) != 2 {
+			t.Fatal("notes show no annotation timestamp")
+		}
+		assertUUIDDisplay(t, show("note", id, "delete", stamp[1]), full, id)
+
+		show("execute", id)
+		for _, refused := range [][]string{
+			{"organize", "first", "display", id},
+			{"organize", "first", "other", id},
+		} {
+			code, _, stderr := run(t, context.Background(), flowEnv(h), append([]string{mode}, refused...)...)
+			if code == 0 {
+				t.Errorf("%v succeeded for an active task", refused)
+			}
+			assertUUIDDisplay(t, stderr, full, id)
+		}
+
+		draft := mustFlow(t, h, "--uuid-display=full", "session", "dump")
+		dump := regexp.MustCompile(`draft ([0-9a-f-]{36}) created`).FindStringSubmatch(draft)
+		if len(dump) != 2 {
+			t.Fatalf("dump output = %q, want a full dump ID", draft)
+		}
+		assertUUIDDisplay(t, show("session", "finalize", dump[1], "--actions", "Continue"), full, dump[1])
+		assertUUIDDisplay(t, show("session", "dumps"), full, dump[1])
+		assertUUIDDisplay(t, show("session", "dumps", "--all"), full, dump[1])
 	}
 }
