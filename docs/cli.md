@@ -210,9 +210,9 @@ SESSION    SCOPE   PLAN                TASK      AGE  STATUS  HANDOFF
 
 The current session is prefixed with `*`. `SCOPE` is `global` for a session in
 the project's shared focus and `ind` for one with its own focus (see "Smart
-focus" below). `PLAN` is the initiative name and `TASK` the focused task's
-task UUID of the focus the session reads (short by default), so a global session shows the
-global focus; missing anchors are shown as `-`. `STATUS` is `active` below two
+focus" below). `PLAN` is the initiative name and `TASK` the UUID of the task
+focused in the scope the session reads, so a global session shows the global
+focus; missing anchors are shown as `-`. `STATUS` is `active` below two
 hours, `idle` below eight hours, and `orphan` after eight hours. `HANDOFF` is
 the state of the session's handoff in its current scope: `pending` until
 `session ack` records the acknowledgement, then `acknowledged`; `-` when there
