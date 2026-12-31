@@ -577,8 +577,19 @@ jczl-flow next --format jsonl
 JACAZUL_FLOW_FORMAT=xml jczl-flow plans
 ```
 
-Use full UUIDs as identity. Text displays short UUIDs (the first eight characters) by default. The global option `--uuid-display=short|full` takes precedence over standalone `JACAZUL_FLOW_UUID_DISPLAY` or the embedding caller’s resolved `Env.UUIDDisplay`; unset selects short. A future configuration file can provide the runtime default (#18); no config file is loaded by this option. Invalid values fail with valid values and an ACTION hint. Full or unambiguous prefix references remain accepted regardless of display. Structured outputs keep full `id` and short `short_id` unchanged. New saved session dumps always contain full UUIDs in their task line and restore command; prior dumps are not rewritten. Switching UUID display refreshes cached text reports. The root help is a
-navigation map; command-specific help is the detailed operational contract.
+The full UUID is the identity of a task, and every command accepts it or an
+unambiguous prefix. Text output shows the short form, the first eight
+characters, unless `--uuid-display=full` asks for the full one. The option
+wins over `JACAZUL_FLOW_UUID_DISPLAY`, or over `Env.UUIDDisplay` when another
+program embeds flow. A value other than `short` or `full` is an error.
+
+The setting changes only what text output shows. Structured formats keep the
+full `id` and the short `short_id`, and a new session dump always stores the
+full task UUID, so its restore command cannot become ambiguous. A cached text
+report is rendered again after the setting changes.
+
+The root help is a navigation map; command-specific help is the detailed
+operational contract.
 
 ### Task titles
 

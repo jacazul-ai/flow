@@ -27,7 +27,8 @@ Handoffs live at two scopes:
 - `handoff <uuid> <message>` records a durable `HANDOFF` annotation on the
   target task and starts it when needed. Use it when another agent continues
   that task.
-- `session dump` creates an append-only draft for this session. Generated task references and restore commands always carry full UUIDs, independent of display settings. It contains
+- `session dump` creates an append-only draft for this session, with full task
+  UUIDs whatever the display setting is. It contains
   fixed `Focus`, `References`, `Actions`, and `Notes` sections.
 - `session finalize <dump-id> --actions <steps>` seals the draft as pending;
   `--references` and `--notes` carry agent-owned context, while `Actions` is

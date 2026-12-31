@@ -2,8 +2,11 @@
 
 Owner of: task specs, modes, readiness, and the task lifecycle.
 
-A task belongs to one initiative and keeps a full UUID as its identity. Text defaults to short UUIDs; use `--uuid-display=full` or `JACAZUL_FLOW_UUID_DISPLAY=full` for full display without changing reference resolution. Short
-UUIDs are presentation references and must be unambiguous. Never use a list position as a task reference: positions change as tasks are added, completed, or reordered. A reference only
+A task belongs to one initiative and keeps a full UUID as its identity. Text
+output shows short UUIDs; `--uuid-display=full` or
+`JACAZUL_FLOW_UUID_DISPLAY=full` shows full ones. Commands accept both, and a
+short UUID must be unambiguous. Never refer to a task by its number in a list:
+the numbers change when tasks are added, completed, or reordered. A reference only
 matches tasks of the selected project; there are no wildcards.
 
 ## Spec

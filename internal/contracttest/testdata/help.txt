@@ -87,7 +87,7 @@ GLOBAL OPTIONS
       --database-path= Project SQLite database path [$JACAZUL_FLOW_DATABASE_PATH]
       --session=       Workflow session identity [$JACAZUL_SESSION]
       --home=          Runtime home directory [$JACAZUL_HOME]
-      --uuid-display=   UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]
+      --uuid-display=  UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]
   -h, --help           Show this help message
 $ jczl-flow help help
 jczl-flow — local project workflow engine
@@ -178,7 +178,7 @@ GLOBAL OPTIONS
       --database-path= Project SQLite database path [$JACAZUL_FLOW_DATABASE_PATH]
       --session=       Workflow session identity [$JACAZUL_SESSION]
       --home=          Runtime home directory [$JACAZUL_HOME]
-      --uuid-display=   UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]
+      --uuid-display=  UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]
   -h, --help           Show this help message
 $ jczl-flow help skill
 jczl-flow skill — Render the canonical jacazul-flow agent skill

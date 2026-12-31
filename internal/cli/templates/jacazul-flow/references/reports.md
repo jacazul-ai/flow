@@ -29,7 +29,8 @@ formats a report accepts. Full UUIDs are the identity in structured output.
 
 ## Cache
 
-Reports cache their output per session. Changing between short and full UUID display refreshes text reports; structured reports retain their existing UUID fields. A `[cached]` signal means nothing
+Reports cache their output per session, and a text report is rendered again
+when `--uuid-display` changes. A `[cached]` signal means nothing
 changed since the last full report: reason from that report and do not
 reproduce it. Force a refresh only on an explicit request or a concrete
 reason to distrust the cache; `cache` inspects or clears it.

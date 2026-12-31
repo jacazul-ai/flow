@@ -119,7 +119,7 @@ func writeGlobalOptions(writer io.Writer) {
 	fmt.Fprintln(writer, "      --database-path= Project SQLite database path [$JACAZUL_FLOW_DATABASE_PATH]")
 	fmt.Fprintln(writer, "      --session=       Workflow session identity [$JACAZUL_SESSION]")
 	fmt.Fprintln(writer, "      --home=          Runtime home directory [$JACAZUL_HOME]")
-	fmt.Fprintln(writer, "      --uuid-display=   UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]")
+	fmt.Fprintln(writer, "      --uuid-display=  UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]")
 	fmt.Fprintln(writer, "  -h, --help           Show this help message")
 }
 
