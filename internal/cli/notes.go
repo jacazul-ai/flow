@@ -8,6 +8,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // NoteCommand adds or deletes structured task context.
@@ -34,7 +35,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 	kind := strings.TrimSpace(args[1])
 	if isAnnotationDelete(kind) {
 		if len(args) != 3 {
-			return fmt.Errorf("note delete requires one annotation timestamp\nACTION: Run 'jczl-flow notes %s' to list valid timestamps.", shortID(current.ID))
+			return fmt.Errorf("note delete requires one annotation timestamp\nACTION: Run 'jczl-flow notes %s' to list valid timestamps.", cmd.appOpts.DisplayMode.Format(current.ID))
 		}
 		if err := store.DeleteAnnotation(cmd.appOpts.Context(), current.ID, args[2]); err != nil {
 			return err
@@ -42,7 +43,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 		if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 			return err
 		}
-		fmt.Fprintf(cmd.appOpts.Out(), "Deleted annotation [%s] from task %s\n", args[2], shortID(current.ID))
+		fmt.Fprintf(cmd.appOpts.Out(), "Deleted annotation [%s] from task %s\n", args[2], cmd.appOpts.DisplayMode.Format(current.ID))
 		return nil
 	}
 
@@ -63,7 +64,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Added %s note to task %s\n", canonical, shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Added %s note to task %s\n", canonical, cmd.appOpts.DisplayMode.Format(current.ID))
 	return nil
 }
 
@@ -100,10 +101,10 @@ func (cmd *NotesCommand) Execute(args []string) error {
 		return writeReport(cmd.appOpts, format, report{command: "notes", records: contextRecords(current, annotations, nil)})
 	}
 	if len(annotations) == 0 {
-		fmt.Fprintf(cmd.appOpts.Out(), "No annotations on task %s.\n", shortID(current.ID))
+		fmt.Fprintf(cmd.appOpts.Out(), "No annotations on task %s.\n", cmd.appOpts.DisplayMode.Format(current.ID))
 		return nil
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "══ Notes for task %s ══\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "══ Notes for task %s ══\n", cmd.appOpts.DisplayMode.Format(current.ID))
 	for _, annotation := range annotations {
 		fmt.Fprintf(cmd.appOpts.Out(), "  [%s] %s: %s\n", annotation.CreatedAt, annotation.Kind, annotation.Body)
 	}
@@ -149,9 +150,9 @@ func (cmd *ContextCommand) Execute(args []string) error {
 	}
 
 	var output strings.Builder
-	fmt.Fprintf(&output, "CONTEXT FOR TASK %s: %s\n", shortID(current.ID), taskTitle(current))
+	fmt.Fprintf(&output, "CONTEXT FOR TASK %s: %s\n", cmd.appOpts.DisplayMode.Format(current.ID), taskTitle(current))
 	writeDirectContext(&output, direct)
-	writeInheritedContext(&output, inherited)
+	writeInheritedContext(&output, inherited, cmd.appOpts.DisplayMode)
 	if len(direct) == 0 && len(inherited) == 0 {
 		output.WriteString("No context recorded.\n")
 	}
@@ -203,14 +204,14 @@ func writeDirectContext(writer io.Writer, annotations []task.Annotation) {
 	}
 }
 
-func writeInheritedContext(writer io.Writer, entries []task.ContextEntry) {
+func writeInheritedContext(writer io.Writer, entries []task.ContextEntry, display uuiddisplay.Mode) {
 	if len(entries) == 0 {
 		return
 	}
 	fmt.Fprintln(writer, "══ INHERITED CONTEXT ══")
 	for _, entry := range entries {
 		title := taskTitle(task.Task{Description: entry.TaskDescription, Mode: entry.TaskMode})
-		fmt.Fprintf(writer, "Task (%s) [%s]:\n", shortID(entry.TaskID), title)
+		fmt.Fprintf(writer, "Task (%s) [%s]:\n", display.Format(entry.TaskID), title)
 		fmt.Fprintf(writer, "  - %s: %s\n", entry.Annotation.Kind, entry.Annotation.Body)
 	}
 }

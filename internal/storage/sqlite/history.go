@@ -29,7 +29,7 @@ func (s *Store) AppendHistoryEvent(ctx context.Context, event task.HistoryEvent)
 		if event.InitiativeID == "" {
 			event.InitiativeID = current.InitiativeID
 		} else if event.InitiativeID != current.InitiativeID {
-			return fmt.Errorf("history task %s crosses initiative boundary", current.ID[:8])
+			return fmt.Errorf("history task %s crosses initiative boundary", s.uuidDisplay.Format(current.ID))
 		}
 	} else if err := s.requireInitiativeID(ctx, event.InitiativeID); err != nil {
 		return err

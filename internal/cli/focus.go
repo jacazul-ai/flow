@@ -9,6 +9,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // FocusCommand groups focus navigation commands.
@@ -203,7 +204,7 @@ func (cmd *FocusShowCommand) Execute(args []string) error {
 	if err != nil {
 		return err
 	}
-	initiativeName := displayTaskID(state.InitiativeID)
+	initiativeName := displayTaskID(state.InitiativeID, cmd.appOpts.DisplayMode)
 	if state.InitiativeID != "" {
 		initiative, err := store.FindInitiativeByID(cmd.appOpts.Context(), cmd.appOpts.ProjectID, state.InitiativeID)
 		if err != nil {
@@ -214,7 +215,7 @@ func (cmd *FocusShowCommand) Execute(args []string) error {
 	if format != formatText {
 		return writeReport(cmd.appOpts, format, report{command: "focus", records: []record{focusRecord(state, initiativeName)}})
 	}
-	printFocus(cmd.appOpts.Out(), state, initiativeName)
+	printFocus(cmd.appOpts.Out(), state, initiativeName, cmd.appOpts.DisplayMode)
 	return nil
 }
 
@@ -294,7 +295,7 @@ func (cmd *FocusPlanCommand) execute(args []string, independent bool) error {
 		fmt.Fprintf(cmd.appOpts.Out(), "Focused initiative %s\n", initiative.Name)
 	}
 	if len(ready) > 0 {
-		fmt.Fprintf(cmd.appOpts.Out(), "Next task %s: %s\n", shortID(ready[0].ID), taskTitle(ready[0]))
+		fmt.Fprintf(cmd.appOpts.Out(), "Next task %s: %s\n", cmd.appOpts.DisplayMode.Format(ready[0].ID), taskTitle(ready[0]))
 	}
 	return nil
 }
@@ -343,7 +344,7 @@ func (cmd *FocusTaskCommand) execute(args []string, independent bool) error {
 	if err := clearFocusCaches(store, cmd.appOpts, scope, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Focused task %s: %s\n", shortID(current.ID), taskTitle(current))
+	fmt.Fprintf(cmd.appOpts.Out(), "Focused task %s: %s\n", cmd.appOpts.DisplayMode.Format(current.ID), taskTitle(current))
 	return nil
 }
 
@@ -395,7 +396,7 @@ func (cmd *FocusPopCommand) Execute(args []string) error {
 			return err
 		}
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Focus popped; current task: %s\n", displayTaskID(state.FocusedTaskID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Focus popped; current task: %s\n", displayTaskID(state.FocusedTaskID, cmd.appOpts.DisplayMode))
 	return nil
 }
 
@@ -511,21 +512,21 @@ func pushFocus(stack []task.FocusEntry, entry task.FocusEntry) []task.FocusEntry
 	return append([]task.FocusEntry{entry}, filtered...)
 }
 
-func printFocus(out io.Writer, state task.FocusState, initiativeName string) {
+func printFocus(out io.Writer, state task.FocusState, initiativeName string, display uuiddisplay.Mode) {
 	fmt.Fprintln(out, "FOCUS")
 	fmt.Fprintf(out, "Project: %s\n", state.ProjectID)
 	fmt.Fprintf(out, "Session: %s\n", state.SessionID)
 	fmt.Fprintf(out, "Initiative: %s\n", initiativeName)
-	fmt.Fprintf(out, "Task: %s\n", displayTaskID(state.FocusedTaskID))
+	fmt.Fprintf(out, "Task: %s\n", displayTaskID(state.FocusedTaskID, display))
 	fmt.Fprintln(out, "STACK:")
 	for _, entry := range state.TaskStack {
-		fmt.Fprintf(out, "- %s\n", shortID(entry.TaskID))
+		fmt.Fprintf(out, "- %s\n", display.Format(entry.TaskID))
 	}
 }
 
-func displayTaskID(id string) string {
+func displayTaskID(id string, display uuiddisplay.Mode) string {
 	if strings.TrimSpace(id) == "" {
 		return "none"
 	}
-	return shortID(id)
+	return display.Format(id)
 }

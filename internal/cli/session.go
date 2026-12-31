@@ -10,6 +10,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // SessionCommand groups native session lifecycle commands.
@@ -74,7 +75,7 @@ func (cmd *SessionListCommand) Execute(args []string) error {
 				{"task_id", session.FocusedTaskID},
 				{"initiative_id", session.InitiativeID},
 				{"plan", session.InitiativeName},
-				{"task", displaySessionTaskID(session.FocusedTaskID)},
+				{"task", displaySessionTaskID(session.FocusedTaskID, uuiddisplay.Short)},
 				{"updated_at", session.UpdatedAt},
 				{"age", age},
 				{"status", status},
@@ -100,7 +101,7 @@ func (cmd *SessionListCommand) Execute(args []string) error {
 			session.SessionID,
 			session.Scope,
 			displaySessionValue(session.InitiativeName),
-			displaySessionTaskID(session.FocusedTaskID),
+			displaySessionTaskID(session.FocusedTaskID, cmd.appOpts.DisplayMode),
 			age,
 			status,
 			displaySessionValue(session.Handoff),
@@ -159,7 +160,7 @@ func (cmd *SessionResumeCommand) Execute(args []string) error {
 		return nil
 	}
 	if found && latest.Status == task.SessionDumpDraft {
-		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before resuming.", shortSessionDumpID(latest.ID))
+		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before resuming.", cmd.appOpts.DisplayMode.Format(latest.ID))
 	}
 	return nil
 }
@@ -195,7 +196,7 @@ func (cmd *SessionAckCommand) Execute(args []string) error {
 		return err
 	}
 	if found && latest.Status == task.SessionDumpDraft {
-		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before acknowledging.", shortSessionDumpID(latest.ID))
+		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before acknowledging.", cmd.appOpts.DisplayMode.Format(latest.ID))
 	}
 	if found {
 		fmt.Fprintln(cmd.appOpts.Out(), "Session dump already acknowledged.")
@@ -251,7 +252,7 @@ func (cmd *SessionDumpCommand) Execute(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Session dump draft %s created for session %s.\n\n%s", shortSessionDumpID(dump.ID), cmd.appOpts.SessionID, content)
+	fmt.Fprintf(cmd.appOpts.Out(), "Session dump draft %s created for session %s.\n\n%s", cmd.appOpts.DisplayMode.Format(dump.ID), cmd.appOpts.SessionID, content)
 	return nil
 }
 
@@ -293,7 +294,7 @@ func (cmd *SessionFinalizeCommand) Execute(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Session dump %s finalized and pending acknowledgement.\n", shortSessionDumpID(finalized.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Session dump %s finalized and pending acknowledgement.\n", cmd.appOpts.DisplayMode.Format(finalized.ID))
 	return nil
 }
 
@@ -333,10 +334,10 @@ func (cmd *SessionDumpsCommand) Execute(args []string) error {
 	}
 	for _, dump := range dumps {
 		if cmd.All {
-			fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s %s %s\n", dump.CreatedAt, dump.SessionID, dump.Scope, displaySessionDumpStatus(dump.Status), shortSessionDumpID(dump.ID), dump.FocusSummary)
+			fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s %s %s\n", dump.CreatedAt, dump.SessionID, dump.Scope, displaySessionDumpStatus(dump.Status), cmd.appOpts.DisplayMode.Format(dump.ID), dump.FocusSummary)
 			continue
 		}
-		fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s\n", dump.CreatedAt, displaySessionDumpStatus(dump.Status), shortSessionDumpID(dump.ID), dump.FocusSummary)
+		fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s\n", dump.CreatedAt, displaySessionDumpStatus(dump.Status), cmd.appOpts.DisplayMode.Format(dump.ID), dump.FocusSummary)
 	}
 	return nil
 }
@@ -452,11 +453,11 @@ func displaySessionValue(value string) string {
 	return value
 }
 
-func displaySessionTaskID(id string) string {
+func displaySessionTaskID(id string, display uuiddisplay.Mode) string {
 	if strings.TrimSpace(id) == "" {
 		return "-"
 	}
-	return shortID(id)
+	return display.Format(id)
 }
 
 func sessionAge(updatedAt string, now time.Time) (string, string) {
@@ -500,7 +501,7 @@ func sessionFocusSummary(ctx context.Context, store *sqlite.Store, projectID str
 		if current.InitiativeName != "" {
 			return current.InitiativeName, nil
 		}
-		return shortSessionDumpID(focus.FocusedTaskID), nil
+		return focus.FocusedTaskID, nil
 	}
 	if focus.InitiativeID != "" {
 		initiative, err := store.FindInitiativeByID(ctx, projectID, focus.InitiativeID)
@@ -510,13 +511,6 @@ func sessionFocusSummary(ctx context.Context, store *sqlite.Store, projectID str
 		return initiative.Name, nil
 	}
 	return "no focus", nil
-}
-
-func shortSessionDumpID(id string) string {
-	if len(id) <= 8 {
-		return id
-	}
-	return id[:8]
 }
 
 func displaySessionDumpStatus(status task.SessionDumpStatus) string {
@@ -565,7 +559,7 @@ func renderSessionDump(ctx context.Context, store *sqlite.Store, opts *config.Ap
 		}
 		focusedTask = current
 		output.WriteString(fmt.Sprintf("**Plan:** `%s`\n", current.InitiativeName))
-		output.WriteString(fmt.Sprintf("**Task:** `%s` %s\n", shortID(current.ID), taskTitle(current)))
+		output.WriteString(fmt.Sprintf("**Task:** `%s` %s\n", current.ID, taskTitle(current)))
 	} else if focus.InitiativeID != "" {
 		initiative, err := store.FindInitiativeByID(ctx, opts.ProjectID, focus.InitiativeID)
 		if err != nil {
@@ -577,7 +571,7 @@ func renderSessionDump(ctx context.Context, store *sqlite.Store, opts *config.Ap
 	}
 	output.WriteString("\n**Restore focus:**\n\n")
 	if focus.FocusedTaskID != "" {
-		output.WriteString(fmt.Sprintf("jczl-flow focus task %s\n", shortID(focus.FocusedTaskID)))
+		output.WriteString(fmt.Sprintf("jczl-flow focus task %s\n", focus.FocusedTaskID))
 	} else if focus.InitiativeID != "" {
 		output.WriteString(fmt.Sprintf("jczl-flow focus plan %s\n", focus.InitiativeID))
 	} else {

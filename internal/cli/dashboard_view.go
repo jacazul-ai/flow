@@ -11,6 +11,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // The dashboard follows the reference tw-flow ponder: it is agent context,
@@ -74,11 +75,11 @@ func renderDashboard(ctx context.Context, store *sqlite.Store, opts *config.AppO
 	}
 	output.WriteString("\n")
 	if withSessionContext {
-		appendSessionContext(&output, focus, focusedName)
+		appendSessionContext(&output, focus, focusedName, opts.DisplayMode)
 	}
 	appendPulseSummary(&output, view)
 	appendTaskLandscape(&output, visible, view)
-	appendTacticalReadout(&output, view.visible, table)
+	appendTacticalReadout(&output, view.visible, table, opts.DisplayMode)
 	if err := appendRecentlyClosed(ctx, store, &output, summaries, tasks); err != nil {
 		return "", err
 	}
@@ -94,20 +95,20 @@ func hasOpenInitiative(summaries []task.InitiativeSummary) bool {
 	return false
 }
 
-func appendSessionContext(output *strings.Builder, focus task.FocusState, focusedName string) {
+func appendSessionContext(output *strings.Builder, focus task.FocusState, focusedName string, display uuiddisplay.Mode) {
 	if focusedName == "" {
 		focusedName = "None"
 	}
 	focusedTask := "None"
 	if focus.FocusedTaskID != "" {
-		focusedTask = shortID(focus.FocusedTaskID)
+		focusedTask = display.Format(focus.FocusedTaskID)
 	}
 	output.WriteString("SESSION CONTEXT:\n")
 	fmt.Fprintf(output, "  Focus: %s | Task: %s\n", focusedName, focusedTask)
 	if len(focus.TaskStack) > 0 {
 		track := make([]string, 0, len(focus.TaskStack))
 		for _, entry := range focus.TaskStack {
-			track = append(track, shortID(entry.TaskID))
+			track = append(track, display.Format(entry.TaskID))
 		}
 		fmt.Fprintf(output, "  Track: %s\n", strings.Join(track, " -> "))
 	}
@@ -209,7 +210,7 @@ func appendTaskLandscape(output *strings.Builder, visible []task.InitiativeSumma
 }
 
 // appendTacticalReadout lists the most urgent open tasks, active first.
-func appendTacticalReadout(output *strings.Builder, tasks []task.Task, table bool) {
+func appendTacticalReadout(output *strings.Builder, tasks []task.Task, table bool, display uuiddisplay.Mode) {
 	readout := make([]task.Task, 0, len(tasks))
 	for _, current := range tasks {
 		if isOpen(current) {
@@ -235,7 +236,7 @@ func appendTacticalReadout(output *strings.Builder, tasks []task.Task, table boo
 		if table {
 			format = "| %s | `%s` | %s | %s | %s | %s | %.1f |\n"
 		}
-		fmt.Fprintf(output, format, strings.ToUpper(string(current.Status)), shortID(current.ID), mode, current.InitiativeName, formatTaskTags(current.Tags), description, current.UrgencyScore)
+		fmt.Fprintf(output, format, strings.ToUpper(string(current.Status)), display.Format(current.ID), mode, current.InitiativeName, formatTaskTags(current.Tags), description, current.UrgencyScore)
 	}
 	output.WriteString("\n")
 }

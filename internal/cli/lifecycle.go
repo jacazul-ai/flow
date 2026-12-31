@@ -31,7 +31,7 @@ func (cmd *ExecuteCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Started task %s\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Started task %s\n", cmd.appOpts.DisplayMode.Format(current.ID))
 	return nil
 }
 
@@ -60,7 +60,7 @@ func (cmd *OutcomeCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Recorded outcome for task %s\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Recorded outcome for task %s\n", cmd.appOpts.DisplayMode.Format(current.ID))
 	return nil
 }
 
@@ -90,14 +90,14 @@ func (cmd *DoneCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Completed task %s\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Completed task %s\n", cmd.appOpts.DisplayMode.Format(current.ID))
 
 	ready, err := store.ReadyTasks(cmd.appOpts.Context(), cmd.appOpts.ProjectID, current.InitiativeName)
 	if err != nil {
 		return fmt.Errorf("find next ready tasks: %w", err)
 	}
 	for _, next := range ready {
-		fmt.Fprintf(cmd.appOpts.Out(), "Ready task %s: %s\n", shortID(next.ID), taskTitle(next))
+		fmt.Fprintf(cmd.appOpts.Out(), "Ready task %s: %s\n", cmd.appOpts.DisplayMode.Format(next.ID), taskTitle(next))
 	}
 	return nil
 }
@@ -128,7 +128,7 @@ func (cmd *ReopenCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Reopened task %s\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Reopened task %s\n", cmd.appOpts.DisplayMode.Format(current.ID))
 	return nil
 }
 
@@ -158,6 +158,6 @@ func (cmd *DiscardCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Discarded task %s\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Discarded task %s\n", cmd.appOpts.DisplayMode.Format(current.ID))
 	return nil
 }

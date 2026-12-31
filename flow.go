@@ -42,6 +42,9 @@ type Env struct {
 	// Format is the default format for report commands: text, json,
 	// jsonl or xml. Empty selects text. A command's --format flag wins.
 	Format string
+	// UUIDDisplay is the default text UUID display: short (default) or full.
+	// An explicit --uuid-display flag wins. Structured records are unchanged.
+	UUIDDisplay string
 	// Sources identifies where standalone runtime values came from.
 	Sources RuntimeSources
 }
@@ -103,6 +106,7 @@ func EnvFromOS() Env {
 		DatabasePath: databasePath,
 		Home:         home,
 		Format:       format,
+		UUIDDisplay:  os.Getenv(config.EnvUUIDDisplay),
 		Sources: RuntimeSources{
 			ProjectID:    projectSource,
 			SessionID:    sessionSource,
@@ -340,6 +344,7 @@ func appOptions(ctx context.Context, env Env, stdout io.Writer, stderr io.Writer
 			TaskBinary:     env.TaskBinary,
 			Home:           env.Home,
 			Format:         env.Format,
+			UUIDDisplay:    env.UUIDDisplay,
 			ProjectSource:  env.Sources.ProjectID,
 			SessionSource:  env.Sources.SessionID,
 			DatabaseSource: env.Sources.DatabasePath,

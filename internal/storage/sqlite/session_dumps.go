@@ -88,7 +88,7 @@ func (s *Store) FinalizeSessionDump(ctx context.Context, projectID string, sessi
 		return task.SessionDump{}, fmt.Errorf("session dump %q not found", dumpID)
 	}
 	if dump.Status != task.SessionDumpDraft {
-		return task.SessionDump{}, fmt.Errorf("session dump %s is not a draft", shortSessionDumpID(dump.ID))
+		return task.SessionDump{}, fmt.Errorf("session dump %s is not a draft", s.uuidDisplay.Format(dump.ID))
 	}
 	if strings.TrimSpace(content) == "" {
 		return task.SessionDump{}, errors.New("finalized session dump content is required")
@@ -412,11 +412,4 @@ func decodeSessionDump(encoding string, blob []byte) (string, error) {
 		return "", fmt.Errorf("read compressed payload: %w", err)
 	}
 	return string(plain), nil
-}
-
-func shortSessionDumpID(id string) string {
-	if len(id) <= 8 {
-		return id
-	}
-	return id[:8]
 }

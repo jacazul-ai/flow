@@ -33,6 +33,7 @@ The canonical names are:
 | Project | `--project` | `JACAZUL_PROJECT` | Canonical project resolution |
 | Home | `--home` | `JACAZUL_HOME` | `$HOME/.jacazul` |
 | Session | `--session` | `JACAZUL_SESSION` | `global` |
+| Text UUID display (#44) | `--uuid-display` | `JCZL_FLOW_UUID_DISPLAY` | `short` |
 
 The source precedence contract is:
 
@@ -50,7 +51,10 @@ explicit CLI parameter > environment variable > computed default
 For embedded callers, `flow.Run` never reads process environment. The caller
 supplies the resolved values through `flow.Env`; CLI parameters still override
 that injected runtime context. `flow.EnvFromOS` is the standalone boundary
-that reads the canonical environment variables and computes defaults.
+that reads the canonical environment variables and computes defaults. The
+UUID display option accepts only `short` or `full`; embedded callers supply
+the resolved default via `Env.UUIDDisplay`. The display preference does not
+change stored identities, structured reports, or saved dump references.
 
 ## Project resolution
 

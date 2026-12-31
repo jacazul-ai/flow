@@ -149,7 +149,7 @@ func commandSpecs() []CommandSpec {
 				"Creates one task per description; each task after the first depends on the previous task.",
 				"Creates the whole plan or nothing: one invalid task leaves no initiative or task behind.",
 				fmt.Sprintf("Warns when a task title or initiative name is over %d characters; rejects a new one over %d.", task.TitleWarningLength, task.TitleMaxLength),
-				"Prints short UUIDs for the created tasks; full UUIDs remain the persisted identity.",
+				"Prints short UUIDs by default (or full with --uuid-display=full); full UUIDs remain the persisted identity.",
 			},
 			Examples: []string{
 				"jczl-flow plan parity 'Define schema' 'Implement store' 'Add tests'",
@@ -218,7 +218,7 @@ func commandSpecs() []CommandSpec {
 			Effects: []string{
 				"Reads only the selected project's task state; another project's database is not queried.",
 				"An empty database returns a quiet 'No tasks found.' result.",
-				"Pending tasks are printed with short UUIDs and descriptions.",
+				"Pending tasks are printed with UUIDs (short by default) and descriptions.",
 			},
 			Examples:   []string{"jczl-flow status", "jczl-flow status parity"},
 			NextAction: "Choose the first ready task in the initiative chain; do not skip a blocking dependency.",
@@ -504,7 +504,7 @@ func commandSpecs() []CommandSpec {
 				"session list marks the current session and hides logically purged sessions; --all shows them as purged.",
 				"Handoff commands act on the session's handoff of its current scope, global or ind.",
 				"session resume and session ack expose the handoff lifecycle without replaying acknowledged notes.",
-				"session dump creates a draft; session finalize seals Actions, References, and Notes as a pending handoff.",
+				"session dump creates a draft with full task UUIDs for durable references; session finalize seals Actions, References, and Notes as a pending handoff.",
 				"session dumps lists the current session by default and includes all project history with --all.",
 				"session purge marks orphan sessions as purged, a state that hides them and refuses their writes; --hard --confirm permanently deletes already-purged history.",
 			},

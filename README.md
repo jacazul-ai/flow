@@ -259,6 +259,8 @@ the sessions share one focus. Handoffs stay per session and scope, and
 
 ## Structured reports
 
+Text shows short UUIDs by default. Use `--uuid-display=full` or set `JCZL_FLOW_UUID_DISPLAY=full` for full UUID display; the CLI option wins over the caller-resolved default. This only changes text identifiers, not task references, stored identity, or structured reports. New session dumps always preserve full task UUIDs.
+
 Report commands render `text` by default and accept `--format json`,
 `--format jsonl` or `--format xml` for a program or an agent that parses the
 result. `JACAZUL_FLOW_FORMAT` sets the default for standalone `jczl-flow`;

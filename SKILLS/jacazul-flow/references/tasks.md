@@ -2,7 +2,7 @@
 
 Owner of: task specs, modes, readiness, and the task lifecycle.
 
-A task belongs to one initiative and keeps a full UUID as its identity. Short
+A task belongs to one initiative and keeps a full UUID as its identity. Text defaults to short UUIDs; use `--uuid-display=full` or `JCZL_FLOW_UUID_DISPLAY=full` for full display without changing reference resolution. Short
 UUIDs are presentation references and must be unambiguous. A reference only
 matches tasks of the selected project; there are no wildcards.
 

@@ -26,7 +26,7 @@ func settleStore(opts *config.AppOptions) (*sqlite.Store, bool, error) {
 	store, err := sqlite.OpenWithMigrationNotice(opts.Context(), opts.DatabasePath, func(info sqlite.MigrationInfo) error {
 		_, err := fmt.Fprintf(opts.Err(), "Schema upgrade required: v%d -> v%d; applying embedded migrations.\n", info.PreviousVersion, info.CurrentVersion)
 		return err
-	})
+	}, opts.DisplayMode)
 	if err != nil {
 		return nil, moved, fmt.Errorf("open project database: %w", err)
 	}

@@ -8,6 +8,7 @@ import (
 
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // StatusCommand displays project task state.
@@ -49,13 +50,7 @@ func (cmd *StatusCommand) Execute(args []string) error {
 		return cmd.report(store, format, initiativeName, cacheKey)
 	}
 	if !cmd.Force && !cmd.PendingOnly {
-		_, found, err := store.GetCache(
-			cmd.appOpts.Context(),
-			cmd.appOpts.ProjectID,
-			cmd.appOpts.SessionID,
-			cacheKey,
-			time.Now().UTC(),
-		)
+		found, err := textReportCached(cmd.appOpts.Context(), store, cmd.appOpts, cacheKey)
 		if err != nil {
 			return err
 		}
@@ -75,21 +70,14 @@ func (cmd *StatusCommand) Execute(args []string) error {
 		return err
 	}
 	output, err := renderStatus(
-		cmd.appOpts.Context(), store, cmd.appOpts.ProjectID, tasks, allTasks, initiativeName, focus.FocusedTaskID, cmd.PendingOnly,
+		cmd.appOpts.Context(), store, cmd.appOpts.ProjectID, tasks, allTasks, initiativeName, focus.FocusedTaskID, cmd.PendingOnly, cmd.appOpts.DisplayMode,
 	)
 	if err != nil {
 		return err
 	}
 	fmt.Fprint(cmd.appOpts.Out(), output)
 	if !cmd.PendingOnly {
-		if err := store.SetCache(
-			cmd.appOpts.Context(),
-			cmd.appOpts.ProjectID,
-			cmd.appOpts.SessionID,
-			cacheKey,
-			output,
-			time.Now().UTC().Add(2*time.Minute),
-		); err != nil {
+		if err := storeTextReportCache(cmd.appOpts.Context(), store, cmd.appOpts, cacheKey, 2*time.Minute); err != nil {
 			return err
 		}
 	}
@@ -160,6 +148,7 @@ func renderStatus(
 	initiativeName string,
 	focusedTaskID string,
 	pendingOnly bool,
+	display uuiddisplay.Mode,
 ) (string, error) {
 	resolver := newTicketResolver(allTasks)
 	var output strings.Builder
@@ -173,7 +162,7 @@ func renderStatus(
 	}
 
 	if focusedTaskID != "" {
-		if err := appendFocusedContext(ctx, store, projectID, tasks, focusedTaskID, resolver, &output); err != nil {
+		if err := appendFocusedContext(ctx, store, projectID, tasks, focusedTaskID, resolver, &output, display); err != nil {
 			return "", err
 		}
 	}
@@ -194,7 +183,7 @@ func renderStatus(
 			if current.Status != task.Pending && current.Status != task.Active {
 				continue
 			}
-			line, err := formatStatusTask(resolver, current)
+			line, err := formatStatusTask(resolver, current, display)
 			if err != nil {
 				return "", err
 			}
@@ -207,7 +196,7 @@ func renderStatus(
 			if current.Status != task.Completed {
 				continue
 			}
-			line, err := formatStatusTask(resolver, current)
+			line, err := formatStatusTask(resolver, current, display)
 			if err != nil {
 				return "", err
 			}
@@ -220,12 +209,12 @@ func renderStatus(
 	return output.String(), nil
 }
 
-func formatStatusTask(resolver *ticketResolver, current task.Task) (string, error) {
+func formatStatusTask(resolver *ticketResolver, current task.Task, display uuiddisplay.Mode) (string, error) {
 	ticket, _, err := resolver.resolve(current)
 	if err != nil {
 		return "", err
 	}
-	line := fmt.Sprintf("- [%s]", shortID(current.ID))
+	line := fmt.Sprintf("- [%s]", display.Format(current.ID))
 	if ticket != "" {
 		line += " [" + ticket + "]"
 	}
@@ -243,6 +232,7 @@ func appendFocusedContext(
 	focusedTaskID string,
 	resolver *ticketResolver,
 	output *strings.Builder,
+	display uuiddisplay.Mode,
 ) error {
 	focused, err := store.FindTask(ctx, projectID, focusedTaskID)
 	if err != nil {
@@ -277,9 +267,9 @@ func appendFocusedContext(
 		if len(direct) == 0 && len(inherited) == 0 {
 			return nil
 		}
-		fmt.Fprintf(output, "FOCUS CONTEXT [%s]:\n", shortID(focused.ID))
+		fmt.Fprintf(output, "FOCUS CONTEXT [%s]:\n", display.Format(focused.ID))
 		writeDirectContext(output, direct)
-		writeInheritedContext(output, inherited)
+		writeInheritedContext(output, inherited, display)
 		return nil
 	}
 	return nil

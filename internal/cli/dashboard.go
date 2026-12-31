@@ -8,6 +8,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // PonderCommand renders the project-wide initiative dashboard.
@@ -131,7 +132,7 @@ func renderPlans(store *sqlite.Store, opts *config.AppOptions, all bool, closed 
 	cacheKey := plansCacheKey(all, closed, withBacklog)
 	ctx := opts.Context()
 	if !force {
-		_, found, err := store.GetCache(ctx, opts.ProjectID, opts.SessionID, cacheKey, time.Now().UTC())
+		found, err := textReportCached(ctx, store, opts, cacheKey)
 		if err != nil {
 			return err
 		}
@@ -144,9 +145,9 @@ func renderPlans(store *sqlite.Store, opts *config.AppOptions, all bool, closed 
 	if err != nil {
 		return err
 	}
-	output := renderPlanList(opts.ProjectID, summaries, all, closed)
+	output := renderPlanList(opts.ProjectID, summaries, all, closed, opts.DisplayMode)
 	fmt.Fprint(opts.Out(), output)
-	return store.SetCache(ctx, opts.ProjectID, opts.SessionID, cacheKey, output, time.Now().UTC().Add(5*time.Minute))
+	return storeTextReportCache(ctx, store, opts, cacheKey, 5*time.Minute)
 }
 
 func plansCacheKey(all bool, closed bool, withBacklog bool) string {
@@ -180,7 +181,7 @@ func plansSummaries(summaries []task.InitiativeSummary, all bool, closed bool) [
 	return shown
 }
 
-func renderPlanList(projectID string, summaries []task.InitiativeSummary, all bool, closed bool) string {
+func renderPlanList(projectID string, summaries []task.InitiativeSummary, all bool, closed bool, display uuiddisplay.Mode) string {
 	var output strings.Builder
 	fmt.Fprintf(&output, "PROJECT: %s\n", projectID)
 	shown := 0
@@ -192,7 +193,7 @@ func renderPlanList(projectID string, summaries []task.InitiativeSummary, all bo
 		fmt.Fprintf(&output, "- [%s] %s [id:%s] pending:%d active:%d completed:%d blocked:%d\n",
 			strings.ToUpper(string(summary.Initiative.Status)),
 			summary.Initiative.Name,
-			shortID(summary.Initiative.ID),
+			display.Format(summary.Initiative.ID),
 			summary.Pending,
 			summary.Active,
 			summary.Completed,
@@ -212,7 +213,7 @@ func renderPonder(store *sqlite.Store, opts *config.AppOptions, all bool, withBa
 	cacheKey := ponderCacheKey(all, withBacklog, table)
 	ctx := opts.Context()
 	if !force {
-		_, found, err := store.GetCache(ctx, opts.ProjectID, opts.SessionID, cacheKey, time.Now().UTC())
+		found, err := textReportCached(ctx, store, opts, cacheKey)
 		if err != nil {
 			return err
 		}
@@ -234,7 +235,7 @@ func renderPonder(store *sqlite.Store, opts *config.AppOptions, all bool, withBa
 		return err
 	}
 	fmt.Fprint(opts.Out(), output)
-	return store.SetCache(ctx, opts.ProjectID, opts.SessionID, cacheKey, output, time.Now().UTC().Add(10*time.Minute))
+	return storeTextReportCache(ctx, store, opts, cacheKey, 10*time.Minute)
 }
 
 func ponderCacheKey(all bool, withBacklog bool, table bool) string {

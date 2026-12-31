@@ -20,6 +20,7 @@ var launcherGuardedFlags = []string{
 	"session",
 	"task-binary",
 	"taskdata",
+	"uuid-display",
 }
 
 func TestValueTakingGlobalFlagsMatchTheLauncherGuard(t *testing.T) {

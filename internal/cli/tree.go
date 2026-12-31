@@ -52,7 +52,7 @@ func (cmd *TreeCommand) Execute(args []string) error {
 		if tags != "" {
 			tags += " "
 		}
-		fmt.Fprintf(cmd.appOpts.Out(), "[%s] %s %s%s\n", treeMarker(current, states), shortID(current.ID), tags, taskTitle(current))
+		fmt.Fprintf(cmd.appOpts.Out(), "[%s] %s %s%s\n", treeMarker(current, states), cmd.appOpts.DisplayMode.Format(current.ID), tags, taskTitle(current))
 	}
 	return nil
 }

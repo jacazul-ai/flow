@@ -36,6 +36,10 @@ references/
 \-- commands.md           index of every command by topic
 ```
 
+The skill explains that text UUIDs are short by default (full with
+`--uuid-display=full`), while saved session dump references remain full
+and structured UUID fields are unchanged.
+
 The hub stays short: it is what every session needs. Each reference starts
 with an `Owner of:` line and ends with its commands table and a pointer to
 `jczl-flow help <command>`, which remains the live authority for syntax.

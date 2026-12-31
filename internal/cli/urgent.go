@@ -30,6 +30,6 @@ func (cmd *UrgentCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Task %s marked high priority; urgency will be derived\n", shortID(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Task %s marked high priority; urgency will be derived\n", cmd.appOpts.DisplayMode.Format(current.ID))
 	return nil
 }

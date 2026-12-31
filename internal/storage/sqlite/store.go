@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 	"github.com/pressly/goose/v3"
 	_ "modernc.org/sqlite"
 )
@@ -22,6 +23,7 @@ import (
 type Store struct {
 	db            *sql.DB
 	migrationInfo MigrationInfo
+	uuidDisplay   uuiddisplay.Mode
 }
 
 // MigrationInfo describes the schema transition performed while opening a database.
@@ -38,15 +40,15 @@ type MigrationNotice func(MigrationInfo) error
 
 // Open opens or creates a database and applies the current schema.
 func Open(ctx context.Context, path string) (*Store, error) {
-	return open(ctx, path, nil)
+	return open(ctx, path, nil, uuiddisplay.Short)
 }
 
 // OpenWithMigrationNotice opens a database and reports required upgrades before applying them.
-func OpenWithMigrationNotice(ctx context.Context, path string, notice MigrationNotice) (*Store, error) {
-	return open(ctx, path, notice)
+func OpenWithMigrationNotice(ctx context.Context, path string, notice MigrationNotice, display uuiddisplay.Mode) (*Store, error) {
+	return open(ctx, path, notice, display)
 }
 
-func open(ctx context.Context, path string, notice MigrationNotice) (*Store, error) {
+func open(ctx context.Context, path string, notice MigrationNotice, display uuiddisplay.Mode) (*Store, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -71,7 +73,7 @@ func open(ctx context.Context, path string, notice MigrationNotice) (*Store, err
 	}
 	db.SetMaxOpenConns(1)
 
-	store := &Store{db: db}
+	store := &Store{db: db, uuidDisplay: display}
 	if err := store.configure(ctx); err != nil {
 		db.Close()
 		return nil, err

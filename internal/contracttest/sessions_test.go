@@ -109,7 +109,8 @@ func TestSessionDumpHasFixedSectionsAndFinalizesAgentContent(t *testing.T) {
 	if len(dumpID) != 2 {
 		t.Fatalf("sections dump = %q, want draft UUID", output)
 	}
-	for _, section := range []string{"## Focus", "## References", "## Actions", "## Notes", "**Plan:** `session-sections`", "**Task:** `" + match[1] + "` Preserve dump sections", "jczl-flow focus task " + match[1]} {
+	fullID := onlyPinnedTask(t, harness, "session-sections").ID
+	for _, section := range []string{"## Focus", "## References", "## Actions", "## Notes", "**Plan:** `session-sections`", "**Task:** `" + fullID + "` Preserve dump sections", "jczl-flow focus task " + fullID} {
 		if !strings.Contains(output, section) {
 			t.Fatalf("sections dump = %q, want %q", output, section)
 		}

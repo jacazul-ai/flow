@@ -13,6 +13,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // Output formats for report commands. docs/output-formats.md is the contract.
@@ -402,7 +403,7 @@ func taskRecordWithTicket(current task.Task, ticket string, inherited bool) reco
 	}
 	return record{
 		{"id", current.ID},
-		{"short_id", shortID(current.ID)},
+		{"short_id", uuiddisplay.Short.Format(current.ID)},
 		{"initiative", current.InitiativeName},
 		{"bucket", string(current.Bucket)},
 		{"title", current.Description},

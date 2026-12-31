@@ -36,6 +36,6 @@ func (cmd *WaitCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Task %s waiting until %s\n", shortID(current.ID), waitUntil)
+	fmt.Fprintf(cmd.appOpts.Out(), "Task %s waiting until %s\n", cmd.appOpts.DisplayMode.Format(current.ID), waitUntil)
 	return nil
 }

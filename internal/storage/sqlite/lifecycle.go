@@ -175,16 +175,16 @@ func readyTasks(tasks []task.Task) []task.Task {
 func (s *Store) StartTask(ctx context.Context, taskID string) error {
 	return s.changeTask(ctx, taskID, "start task", func(tx *sql.Tx, current task.Task) error {
 		if current.Bucket != task.BucketActive {
-			return fmt.Errorf("task %s is in %s bucket and cannot start", current.ID[:8], current.Bucket)
+			return fmt.Errorf("task %s is in %s bucket and cannot start", s.uuidDisplay.Format(current.ID), current.Bucket)
 		}
 		if current.Status == task.Completed {
-			return completedTaskError(current.ID, "start")
+			return s.completedTaskError(current.ID, "start")
 		}
 		if current.Status == task.Active {
 			return nil
 		}
 		if current.Status != task.Pending {
-			return fmt.Errorf("task %s cannot start from status %q", current.ID[:8], current.Status)
+			return fmt.Errorf("task %s cannot start from status %q", s.uuidDisplay.Format(current.ID), current.Status)
 		}
 		for _, dependencyID := range current.Dependencies {
 			dependency, err := getTask(ctx, tx, dependencyID)
@@ -194,7 +194,7 @@ func (s *Store) StartTask(ctx context.Context, taskID string) error {
 			if !dependency.ReleasesDependents() {
 				return fmt.Errorf(
 					"task %s is blocked by %s\nACTION: Complete dependency %s first.",
-					current.ID[:8], dependency.ID[:8], dependency.ID[:8],
+					s.uuidDisplay.Format(current.ID), s.uuidDisplay.Format(dependency.ID), s.uuidDisplay.Format(dependency.ID),
 				)
 			}
 		}
@@ -229,7 +229,7 @@ func (s *Store) RecordOutcome(ctx context.Context, taskID string, outcome string
 	}
 	return s.changeTask(ctx, taskID, "record outcome", func(tx *sql.Tx, current task.Task) error {
 		if current.Status == task.Completed {
-			return completedTaskError(current.ID, "record an outcome")
+			return s.completedTaskError(current.ID, "record an outcome")
 		}
 
 		now := timestamp()
@@ -263,12 +263,12 @@ func (s *Store) RecordOutcome(ctx context.Context, taskID string, outcome string
 func (s *Store) CompleteTask(ctx context.Context, taskID string) error {
 	return s.changeTask(ctx, taskID, "complete task", func(tx *sql.Tx, current task.Task) error {
 		if current.Status == task.Completed {
-			return completedTaskError(current.ID, "complete")
+			return s.completedTaskError(current.ID, "complete")
 		}
 		if strings.TrimSpace(current.Outcome) == "" {
 			return fmt.Errorf(
 				"task %s cannot be completed without an OUTCOME record\nACTION: Run 'jczl-flow outcome %s <message>' first.",
-				current.ID[:8], current.ID[:8],
+				s.uuidDisplay.Format(current.ID), s.uuidDisplay.Format(current.ID),
 			)
 		}
 		now := timestamp()
@@ -301,7 +301,7 @@ func (s *Store) CompleteTask(ctx context.Context, taskID string) error {
 func (s *Store) ReopenTask(ctx context.Context, taskID string) error {
 	return s.changeTask(ctx, taskID, "reopen task", func(tx *sql.Tx, current task.Task) error {
 		if current.Status != task.Completed {
-			return fmt.Errorf("task %s is not completed", current.ID[:8])
+			return fmt.Errorf("task %s is not completed", s.uuidDisplay.Format(current.ID))
 		}
 		now := timestamp()
 		if _, err := tx.ExecContext(ctx, `
@@ -333,7 +333,7 @@ func (s *Store) ReopenTask(ctx context.Context, taskID string) error {
 func (s *Store) DiscardTask(ctx context.Context, taskID string) error {
 	return s.changeTask(ctx, taskID, "discard task", func(tx *sql.Tx, current task.Task) error {
 		if current.Status == task.Completed {
-			return completedTaskError(current.ID, "discard")
+			return s.completedTaskError(current.ID, "discard")
 		}
 
 		const audit = "Task discarded: closed without completion."
@@ -370,13 +370,10 @@ func (s *Store) DiscardTask(ctx context.Context, taskID string) error {
 	})
 }
 
-func completedTaskError(taskID string, operation string) error {
-	shortID := taskID
-	if len(shortID) > 8 {
-		shortID = shortID[:8]
-	}
+func (s *Store) completedTaskError(taskID string, operation string) error {
+	displayID := s.uuidDisplay.Format(taskID)
 	return fmt.Errorf(
 		"task %s is already COMPLETED; cannot %s\nACTION: Use 'jczl-flow amend %s ...' for metadata or 'jczl-flow reopen %s' for more work.",
-		shortID, operation, shortID, shortID,
+		displayID, operation, displayID, displayID,
 	)
 }

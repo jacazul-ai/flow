@@ -23,14 +23,18 @@ primary help presentation. Root help includes these global options:
 - `--database-path`: select the project SQLite database;
 - `--session`: select the workflow session identity;
 - `--home`: select the runtime home directory;
+- `--uuid-display`: select short or full UUIDs in text output;
 - `-h`, `--help`: show the root briefing.
 
 The `jacazul` launcher settles storage from its own resolved runtime before
-the engine parses the operator's flags, so it rejects the six value-taking
-global options (`--project`, `--session`, `--home`, `--database-path`,
-`--taskdata`, `--task-binary`) in its own argv. A contract test in
-`internal/config` pins that list: adding, renaming, or removing a value-taking
-global option fails it, and the change must be announced to the launcher.
+the engine parses the operator's flags. Its argument guard must account for
+the seven value-taking global options (`--project`, `--session`, `--home`,
+`--database-path`, `--taskdata`, `--task-binary`, `--uuid-display`). The
+new presentation-only flag requires a coordinated launcher update; embedded
+callers can provide the resolved default through `Env.UUIDDisplay`. A
+contract test in `internal/config` pins this list: adding, renaming, or
+removing a value-taking global option fails it, and the change must be
+announced to the launcher.
 
 Compatibility aliases remain routable and are documented with
 `jczl-flow help <alias>` without appearing as duplicate canonical commands in the
@@ -207,7 +211,7 @@ SESSION    SCOPE   PLAN                TASK      AGE  STATUS  HANDOFF
 The current session is prefixed with `*`. `SCOPE` is `global` for a session in
 the project's shared focus and `ind` for one with its own focus (see "Smart
 focus" below). `PLAN` is the initiative name and `TASK` the focused task's
-short UUID of the focus the session reads, so a global session shows the
+task UUID of the focus the session reads (short by default), so a global session shows the
 global focus; missing anchors are shown as `-`. `STATUS` is `active` below two
 hours, `idle` below eight hours, and `orphan` after eight hours. `HANDOFF` is
 the state of the session's handoff in its current scope: `pending` until
@@ -386,7 +390,7 @@ of them are, active again when one is reopened or added.
 - `status`: inspect project task state;
 - `info`: inspect resolved runtime defaults without opening storage;
 - `ponder`: render the project dashboard;
-- `plans`: list initiative summaries with short UUID references;
+- `plans`: list initiative summaries with UUID references (short by default);
 - `next`: list ready tasks;
 - `tree`: inspect dependency markers (see [Readiness](#readiness));
 - `history`: inspect task or initiative history by explicit scope;
@@ -573,7 +577,7 @@ jczl-flow next --format jsonl
 JACAZUL_FLOW_FORMAT=xml jczl-flow plans
 ```
 
-Use full UUIDs as identity and short UUIDs for display. The root help is a
+Use full UUIDs as identity. Text displays short UUIDs (the first eight characters) by default. The global option `--uuid-display=short|full` takes precedence over standalone `JCZL_FLOW_UUID_DISPLAY` or the embedding caller’s resolved `Env.UUIDDisplay`; unset selects short. A future configuration file can provide the runtime default (#18); no config file is loaded by this option. Invalid values fail with valid values and an ACTION hint. Full or unambiguous prefix references remain accepted regardless of display. Structured outputs keep full `id` and short `short_id` unchanged. New saved session dumps always contain full UUIDs in their task line and restore command; prior dumps are not rewritten. Switching UUID display refreshes cached text reports. The root help is a
 navigation map; command-specific help is the detailed operational contract.
 
 ### Task titles

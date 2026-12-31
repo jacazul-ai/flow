@@ -112,7 +112,7 @@ func listTaskView(
 		if current.Bucket != task.BucketActive || !include(current, states) {
 			continue
 		}
-		line, err := formatStatusTask(resolver, current)
+		line, err := formatStatusTask(resolver, current, opts.DisplayMode)
 		if err != nil {
 			return err
 		}

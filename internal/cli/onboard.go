@@ -8,6 +8,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // OnboardCommand renders one deterministic agent context briefing.
@@ -169,8 +170,8 @@ func renderOnboard(
 	if err != nil {
 		return "", err
 	}
-	appendSessionContext(&output, focus, focusedName)
-	if err := appendOnboardFocusContext(ctx, store, focus, &output); err != nil {
+	appendSessionContext(&output, focus, focusedName, opts.DisplayMode)
+	if err := appendOnboardFocusContext(ctx, store, focus, &output, opts.DisplayMode); err != nil {
 		return "", err
 	}
 
@@ -180,7 +181,7 @@ func renderOnboard(
 			return "", err
 		}
 		tasks := filterTasksByTags(tasksForInitiative(allTasks, focusedName), tagFilter)
-		status, err := renderStatus(ctx, store, opts.ProjectID, tasks, allTasks, focusedName, focus.FocusedTaskID, false)
+		status, err := renderStatus(ctx, store, opts.ProjectID, tasks, allTasks, focusedName, focus.FocusedTaskID, false, opts.DisplayMode)
 		if err != nil {
 			return "", err
 		}
@@ -230,6 +231,7 @@ func appendOnboardFocusContext(
 	store *sqlite.Store,
 	focus task.FocusState,
 	output *strings.Builder,
+	display uuiddisplay.Mode,
 ) error {
 	output.WriteString("FOCUS CONTEXT:\n")
 	if focus.FocusedTaskID == "" {
@@ -241,7 +243,7 @@ func appendOnboardFocusContext(
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(output, "Task: %s %s\n", shortID(current.ID), taskTitle(current))
+	fmt.Fprintf(output, "Task: %s %s\n", display.Format(current.ID), taskTitle(current))
 	direct, err := store.ListAnnotations(ctx, current.ID)
 	if err != nil {
 		return err
@@ -251,7 +253,7 @@ func appendOnboardFocusContext(
 		return err
 	}
 	writeDirectContext(output, direct)
-	writeInheritedContext(output, inherited)
+	writeInheritedContext(output, inherited, display)
 	if len(direct) == 0 && len(inherited) == 0 {
 		output.WriteString("No context recorded.\n")
 	}

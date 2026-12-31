@@ -11,10 +11,3 @@ func oneTaskID(command string, args []string) (string, error) {
 	}
 	return args[0], nil
 }
-
-func shortID(id string) string {
-	if len(id) <= 8 {
-		return id
-	}
-	return id[:8]
-}

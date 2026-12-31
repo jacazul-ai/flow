@@ -66,7 +66,7 @@ func (s *Store) SetTaskTicket(ctx context.Context, taskID string, ticket string)
 	}
 	return s.changeTask(ctx, taskID, "set task ticket", func(tx *sql.Tx, current task.Task) error {
 		if current.Status == task.Completed {
-			return completedTaskError(current.ID, "set a ticket")
+			return s.completedTaskError(current.ID, "set a ticket")
 		}
 		_, err := tx.ExecContext(ctx, `
 			UPDATE tasks SET external_ticket = ?, updated_at = ? WHERE id = ?

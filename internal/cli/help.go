@@ -73,7 +73,7 @@ func writeRootHelp(writer io.Writer) {
 	fmt.Fprintln(writer, "  Use 'jczl-flow help <alias>' for compatibility command details.")
 	fmt.Fprintln(writer, "")
 	fmt.Fprintln(writer, "AGENT RULES")
-	fmt.Fprintln(writer, "  Use short UUIDs for display, but resolve and persist full UUIDs.")
+	fmt.Fprintln(writer, "  Use short UUIDs by default (or --uuid-display=full), but resolve and persist full UUIDs.")
 	fmt.Fprintln(writer, "  Read status before acting. Treat errors and ACTION lines as workflow guidance.")
 	fmt.Fprintln(writer, "  Use 'jczl-flow help <command>' for prerequisites, effects, examples, and next action.")
 	fmt.Fprintln(writer, "")
@@ -119,6 +119,7 @@ func writeGlobalOptions(writer io.Writer) {
 	fmt.Fprintln(writer, "      --database-path= Project SQLite database path [$JACAZUL_FLOW_DATABASE_PATH]")
 	fmt.Fprintln(writer, "      --session=       Workflow session identity [$JACAZUL_SESSION]")
 	fmt.Fprintln(writer, "      --home=          Runtime home directory [$JACAZUL_HOME]")
+	fmt.Fprintln(writer, "      --uuid-display=   UUID display: short (default) or full [$JCZL_FLOW_UUID_DISPLAY]")
 	fmt.Fprintln(writer, "  -h, --help           Show this help message")
 }
 

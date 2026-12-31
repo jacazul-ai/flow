@@ -28,7 +28,11 @@ first read.** Which serialization parses best is the second question.
 | `xml` | Tagged structure, for agents that read delimited sections more reliably. |
 
 `text` stays the default for every command. The other three are opt-in and
-exist only on the report commands listed below.
+exist only on the report commands listed below. Text UUIDs are short (eight
+characters) by default; `--uuid-display=full` selects full UUIDs. Changing
+the text display mode refreshes otherwise cached text reports. Structured
+UUID fields are independent of this setting, and saved session dump task
+references always use full UUIDs.
 
 Whether `xml` measurably improves an agent's reading fidelity over `text` is
 **not established**. The recommendation to use XML tags is well founded for

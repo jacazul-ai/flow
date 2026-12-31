@@ -66,7 +66,13 @@ func TestEveryTaskOutputShowsTheModeBesideTheDescription(t *testing.T) {
 	if output := mustFlow(t, harness, "onboard"); !strings.Contains(output, "Task: "+execute+" [EXECUTE] Implement store") {
 		t.Fatalf("onboard = %q, want the focused task with its mode", output)
 	}
-	if output := mustFlow(t, harness, "session", "dump"); !strings.Contains(output, "**Task:** `"+execute+"` [EXECUTE] Implement store") {
+	var executeFull string
+	for _, sorted := range pinnedTasks(t, harness, "modes") {
+		if sorted.ShortID == execute {
+			executeFull = sorted.ID
+		}
+	}
+	if output := mustFlow(t, harness, "session", "dump"); executeFull == "" || !strings.Contains(output, "**Task:** `"+executeFull+"` [EXECUTE] Implement store") {
 		t.Fatalf("session dump = %q, want the task with its mode", output)
 	}
 	mustFlow(t, harness, "execute", execute)

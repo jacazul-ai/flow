@@ -372,7 +372,7 @@ func (s *Store) changeDependency(ctx context.Context, taskID string, dependencyI
 			return err
 		}
 		if current.ProjectID != dependency.ProjectID {
-			return fmt.Errorf("tasks %s and %s belong to different projects", shortTaskID(current.ID), shortTaskID(dependency.ID))
+			return fmt.Errorf("tasks %s and %s belong to different projects", s.uuidDisplay.Format(current.ID), s.uuidDisplay.Format(dependency.ID))
 		}
 		return change(tx, current, dependency)
 	})

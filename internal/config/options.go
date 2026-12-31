@@ -3,10 +3,12 @@ package config
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
 	"path/filepath"
 	"reflect"
 
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 	"github.com/jessevdk/go-flags"
 )
 
@@ -15,9 +17,10 @@ var ErrVersionRequired = errors.New("version required")
 // Canonical runtime inputs read by standalone callers and documented for
 // launchers. The flags with the same meaning are declared on AppOptions.
 const (
-	EnvProject = "JACAZUL_PROJECT"
-	EnvHome    = "JACAZUL_HOME"
-	EnvSession = "JACAZUL_SESSION"
+	EnvProject     = "JACAZUL_PROJECT"
+	EnvHome        = "JACAZUL_HOME"
+	EnvSession     = "JACAZUL_SESSION"
+	EnvUUIDDisplay = "JCZL_FLOW_UUID_DISPLAY"
 
 	// DefaultHomeDir is the runtime home directory below the user's home.
 	DefaultHomeDir = ".jacazul"
@@ -38,14 +41,16 @@ const (
 var ErrHomeRequired = errors.New("runtime home is required\nACTION: Set JACAZUL_HOME, pass --home, or provide Home to flow.Run.")
 
 type AppOptions struct {
-	Verbose      bool   `short:"v" long:"verbose" description:"Enable verbose mode"`
-	Version      bool   `short:"V" long:"version" description:"Show version"`
-	ProjectID    string `long:"project" description:"Project identity"`
-	TaskData     string `long:"taskdata" description:"Legacy Taskwarrior data directory"`
-	TaskBinary   string `long:"task-binary" description:"Explicit Taskwarrior executable for migrations"`
-	DatabasePath string `long:"database-path" description:"Project SQLite database path"`
-	SessionID    string `long:"session" description:"Workflow session identity"`
-	Home         string `long:"home" description:"Runtime home directory"`
+	Verbose      bool             `short:"v" long:"verbose" description:"Enable verbose mode"`
+	Version      bool             `short:"V" long:"version" description:"Show version"`
+	ProjectID    string           `long:"project" description:"Project identity"`
+	TaskData     string           `long:"taskdata" description:"Legacy Taskwarrior data directory"`
+	TaskBinary   string           `long:"task-binary" description:"Explicit Taskwarrior executable for migrations"`
+	DatabasePath string           `long:"database-path" description:"Project SQLite database path"`
+	SessionID    string           `long:"session" description:"Workflow session identity"`
+	Home         string           `long:"home" description:"Runtime home directory"`
+	UUIDDisplay  *string          `long:"uuid-display" value-name:"MODE" description:"UUID display: short (default) or full"`
+	DisplayMode  uuiddisplay.Mode `no-flag:"true"`
 
 	// LegacyDatabasePath is the pre-rename location migrated on first open.
 	// It is derived only when the database path itself was derived.
@@ -87,6 +92,8 @@ type Runtime struct {
 	// Format is the default output format for report commands. A report
 	// command's --format flag wins over it.
 	Format string
+	// UUIDDisplay is the caller-resolved default UUID display mode.
+	UUIDDisplay string
 
 	ProjectSource  string
 	SessionSource  string
@@ -130,6 +137,9 @@ func WithAppOptions(opts *AppOptions, fns ...AppOptionsFunc) func(
 
 // Resolve fills project-scoped options from flags first, then the runtime context.
 func Resolve(opts *AppOptions) error {
+	if err := resolveUUIDDisplay(opts); err != nil {
+		return err
+	}
 	if opts.TaskBinary == "" {
 		opts.TaskBinary = opts.Runtime.TaskBinary
 	}
@@ -232,6 +242,25 @@ func Resolve(opts *AppOptions) error {
 			opts.Runtime.FormatSource = "runtime"
 		}
 	}
+	return nil
+}
+
+// resolveUUIDDisplay uses an explicit CLI value first, followed by the
+// caller's resolved runtime default, and finally the built-in short mode.
+func resolveUUIDDisplay(opts *AppOptions) error {
+	value := opts.Runtime.UUIDDisplay
+	source := "the runtime setting"
+	if opts.UUIDDisplay != nil {
+		value = *opts.UUIDDisplay
+		source = "--uuid-display"
+	} else if value == "" {
+		value = string(uuiddisplay.Short)
+	}
+	mode := uuiddisplay.Mode(value)
+	if mode != uuiddisplay.Short && mode != uuiddisplay.Full {
+		return fmt.Errorf("invalid UUID display %q from %s; valid values are short and full\nACTION: Use --uuid-display=short or --uuid-display=full, or correct %s.", value, source, EnvUUIDDisplay)
+	}
+	opts.DisplayMode = mode
 	return nil
 }
 

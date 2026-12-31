@@ -71,7 +71,7 @@ ALIASES
   Use 'jczl-flow help <alias>' for compatibility command details.
 
 AGENT RULES
-  Use short UUIDs for display, but resolve and persist full UUIDs.
+  Use short UUIDs by default (or --uuid-display=full), but resolve and persist full UUIDs.
   Read status before acting. Treat errors and ACTION lines as workflow guidance.
   Use 'jczl-flow help <command>' for prerequisites, effects, examples, and next action.
 
@@ -87,6 +87,7 @@ GLOBAL OPTIONS
       --database-path= Project SQLite database path [$JACAZUL_FLOW_DATABASE_PATH]
       --session=       Workflow session identity [$JACAZUL_SESSION]
       --home=          Runtime home directory [$JACAZUL_HOME]
+      --uuid-display=   UUID display: short (default) or full [$JCZL_FLOW_UUID_DISPLAY]
   -h, --help           Show this help message
 $ jczl-flow help help
 jczl-flow — local project workflow engine
@@ -161,7 +162,7 @@ ALIASES
   Use 'jczl-flow help <alias>' for compatibility command details.
 
 AGENT RULES
-  Use short UUIDs for display, but resolve and persist full UUIDs.
+  Use short UUIDs by default (or --uuid-display=full), but resolve and persist full UUIDs.
   Read status before acting. Treat errors and ACTION lines as workflow guidance.
   Use 'jczl-flow help <command>' for prerequisites, effects, examples, and next action.
 
@@ -177,6 +178,7 @@ GLOBAL OPTIONS
       --database-path= Project SQLite database path [$JACAZUL_FLOW_DATABASE_PATH]
       --session=       Workflow session identity [$JACAZUL_SESSION]
       --home=          Runtime home directory [$JACAZUL_HOME]
+      --uuid-display=   UUID display: short (default) or full [$JCZL_FLOW_UUID_DISPLAY]
   -h, --help           Show this help message
 $ jczl-flow help skill
 jczl-flow skill — Render the canonical jacazul-flow agent skill
@@ -283,7 +285,7 @@ SIDE EFFECTS AND OUTPUT
   - Creates one task per description; each task after the first depends on the previous task.
   - Creates the whole plan or nothing: one invalid task leaves no initiative or task behind.
   - Warns when a task title or initiative name is over 79 characters; rejects a new one over 120.
-  - Prints short UUIDs for the created tasks; full UUIDs remain the persisted identity.
+  - Prints short UUIDs by default (or full with --uuid-display=full); full UUIDs remain the persisted identity.
 
 EXAMPLES
   - jczl-flow plan parity 'Define schema' 'Implement store' 'Add tests'
@@ -357,7 +359,7 @@ PREREQUISITES
 SIDE EFFECTS AND OUTPUT
   - Reads only the selected project's task state; another project's database is not queried.
   - An empty database returns a quiet 'No tasks found.' result.
-  - Pending tasks are printed with short UUIDs and descriptions.
+  - Pending tasks are printed with UUIDs (short by default) and descriptions.
 
 EXAMPLES
   - jczl-flow status
@@ -686,7 +688,7 @@ SIDE EFFECTS AND OUTPUT
   - session list marks the current session and hides logically purged sessions; --all shows them as purged.
   - Handoff commands act on the session's handoff of its current scope, global or ind.
   - session resume and session ack expose the handoff lifecycle without replaying acknowledged notes.
-  - session dump creates a draft; session finalize seals Actions, References, and Notes as a pending handoff.
+  - session dump creates a draft with full task UUIDs for durable references; session finalize seals Actions, References, and Notes as a pending handoff.
   - session dumps lists the current session by default and includes all project history with --all.
   - session purge marks orphan sessions as purged, a state that hides them and refuses their writes; --hard --confirm permanently deletes already-purged history.
 
@@ -1120,17 +1122,18 @@ Usage:
   jczl-flow [Options] command <command>
 
 Application Options:
-  -v, --verbose        Enable verbose mode
-  -V, --version        Show version
-      --project=       Project identity
-      --taskdata=      Legacy Taskwarrior data directory
-      --task-binary=   Explicit Taskwarrior executable for migrations
-      --database-path= Project SQLite database path
-      --session=       Workflow session identity
-      --home=          Runtime home directory
+  -v, --verbose              Enable verbose mode
+  -V, --version              Show version
+      --project=             Project identity
+      --taskdata=            Legacy Taskwarrior data directory
+      --task-binary=         Explicit Taskwarrior executable for migrations
+      --database-path=       Project SQLite database path
+      --session=             Workflow session identity
+      --home=                Runtime home directory
+      --uuid-display=MODE    UUID display: short (default) or full
 
 Help Options:
-  -h, --help           Show this help message
+  -h, --help                 Show this help message
 
 Available commands:
   activate  Restore a backlog initiative

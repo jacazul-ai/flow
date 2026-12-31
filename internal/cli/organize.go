@@ -7,6 +7,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/config"
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/task"
+	"github.com/jacazul-ai/flow/internal/uuiddisplay"
 )
 
 // OrganizeCommand groups explicit task-ordering operations.
@@ -92,7 +93,7 @@ func organize(opts *config.AppOptions, initiativeRef string, taskRefs []string, 
 	}
 	defer store.Close()
 
-	selected, err := resolvePendingOrganizationTasks(opts.Context(), store, initiative, taskRefs)
+	selected, err := resolvePendingOrganizationTasks(opts.Context(), store, initiative, taskRefs, opts.DisplayMode)
 	if err != nil {
 		return err
 	}
@@ -114,11 +115,11 @@ func organizeAfterBlock(opts *config.AppOptions, initiativeRef string, taskRefs 
 	}
 	defer store.Close()
 
-	selected, err := resolvePendingOrganizationTasks(opts.Context(), store, initiative, taskRefs)
+	selected, err := resolvePendingOrganizationTasks(opts.Context(), store, initiative, taskRefs, opts.DisplayMode)
 	if err != nil {
 		return err
 	}
-	anchor, err := resolvePendingOrganizationTasks(opts.Context(), store, initiative, []string{anchorRef})
+	anchor, err := resolvePendingOrganizationTasks(opts.Context(), store, initiative, []string{anchorRef}, opts.DisplayMode)
 	if err != nil {
 		return err
 	}
@@ -153,7 +154,7 @@ func openOrganization(opts *config.AppOptions, initiativeRef string) (*sqlite.St
 	return store, initiative, current, nil
 }
 
-func resolvePendingOrganizationTasks(ctx context.Context, store *sqlite.Store, initiative task.Initiative, refs []string) ([]string, error) {
+func resolvePendingOrganizationTasks(ctx context.Context, store *sqlite.Store, initiative task.Initiative, refs []string, display uuiddisplay.Mode) ([]string, error) {
 	selected := make([]string, 0, len(refs))
 	seen := make(map[string]bool, len(refs))
 	for _, reference := range refs {
@@ -162,16 +163,16 @@ func resolvePendingOrganizationTasks(ctx context.Context, store *sqlite.Store, i
 			return nil, fmt.Errorf("resolve organization task %q: %w", reference, err)
 		}
 		if current.InitiativeID != initiative.ID {
-			return nil, fmt.Errorf("task %s does not belong to initiative %q\nACTION: Organize tasks only within one initiative.", shortID(current.ID), initiative.Name)
+			return nil, fmt.Errorf("task %s does not belong to initiative %q\nACTION: Organize tasks only within one initiative.", display.Format(current.ID), initiative.Name)
 		}
 		if current.Status == task.Completed {
-			return nil, fmt.Errorf("task %s is completed and cannot be organized\nACTION: Choose pending tasks only.", shortID(current.ID))
+			return nil, fmt.Errorf("task %s is completed and cannot be organized\nACTION: Choose pending tasks only.", display.Format(current.ID))
 		}
 		if current.Status != task.Pending {
-			return nil, fmt.Errorf("task %s is %s and cannot be organized\nACTION: Choose pending tasks only.", shortID(current.ID), current.Status)
+			return nil, fmt.Errorf("task %s is %s and cannot be organized\nACTION: Choose pending tasks only.", display.Format(current.ID), current.Status)
 		}
 		if seen[current.ID] {
-			return nil, fmt.Errorf("organization contains duplicate task %s\nACTION: List each task reference once.", shortID(current.ID))
+			return nil, fmt.Errorf("organization contains duplicate task %s\nACTION: List each task reference once.", display.Format(current.ID))
 		}
 		seen[current.ID] = true
 		selected = append(selected, current.ID)
