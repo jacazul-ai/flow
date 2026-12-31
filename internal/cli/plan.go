@@ -45,8 +45,8 @@ func (cmd *PlanCommand) Execute(args []string) error {
 		fmt.Fprintln(cmd.appOpts.Out(), warning)
 	}
 	for _, current := range created {
-		fmt.Fprintf(cmd.appOpts.Out(), "Created task %s: %s\n", cmd.appOpts.DisplayMode.Format(current.ID), taskTitle(current))
-		if warning := task.TaskTitleWarning(current.Description, cmd.appOpts.DisplayMode.Format(current.ID)); warning != "" {
+		fmt.Fprintf(cmd.appOpts.Out(), "Created task %s: %s\n", cmd.displayID(current.ID), taskTitle(current))
+		if warning := task.TaskTitleWarning(current.Description, cmd.displayID(current.ID)); warning != "" {
 			fmt.Fprintln(cmd.appOpts.Out(), warning)
 		}
 	}

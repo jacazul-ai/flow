@@ -31,6 +31,6 @@ func (cmd *TicketCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Linked ticket %s to task %s\n", strings.TrimSpace(args[1]), cmd.appOpts.DisplayMode.Format(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Linked ticket %s to task %s\n", strings.TrimSpace(args[1]), cmd.displayID(current.ID))
 	return nil
 }

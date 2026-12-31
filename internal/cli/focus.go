@@ -295,7 +295,7 @@ func (cmd *FocusPlanCommand) execute(args []string, independent bool) error {
 		fmt.Fprintf(cmd.appOpts.Out(), "Focused initiative %s\n", initiative.Name)
 	}
 	if len(ready) > 0 {
-		fmt.Fprintf(cmd.appOpts.Out(), "Next task %s: %s\n", cmd.appOpts.DisplayMode.Format(ready[0].ID), taskTitle(ready[0]))
+		fmt.Fprintf(cmd.appOpts.Out(), "Next task %s: %s\n", cmd.displayID(ready[0].ID), taskTitle(ready[0]))
 	}
 	return nil
 }
@@ -344,7 +344,7 @@ func (cmd *FocusTaskCommand) execute(args []string, independent bool) error {
 	if err := clearFocusCaches(store, cmd.appOpts, scope, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Focused task %s: %s\n", cmd.appOpts.DisplayMode.Format(current.ID), taskTitle(current))
+	fmt.Fprintf(cmd.appOpts.Out(), "Focused task %s: %s\n", cmd.displayID(current.ID), taskTitle(current))
 	return nil
 }
 

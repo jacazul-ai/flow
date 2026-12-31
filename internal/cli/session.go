@@ -160,7 +160,7 @@ func (cmd *SessionResumeCommand) Execute(args []string) error {
 		return nil
 	}
 	if found && latest.Status == task.SessionDumpDraft {
-		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before resuming.", cmd.appOpts.DisplayMode.Format(latest.ID))
+		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before resuming.", cmd.displayID(latest.ID))
 	}
 	return nil
 }
@@ -196,7 +196,7 @@ func (cmd *SessionAckCommand) Execute(args []string) error {
 		return err
 	}
 	if found && latest.Status == task.SessionDumpDraft {
-		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before acknowledging.", cmd.appOpts.DisplayMode.Format(latest.ID))
+		return fmt.Errorf("session dump %s is still a draft\nACTION: Finalize it with session finalize before acknowledging.", cmd.displayID(latest.ID))
 	}
 	if found {
 		fmt.Fprintln(cmd.appOpts.Out(), "Session dump already acknowledged.")
@@ -252,7 +252,7 @@ func (cmd *SessionDumpCommand) Execute(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Session dump draft %s created for session %s.\n\n%s", cmd.appOpts.DisplayMode.Format(dump.ID), cmd.appOpts.SessionID, content)
+	fmt.Fprintf(cmd.appOpts.Out(), "Session dump draft %s created for session %s.\n\n%s", cmd.displayID(dump.ID), cmd.appOpts.SessionID, content)
 	return nil
 }
 
@@ -294,7 +294,7 @@ func (cmd *SessionFinalizeCommand) Execute(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Session dump %s finalized and pending acknowledgement.\n", cmd.appOpts.DisplayMode.Format(finalized.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Session dump %s finalized and pending acknowledgement.\n", cmd.displayID(finalized.ID))
 	return nil
 }
 
@@ -334,10 +334,10 @@ func (cmd *SessionDumpsCommand) Execute(args []string) error {
 	}
 	for _, dump := range dumps {
 		if cmd.All {
-			fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s %s %s\n", dump.CreatedAt, dump.SessionID, dump.Scope, displaySessionDumpStatus(dump.Status), cmd.appOpts.DisplayMode.Format(dump.ID), dump.FocusSummary)
+			fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s %s %s\n", dump.CreatedAt, dump.SessionID, dump.Scope, displaySessionDumpStatus(dump.Status), cmd.displayID(dump.ID), dump.FocusSummary)
 			continue
 		}
-		fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s\n", dump.CreatedAt, displaySessionDumpStatus(dump.Status), cmd.appOpts.DisplayMode.Format(dump.ID), dump.FocusSummary)
+		fmt.Fprintf(cmd.appOpts.Out(), "%s %s %s %s\n", dump.CreatedAt, displaySessionDumpStatus(dump.Status), cmd.displayID(dump.ID), dump.FocusSummary)
 	}
 	return nil
 }

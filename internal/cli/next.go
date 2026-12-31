@@ -51,7 +51,7 @@ func (cmd *NextCommand) Execute(args []string) error {
 		if tags != "" {
 			tags += " "
 		}
-		fmt.Fprintf(cmd.appOpts.Out(), "%s %s%s\n", cmd.appOpts.DisplayMode.Format(current.ID), tags, taskTitle(current))
+		fmt.Fprintf(cmd.appOpts.Out(), "%s %s%s\n", cmd.displayID(current.ID), tags, taskTitle(current))
 	}
 	return nil
 }

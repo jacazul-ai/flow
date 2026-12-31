@@ -29,7 +29,7 @@ func (cmd *HandoffCommand) Execute(args []string) error {
 		return err
 	}
 	if current.Status == task.Completed {
-		return fmt.Errorf("task %s is already COMPLETED\nACTION: Reopen the task before handing it off.", cmd.appOpts.DisplayMode.Format(current.ID))
+		return fmt.Errorf("task %s is already COMPLETED\nACTION: Reopen the task before handing it off.", cmd.displayID(current.ID))
 	}
 	message := strings.TrimSpace(strings.Join(args[1:], " "))
 	if message == "" {
@@ -44,6 +44,6 @@ func (cmd *HandoffCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Handoff to task %s with note\n", cmd.appOpts.DisplayMode.Format(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Handoff to task %s with note\n", cmd.displayID(current.ID))
 	return nil
 }

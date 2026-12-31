@@ -43,7 +43,7 @@ func (cmd *HistoryCommand) Execute(args []string) error {
 		if format != formatText {
 			return writeReport(cmd.appOpts, format, report{command: "history", records: historyRecords(events)})
 		}
-		return renderHistory(cmd.appOpts.Out(), "task "+cmd.appOpts.DisplayMode.Format(current.ID), events)
+		return renderHistory(cmd.appOpts.Out(), "task "+cmd.displayID(current.ID), events)
 	case "initiative", "ini", "plan":
 		initiative, err := store.FindInitiativeReference(ctx, cmd.appOpts.ProjectID, args[1])
 		if err != nil {
@@ -56,7 +56,7 @@ func (cmd *HistoryCommand) Execute(args []string) error {
 		if format != formatText {
 			return writeReport(cmd.appOpts, format, report{command: "history", records: historyRecords(events)})
 		}
-		return renderHistory(cmd.appOpts.Out(), "initiative "+initiative.Name+" [id:"+cmd.appOpts.DisplayMode.Format(initiative.ID)+"]", events)
+		return renderHistory(cmd.appOpts.Out(), "initiative "+initiative.Name+" [id:"+cmd.displayID(initiative.ID)+"]", events)
 	default:
 		return fmt.Errorf("unknown history scope %q\nACTION: Use task or initiative.", args[0])
 	}

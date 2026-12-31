@@ -6,8 +6,10 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jacazul-ai/flow"
+	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 	"github.com/jacazul-ai/flow/internal/testharness"
 )
 
@@ -203,6 +205,11 @@ func TestUUIDDisplayRuntimeAndFlagPrecedence(t *testing.T) {
 	mustFlow(t, h, "plan", "display", "First task")
 	id := onlyPinnedTask(t, h, "display").ID
 	t.Setenv("JCZL_FLOW_UUID_DISPLAY", "full")
+	t.Setenv("JACAZUL_FLOW_UUID_DISPLAY", "")
+	if got := flow.EnvFromOS().UUIDDisplay; got != "" {
+		t.Fatalf("obsolete environment variable unexpectedly selected display %q", got)
+	}
+	t.Setenv("JACAZUL_FLOW_UUID_DISPLAY", "full")
 	if got := flow.EnvFromOS().UUIDDisplay; got != "full" {
 		t.Fatalf("EnvFromOS = %q", got)
 	}
@@ -266,5 +273,83 @@ func TestUUIDDisplayAdditionalMutations(t *testing.T) {
 			t.Fatalf("expected duplicate task error")
 		}
 		assertUUIDDisplay(t, err, full, b)
+	}
+}
+
+// The old report format is short-lived (at most ten minutes), so a legacy
+// rendered cache value should be refreshed rather than treated as short mode.
+func TestUUIDDisplayRefreshesLegacyTextCache(t *testing.T) {
+	t.Parallel()
+	const project, session = "project-uuid", "session-uuid"
+	h := testharness.NewHarness(t, project, session)
+	mustFlow(t, h, "plan", "display", "First task")
+	id := onlyPinnedTask(t, h, "display").ID
+	ctx := context.Background()
+	store, err := sqlite.Open(ctx, h.DatabasePath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	for _, mode := range []string{"short", "full"} {
+		if err := store.SetCache(ctx, project, session, "status_display", "old rendered output", time.Now().UTC().Add(time.Minute)); err != nil {
+			t.Fatal(err)
+		}
+		out := mustFlow(t, h, "--uuid-display="+mode, "status", "display")
+		if strings.Contains(out, "[cached]") {
+			t.Fatalf("legacy cache should be refreshed in %s mode: %s", mode, out)
+		}
+		assertUUIDDisplay(t, out, mode == "full", id)
+		cached := mustFlow(t, h, "--uuid-display="+mode, "status", "display")
+		if !strings.Contains(cached, "[cached]") {
+			t.Fatalf("refreshed cache not reused in %s mode: %s", mode, cached)
+		}
+	}
+}
+
+func TestUUIDDisplayAdditionalErrors(t *testing.T) {
+	t.Parallel()
+	h := testharness.NewHarness(t, "project-uuid", "session-uuid")
+	mustFlow(t, h, "plan", "display", "One", "Two")
+	ids := pinnedTasks(t, h, "display")
+	a, b := ids[0].ID, ids[1].ID
+	mustFlow(t, h, "discard", a)
+	mustFlow(t, h, "focus", "task", b)
+	dumpOutput := mustFlow(t, h, "--uuid-display=full", "session", "dump")
+	match := regexp.MustCompile(`Session dump draft ([0-9a-f-]+) created`).FindStringSubmatch(dumpOutput)
+	if len(match) != 2 || len(match[1]) != 36 {
+		t.Fatalf("expected full draft UUID: %s", dumpOutput)
+	}
+	for _, tc := range []struct {
+		args []string
+		id   string
+	}{
+		{[]string{"execute", a[:8]}, a},
+		{[]string{"handoff", a[:8], "Context"}, a},
+		{[]string{"reopen", b[:8]}, b},
+		{[]string{"outcome", a[:8], "Cannot edit completed outcome"}, a},
+		{[]string{"done", a[:8]}, a},
+		{[]string{"discard", a[:8]}, a},
+		{[]string{"note", b[:8], "delete", "2000-01-01T00:00:00Z", "extra"}, b},
+		{[]string{"organize", "first", "display", a[:8]}, a},
+		{[]string{"session", "resume"}, match[1]},
+		{[]string{"session", "ack"}, match[1]},
+	} {
+		for _, mode := range []string{"short", "full"} {
+			args := append([]string{"--uuid-display=" + mode}, tc.args...)
+			code, _, stderr := run(t, context.Background(), flowEnv(h), args...)
+			if code == 0 {
+				t.Errorf("%v unexpectedly succeeded", args)
+				continue
+			}
+			assertUUIDDisplay(t, stderr, mode == "full", tc.id)
+		}
+	}
+	mustFlow(t, h, "session", "finalize", match[1], "--actions", "Continue task")
+	for _, mode := range []string{"short", "full"} {
+		code, _, stderr := run(t, context.Background(), flowEnv(h), "--uuid-display="+mode, "session", "finalize", match[1][:8], "--actions", "Repeat")
+		if code == 0 {
+			t.Fatalf("finalizing a finalized dump unexpectedly succeeded in %s mode", mode)
+		}
+		assertUUIDDisplay(t, stderr, mode == "full", match[1])
 	}
 }

@@ -50,11 +50,11 @@ func (cmd *AmendCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Amended task %s metadata\n", cmd.appOpts.DisplayMode.Format(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Amended task %s metadata\n", cmd.displayID(current.ID))
 	if update.Description == nil {
 		return nil
 	}
-	if warning := task.TaskTitleWarning(current.Description, cmd.appOpts.DisplayMode.Format(current.ID)); warning != "" {
+	if warning := task.TaskTitleWarning(current.Description, cmd.displayID(current.ID)); warning != "" {
 		fmt.Fprintln(cmd.appOpts.Out(), warning)
 	}
 	return nil

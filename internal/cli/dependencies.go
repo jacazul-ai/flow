@@ -32,13 +32,13 @@ func (cmd *BlockCommand) Execute(args []string) error {
 		return err
 	}
 	if !added {
-		fmt.Fprintf(cmd.appOpts.Out(), "Task %s already depends on task %s\n", cmd.appOpts.DisplayMode.Format(current.ID), cmd.appOpts.DisplayMode.Format(dependency.ID))
+		fmt.Fprintf(cmd.appOpts.Out(), "Task %s already depends on task %s\n", cmd.displayID(current.ID), cmd.displayID(dependency.ID))
 		return nil
 	}
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Task %s now depends on task %s\n", cmd.appOpts.DisplayMode.Format(current.ID), cmd.appOpts.DisplayMode.Format(dependency.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Task %s now depends on task %s\n", cmd.displayID(current.ID), cmd.displayID(dependency.ID))
 	return nil
 }
 
@@ -71,6 +71,6 @@ func (cmd *UnblockCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Removed dependency from task %s\n", cmd.appOpts.DisplayMode.Format(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Removed dependency from task %s\n", cmd.displayID(current.ID))
 	return nil
 }

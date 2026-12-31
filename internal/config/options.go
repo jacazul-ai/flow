@@ -20,7 +20,7 @@ const (
 	EnvProject     = "JACAZUL_PROJECT"
 	EnvHome        = "JACAZUL_HOME"
 	EnvSession     = "JACAZUL_SESSION"
-	EnvUUIDDisplay = "JCZL_FLOW_UUID_DISPLAY"
+	EnvUUIDDisplay = "JACAZUL_FLOW_UUID_DISPLAY"
 
 	// DefaultHomeDir is the runtime home directory below the user's home.
 	DefaultHomeDir = ".jacazul"

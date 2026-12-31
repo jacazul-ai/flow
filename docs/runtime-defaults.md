@@ -33,7 +33,7 @@ The canonical names are:
 | Project | `--project` | `JACAZUL_PROJECT` | Canonical project resolution |
 | Home | `--home` | `JACAZUL_HOME` | `$HOME/.jacazul` |
 | Session | `--session` | `JACAZUL_SESSION` | `global` |
-| Text UUID display (#44) | `--uuid-display` | `JCZL_FLOW_UUID_DISPLAY` | `short` |
+| Text UUID display (#44) | `--uuid-display` | `JACAZUL_FLOW_UUID_DISPLAY` | `short` |
 
 The source precedence contract is:
 

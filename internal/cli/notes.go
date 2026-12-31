@@ -35,7 +35,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 	kind := strings.TrimSpace(args[1])
 	if isAnnotationDelete(kind) {
 		if len(args) != 3 {
-			return fmt.Errorf("note delete requires one annotation timestamp\nACTION: Run 'jczl-flow notes %s' to list valid timestamps.", cmd.appOpts.DisplayMode.Format(current.ID))
+			return fmt.Errorf("note delete requires one annotation timestamp\nACTION: Run 'jczl-flow notes %s' to list valid timestamps.", cmd.displayID(current.ID))
 		}
 		if err := store.DeleteAnnotation(cmd.appOpts.Context(), current.ID, args[2]); err != nil {
 			return err
@@ -43,7 +43,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 		if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 			return err
 		}
-		fmt.Fprintf(cmd.appOpts.Out(), "Deleted annotation [%s] from task %s\n", args[2], cmd.appOpts.DisplayMode.Format(current.ID))
+		fmt.Fprintf(cmd.appOpts.Out(), "Deleted annotation [%s] from task %s\n", args[2], cmd.displayID(current.ID))
 		return nil
 	}
 
@@ -64,7 +64,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 	if err := clearTaskCaches(store, cmd.appOpts, current); err != nil {
 		return err
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "Added %s note to task %s\n", canonical, cmd.appOpts.DisplayMode.Format(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "Added %s note to task %s\n", canonical, cmd.displayID(current.ID))
 	return nil
 }
 
@@ -101,10 +101,10 @@ func (cmd *NotesCommand) Execute(args []string) error {
 		return writeReport(cmd.appOpts, format, report{command: "notes", records: contextRecords(current, annotations, nil)})
 	}
 	if len(annotations) == 0 {
-		fmt.Fprintf(cmd.appOpts.Out(), "No annotations on task %s.\n", cmd.appOpts.DisplayMode.Format(current.ID))
+		fmt.Fprintf(cmd.appOpts.Out(), "No annotations on task %s.\n", cmd.displayID(current.ID))
 		return nil
 	}
-	fmt.Fprintf(cmd.appOpts.Out(), "══ Notes for task %s ══\n", cmd.appOpts.DisplayMode.Format(current.ID))
+	fmt.Fprintf(cmd.appOpts.Out(), "══ Notes for task %s ══\n", cmd.displayID(current.ID))
 	for _, annotation := range annotations {
 		fmt.Fprintf(cmd.appOpts.Out(), "  [%s] %s: %s\n", annotation.CreatedAt, annotation.Kind, annotation.Body)
 	}
@@ -150,7 +150,7 @@ func (cmd *ContextCommand) Execute(args []string) error {
 	}
 
 	var output strings.Builder
-	fmt.Fprintf(&output, "CONTEXT FOR TASK %s: %s\n", cmd.appOpts.DisplayMode.Format(current.ID), taskTitle(current))
+	fmt.Fprintf(&output, "CONTEXT FOR TASK %s: %s\n", cmd.displayID(current.ID), taskTitle(current))
 	writeDirectContext(&output, direct)
 	writeInheritedContext(&output, inherited, cmd.appOpts.DisplayMode)
 	if len(direct) == 0 && len(inherited) == 0 {

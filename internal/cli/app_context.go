@@ -12,3 +12,8 @@ type appContext struct {
 func (c *appContext) SetAppOptions(opts *config.AppOptions) {
 	c.appOpts = opts
 }
+
+// displayID formats a UUID for text output using the invocation's selected mode.
+func (c *appContext) displayID(id string) string {
+	return c.appOpts.DisplayMode.Format(id)
+}
