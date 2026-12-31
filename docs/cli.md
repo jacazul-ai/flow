@@ -581,7 +581,9 @@ The full UUID is the identity of a task, and every command accepts it or an
 unambiguous prefix. Text output shows the short form, the first eight
 characters, unless `--uuid-display=full` asks for the full one. The option
 wins over `JACAZUL_FLOW_UUID_DISPLAY`, or over `Env.UUIDDisplay` when another
-program embeds flow. A value other than `short` or `full` is an error.
+program embeds flow. With any other value, a command that reads tasks fails
+before it changes anything; `help`, `skill`, `info`, `init` and `migrate` do
+not use the setting and still run.
 
 The setting changes only what text output shows. Structured formats keep the
 full `id` and the short `short_id`, and a new session dump always stores the

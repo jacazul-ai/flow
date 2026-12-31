@@ -105,7 +105,7 @@ func (cmd *TaskwarriorMigrationCommand) Execute(args []string) error {
 	if backup != "" {
 		fmt.Fprintf(cmd.appOpts.Out(), "Backup: %s\n", backup)
 	}
-	store, err := openStore(cmd.appOpts)
+	store, _, err := settleStore(cmd.appOpts)
 	if err != nil {
 		return err
 	}
@@ -261,7 +261,7 @@ func printMigrationResult(out io.Writer, result task.ImportResult) {
 }
 
 func (cmd *TaskwarriorMigrationCommand) listIssues() error {
-	store, err := openStore(cmd.appOpts)
+	store, _, err := settleStore(cmd.appOpts)
 	if err != nil {
 		return err
 	}

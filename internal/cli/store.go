@@ -7,7 +7,12 @@ import (
 	"github.com/jacazul-ai/flow/internal/storage/sqlite"
 )
 
+// openStore opens the project database for a command that reads tasks, and
+// settles how that command shows their UUIDs before anything is touched.
 func openStore(opts *config.AppOptions) (*sqlite.Store, error) {
+	if err := config.ResolveUUIDDisplay(opts); err != nil {
+		return nil, err
+	}
 	store, _, err := settleStore(opts)
 	return store, err
 }

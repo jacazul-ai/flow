@@ -3,6 +3,7 @@ package contracttest
 import (
 	"context"
 	"encoding/json"
+	"os"
 	"regexp"
 	"strings"
 	"testing"
@@ -408,5 +409,45 @@ func TestUUIDDisplayRemainingOutputs(t *testing.T) {
 		assertUUIDDisplay(t, show("session", "finalize", dump[1], "--actions", "Continue"), full, dump[1])
 		assertUUIDDisplay(t, show("session", "dumps"), full, dump[1])
 		assertUUIDDisplay(t, show("session", "dumps", "--all"), full, dump[1])
+	}
+}
+
+// A bad value stops the commands that read tasks, before they change anything.
+// It must not take away the help, or the setup a launcher runs first.
+func TestUUIDDisplayInvalidValueStopsOnlyTaskCommands(t *testing.T) {
+	t.Parallel()
+
+	h := testharness.NewHarness(t, "project-uuid", "session-uuid")
+	env := flowEnv(h)
+	env.UUIDDisplay = "wide"
+
+	if code, _, stderr := run(t, context.Background(), env, "plan", "display", "Task"); code == 0 || !strings.Contains(stderr, "ACTION:") {
+		t.Fatalf("plan with a bad value = code %d, stderr %q; want an actionable refusal", code, stderr)
+	}
+	if _, err := os.Stat(h.DatabasePath); !os.IsNotExist(err) {
+		t.Fatalf("a refused plan touched the database: %v", err)
+	}
+
+	source := h.WriteFile(t, "source.json", []byte(`[
+  {"uuid": "11111111-1111-4111-8111-111111111111", "project": "parity", "description": "Imported", "status": "pending"}
+]`))
+	for _, args := range [][]string{
+		{"help"}, {"help", "status"}, {"skill"}, {"info"}, {"init"},
+		{"migrate", "taskwarrior", "--source", source, "--apply"},
+		{"migrate", "taskwarrior", "--issues"},
+	} {
+		if code, _, stderr := run(t, context.Background(), env, args...); code != 0 {
+			t.Errorf("%v = code %d, stderr %q; want it to ignore the display value", args, code, stderr)
+		}
+	}
+	if _, err := flow.Init(context.Background(), env); err != nil {
+		t.Errorf("Init = %v, want it to ignore the display value", err)
+	}
+
+	for _, args := range [][]string{{"status"}, {"next"}, {"focus"}, {"done", "11111111"}, {"session", "list"}} {
+		code, _, stderr := run(t, context.Background(), env, args...)
+		if code == 0 || !strings.Contains(stderr, `"wide"`) || !strings.Contains(stderr, "short and full") || !strings.Contains(stderr, "ACTION:") {
+			t.Errorf("%v = code %d, stderr %q; want an error that names the valid values", args, code, stderr)
+		}
 	}
 }

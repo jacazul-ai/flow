@@ -137,9 +137,6 @@ func WithAppOptions(opts *AppOptions, fns ...AppOptionsFunc) func(
 
 // Resolve fills project-scoped options from flags first, then the runtime context.
 func Resolve(opts *AppOptions) error {
-	if err := resolveUUIDDisplay(opts); err != nil {
-		return err
-	}
 	if opts.TaskBinary == "" {
 		opts.TaskBinary = opts.Runtime.TaskBinary
 	}
@@ -245,9 +242,11 @@ func Resolve(opts *AppOptions) error {
 	return nil
 }
 
-// resolveUUIDDisplay uses an explicit CLI value first, followed by the
-// caller's resolved runtime default, and finally the built-in short mode.
-func resolveUUIDDisplay(opts *AppOptions) error {
+// ResolveUUIDDisplay sets DisplayMode from an explicit CLI value first, then the
+// caller's resolved runtime default, and finally the built-in short mode. It is
+// apart from Resolve because only commands that read tasks need the value: a
+// bad one must not stop the help, init, or a migration.
+func ResolveUUIDDisplay(opts *AppOptions) error {
 	value := opts.Runtime.UUIDDisplay
 	source := "the runtime setting"
 	if opts.UUIDDisplay != nil {
