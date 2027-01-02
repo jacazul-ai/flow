@@ -1,0 +1,31 @@
+name: Maintainer edits
+
+# Fork pull requests must let maintainers push to their branch. The job only
+# reads the pull request from the API: it never checks out or runs its code.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  maintainer-edits:
+    # A branch of this repository needs no permission; a skipped job passes.
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check "Allow edits by maintainers"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          # Ask the API, not the event, so a new run sees the current value.
+          allowed=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .maintainer_can_modify)
+          if [ "$allowed" = "true" ]; then
+            echo "Maintainers can edit this pull request."
+            exit 0
+          fi
+          echo "::error::Maintainers cannot push to this pull request. ACTION: Turn on 'Allow edits by maintainers' in the pull request sidebar, then edit the description or push a commit to run this check again. A fork owned by an organization has no such option: say so in a comment. See CONTRIBUTING.md."
+          exit 1

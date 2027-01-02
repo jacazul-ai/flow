@@ -114,6 +114,8 @@ The local engine should also be designed so it can connect to a centralized serv
   context model, event log, and connector boundaries.
 - [Agent workflow reference](docs/AGENT-WORKFLOW-REFERENCE.md): the evidence
   boundary for parity tests against `tw-flow`.
+- [Contributing](CONTRIBUTING.md): checks to run, and what maintainers need from
+  a pull request.
 
 ## Consumer project
 
