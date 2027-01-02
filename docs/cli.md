@@ -587,8 +587,9 @@ not use the setting and still run.
 
 The setting changes only what text output shows. Structured formats keep the
 full `id` and the short `short_id`, and a new session dump always stores the
-full task UUID, so its restore command cannot become ambiguous. A cached text
-report is rendered again after the setting changes.
+full task UUID, so its restore command cannot become ambiguous. `session dump`
+prints the text it saved, so it shows full task UUIDs even when the setting is
+`short`. A cached text report is rendered again after the setting changes.
 
 The root help is a navigation map; command-specific help is the detailed
 operational contract.
