@@ -5,7 +5,7 @@ Spike for [#12](https://github.com/jacazul-ai/flow/issues/12), run on
 
 ## Question
 
-`jczl-flow` uses the pure-Go `modernc.org/sqlite` driver and builds with
+`jacazul-flow` uses the pure-Go `modernc.org/sqlite` driver and builds with
 `CGO_ENABLED=0`. Is it measurably slower than the cgo driver
 `github.com/mattn/go-sqlite3` for the workload this engine actually runs,
 and is the difference large enough to give up static, toolchain-free builds?
@@ -28,7 +28,7 @@ it is now bounded.**
   mattn median delta stayed below 10 ms on every path. The driver question is
   closed for this workload; static, cgo-free builds still win operationally.
 - Against the reference `tw-flow` on a fixture of the same shape,
-  `jczl-flow` remains 2x to 173x faster per command. The query-bound fix
+  `jacazul-flow` remains 2x to 173x faster per command. The query-bound fix
   removes the Go port's quadratic ticket-resolution artifact.
 
 The benchmark records the driver result rather than silently discarding it:
@@ -221,11 +221,11 @@ a fixture of the same shape: 20 initiatives, 400 chained tasks, 800 notes,
 160 completed with an outcome, built through `tw-flow` itself. It ran in an
 isolated Taskwarrior sandbox using the isolation recipe of the reference
 test suite (`TASKDATA`, `TASKRC`, `JACAZUL_HOME` and `JACAZUL_PROJECT`
-pointed at the sandbox, `JACAZUL_SESSION` unset). `jczl-flow` used the `modernc`
-build. The engines were interleaved on every iteration: 2 warm-up runs and
-20 measured runs per command.
+pointed at the sandbox, `JACAZUL_SESSION` unset). `jacazul-flow` used the
+`modernc` build. The engines were interleaved on every iteration: 2 warm-up
+runs and 20 measured runs per command.
 
-| Command | `jczl-flow` median | `tw-flow` median | Ratio |
+| Command | `jacazul-flow` median | `tw-flow` median | Ratio |
 |---|---:|---:|---:|
 | `help` | 7.5 ms | 96.9 ms | 13x |
 | `plans --force` | 73.5 ms | 161.0 ms | 2.2x |

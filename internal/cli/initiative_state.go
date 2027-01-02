@@ -29,7 +29,7 @@ func (cmd *ActivateCommand) Execute(args []string) error {
 
 func setInitiativeState(opts *config.AppOptions, args []string, state task.InitiativeStatus, command string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("%s requires one initiative name\nACTION: Run 'jczl-flow help %s'.", command, command)
+		return fmt.Errorf("%s requires one initiative name\nACTION: Run 'jacazul-flow help %s'.", command, command)
 	}
 	store, err := openStore(opts)
 	if err != nil {

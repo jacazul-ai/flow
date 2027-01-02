@@ -73,14 +73,14 @@ func TestTaskTitleLimitsGuideTheNextStep(t *testing.T) {
 				switch {
 				case tc.rejects:
 					assertContainsAll(t, output, "ERROR: task title has 121 characters; the maximum is 120",
-						"ACTION:", "50 to 79", "jczl-flow note")
+						"ACTION:", "50 to 79", "jacazul-flow note")
 				case tc.warns:
 					id := seed
 					if command == "plan" {
 						id = createdTaskIDs(output)[0]
 					}
 					assertContainsAll(t, output, "allowed up to 120", "ACTION:", "50 to 79",
-						"jczl-flow amend "+id+" description=", "jczl-flow note "+id+" decision")
+						"jacazul-flow amend "+id+" description=", "jacazul-flow note "+id+" decision")
 				case strings.Contains(output, "ACTION:"):
 					t.Fatalf("quiet title printed guidance: %q", output)
 				}
@@ -138,7 +138,7 @@ func TestInitiativeNameLimitsGuideTheNextStep(t *testing.T) {
 					assertContainsAll(t, output, "ERROR: initiative name has 121 characters; the maximum is 120")
 				}
 				if tc.rejects || tc.warns {
-					assertContainsAll(t, output, "ACTION:", "kebab-case", "jczl-flow goal")
+					assertContainsAll(t, output, "ACTION:", "kebab-case", "jacazul-flow goal")
 				}
 
 				plans, err := runFlow(t, harness, "plans", "--force")

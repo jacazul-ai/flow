@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-BINARY := bin/jczl-flow
+BINARY := bin/jacazul-flow
 
 .PHONY: build check clean fmt help skill test tidy vet
 
@@ -20,7 +20,7 @@ help:
 
 ## Build the standalone executable without cgo
 build:
-	CGO_ENABLED=0 go build -o $(BINARY) ./cmd/jczl-flow
+	CGO_ENABLED=0 go build -o $(BINARY) ./cmd/jacazul-flow
 
 ## Report unformatted files and go.mod drift without changing them
 check:
@@ -42,7 +42,7 @@ fmt:
 
 ## Render the agent skill into SKILLS/
 skill:
-	go run ./cmd/jczl-flow skill --out SKILLS/jacazul-flow
+	go run ./cmd/jacazul-flow skill --out SKILLS/jacazul-flow
 
 ## Run unit tests with race detection and no cache
 test:

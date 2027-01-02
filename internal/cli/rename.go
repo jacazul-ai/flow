@@ -15,7 +15,7 @@ type RenameCommand struct {
 // Execute renames one initiative.
 func (cmd *RenameCommand) Execute(args []string) error {
 	if len(args) != 2 {
-		return fmt.Errorf("rename requires old and new initiative names\nACTION: Run 'jczl-flow rename <old-name> <new-name>'.")
+		return fmt.Errorf("rename requires old and new initiative names\nACTION: Run 'jacazul-flow rename <old-name> <new-name>'.")
 	}
 	store, err := openStore(cmd.appOpts)
 	if err != nil {

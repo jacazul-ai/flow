@@ -14,10 +14,10 @@ The engine answers to four names, one per layer:
 |---|---|
 | `github.com/jacazul-ai/flow` | Go module |
 | `flow` | public Go package: `flow.Run` runs commands; `flow.Init` and `flow.MigrateTaskwarrior` settle storage |
-| `jczl-flow` | binary built from `cmd/jczl-flow`, and the command agents run |
+| `jacazul-flow` | binary built from `cmd/jacazul-flow`, and the command agents run |
 | `jacazul flow` | the same engine embedded in the Go `jacazul` launcher |
 
-`jczl-flow` is the command form that the generated agent skill, the help, and
+`jacazul-flow` is the command form that the generated agent skill, the help, and
 this documentation teach. The script-based launcher is to use that binary as
 its workflow engine. The Go `jacazul` launcher imports the same engine as a
 library and exposes it as `jacazul flow`.
@@ -83,7 +83,7 @@ The migration scope includes:
 - UUID-first task references
 - output caching for repeated status/dashboard calls
 
-Long-term, `flow` should implement the Taskwarrior-like behavior needed by Jacazul workflows directly in Go. Taskwarrior compatibility is a design constraint, not the final architecture. The one-time migration boundary may invoke the `task` executable directly to read legacy data from an existing `tw-flow` workflow; launchers can pass its resolved path through `--task-binary` or `flow.Env.TaskBinary`, and operators can provide an explicit `--legacy-map` for reviewed historical prefixes. Green-field projects start directly with native `flow`; normal `jczl-flow` runtime never depends on Taskwarrior.
+Long-term, `flow` should implement the Taskwarrior-like behavior needed by Jacazul workflows directly in Go. Taskwarrior compatibility is a design constraint, not the final architecture. The one-time migration boundary may invoke the `task` executable directly to read legacy data from an existing `tw-flow` workflow; launchers can pass its resolved path through `--task-binary` or `flow.Env.TaskBinary`, and operators can provide an explicit `--legacy-map` for reviewed historical prefixes. Green-field projects start directly with native `flow`; normal `jacazul-flow` runtime never depends on Taskwarrior.
 
 The local engine should also be designed so it can connect to a centralized server in the future. That server would orchestrate tasks, context, session state, and agent workflow coordination across machines or agents when needed.
 
@@ -128,7 +128,7 @@ The primary consumer will be:
 The CLI follows a Git-like command model:
 
 ```text
-jczl-flow <command> [<args>]
+jacazul-flow <command> [<args>]
 ```
 
 The global layer parses global options and dispatches to a command. After dispatch, the command owns its arguments.
@@ -136,13 +136,13 @@ The global layer parses global options and dispatches to a command. After dispat
 Examples of the intended shape:
 
 ```text
-jczl-flow help
-jczl-flow help <command>
-jczl-flow skill
-jczl-flow plan <name> ...
-jczl-flow focus task <uuid>
-jczl-flow status
-jczl-flow ponder
+jacazul-flow help
+jacazul-flow help <command>
+jacazul-flow skill
+jacazul-flow plan <name> ...
+jacazul-flow focus task <uuid>
+jacazul-flow status
+jacazul-flow ponder
 ```
 
 The command registry should become the source of truth for command metadata, routing, and help rendering. The parser is an implementation detail; it should not dictate the user experience.
@@ -150,17 +150,17 @@ The command registry should become the source of truth for command metadata, rou
 Agent-facing help is an operational briefing, not a short usage line:
 
 ```text
-jczl-flow help
-jczl-flow help plan
+jacazul-flow help
+jacazul-flow help plan
 ```
 
 Help explains the workflow role, prerequisites, dependency effects, state
 transitions, output, actionable errors, examples, and the next valid command.
-`jczl-flow skill` renders the canonical `jacazul-flow` agent skill from the same
-command metadata and workflow catalogs, always with the `jczl-flow` command
-form; `--out <dir>` writes its full reference tree.
-Errors follow the `Error as Prompt` contract and include an `ACTION:` whenever
-the agent needs to recover.
+`jacazul-flow skill` renders the canonical `jacazul-flow` agent skill from the
+same command metadata and workflow catalogs, always with the `jacazul-flow`
+command form; `--out <dir>` writes its full reference tree. Errors follow the
+`Error as Prompt` contract and include an `ACTION:` whenever the agent needs
+to recover.
 
 ## Local storage direction
 
@@ -177,11 +177,12 @@ stay inside `internal/storage/sqlite`; no command touches database files
 directly. Commands that open SQLite check the embedded schema first: fresh and
 current databases stay silent, older databases announce and apply pending
 migrations, and newer databases fail with actionable guidance. The database is
-created lazily by the first command that needs it; `jczl-flow init [--verbose]`
-creates or upgrades it on demand without writing workflow state, so a launcher
-can settle storage before any workflow command runs. That explicit SQL is the
-storage layer; moving it onto [`sqlok`](https://github.com/candango/sqlok) is
-out of scope, see [Architecture](docs/ARCHITECTURE.md#sql-layer).
+created lazily by the first command that needs it; `jacazul-flow init
+[--verbose]` creates or upgrades it on demand without writing workflow state,
+so a launcher can settle storage before any workflow command runs. That
+explicit SQL is the storage layer; moving it onto
+[`sqlok`](https://github.com/candango/sqlok) is out of scope, see
+[Architecture](docs/ARCHITECTURE.md#sql-layer).
 
 Pre-Goose v2/v3 databases with task lifecycle columns are not adopted
 automatically. Keep a backup and open the database with a release that still
@@ -213,10 +214,10 @@ Tasks inside an initiative form a dependency chain. A blocked task cannot be
 started until its dependency is complete:
 
 ```bash
-jczl-flow plan parity "Define schema" "Implement store"
-jczl-flow execute <first-uuid>
-jczl-flow outcome <first-uuid> "Schema defined"
-jczl-flow done <first-uuid>
+jacazul-flow plan parity "Define schema" "Implement store"
+jacazul-flow execute <first-uuid>
+jacazul-flow outcome <first-uuid> "Schema defined"
+jacazul-flow done <first-uuid>
 ```
 
 Keep task titles and initiative names short: long ones are warned about, then
@@ -224,7 +225,7 @@ rejected. [docs/cli.md](docs/cli.md) has the limits and where the remaining
 context goes.
 
 `done` requires an `OUTCOME` and reports the next task released by the chain.
-Use `jczl-flow help <command>` for prerequisites, side effects, recovery actions,
+Use `jacazul-flow help <command>` for prerequisites, side effects, recovery actions,
 and the next valid command.
 
 ## Focus and session switching
@@ -235,14 +236,14 @@ the global focus. The task stack makes switching work safe without losing the
 initiative anchor:
 
 ```bash
-jczl-flow focus plan parity
-jczl-flow focus task <uuid>
-jczl-flow focus pop
-jczl-flow focus clear
-jczl-flow session list
-jczl-flow session dump
-jczl-flow session finalize <dump-id> --actions "Run the next command"
-jczl-flow session dumps --all
+jacazul-flow focus plan parity
+jacazul-flow focus task <uuid>
+jacazul-flow focus pop
+jacazul-flow focus clear
+jacazul-flow session list
+jacazul-flow session dump
+jacazul-flow session finalize <dump-id> --actions "Run the next command"
+jacazul-flow session dumps --all
 ```
 
 `session dump` creates an append-only draft with fixed Focus, References,
@@ -266,12 +267,12 @@ structured reports and stored data stay the same.
 
 Report commands render `text` by default and accept `--format json`,
 `--format jsonl` or `--format xml` for a program or an agent that parses the
-result. `JACAZUL_FLOW_FORMAT` sets the default for standalone `jczl-flow`;
+result. `JACAZUL_FLOW_FORMAT` sets the default for standalone `jacazul-flow`;
 embedding callers pass `flow.Env.Format` instead. A cached report keeps its
 records and says so in `meta.cached`:
 
 ```bash
-jczl-flow status --format json
+jacazul-flow status --format json
 ```
 
 [Output formats](docs/output-formats.md) is the contract: envelope, records,
@@ -334,7 +335,7 @@ make test     # go clean -testcache && go test -race -v ./...
 make vet      # go vet ./...
 make check    # gofmt -l and go mod tidy -diff, changes nothing
 make skill    # render the agent skill into SKILLS/jacazul-flow
-make build    # CGO_ENABLED=0 go build -o bin/jczl-flow ./cmd/jczl-flow
+make build    # CGO_ENABLED=0 go build -o bin/jacazul-flow ./cmd/jacazul-flow
 ```
 
 `make test` always runs with the race detector and without the test cache.
@@ -345,7 +346,7 @@ touch a real `JACAZUL_HOME`, a real workflow database, or the network.
 To install the standalone executable without cloning:
 
 ```bash
-go install github.com/jacazul-ai/flow/cmd/jczl-flow@latest
+go install github.com/jacazul-ai/flow/cmd/jacazul-flow@latest
 ```
 
 ## Current status

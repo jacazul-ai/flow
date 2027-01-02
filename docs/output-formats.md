@@ -58,7 +58,7 @@ contract test, and a format preference does not get an exception:
 
 - `flow.Env` carries a `Format` field;
 - `EnvFromOS` reads `JACAZUL_FLOW_FORMAT`, because it is the one function
-  that exists to do so, and only standalone `jczl-flow` uses it;
+  that exists to do so, and only standalone `jacazul-flow` uses it;
 - `jacazul` passes the value it already resolved from its own configuration.
 
 The injected default applies only to report commands. A command that changes

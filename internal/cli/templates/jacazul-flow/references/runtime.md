@@ -27,7 +27,7 @@ invoke Taskwarrior.
 opening storage.
 
 ```bash
-jczl-flow info
+jacazul-flow info
 ```
 
 `init` creates or upgrades the project database on demand and writes no
@@ -37,7 +37,7 @@ never reads Taskwarrior data: a project with an unmigrated `tw-flow` silo must
 migrate it first, because an empty database blocks that migration.
 
 ```bash
-jczl-flow init --verbose
+jacazul-flow init --verbose
 ```
 
 ## Schema upgrades
@@ -58,4 +58,4 @@ supports pre-Goose v2/v3 adoption before upgrading.
 |---|---|
 {% for command in topics.runtime.Commands %}| `{{ command.Name|safe }}` | {{ command.Summary|safe }}{% if command.Aliases %} (alias: {{ command.Aliases|join:", "|safe }}){% endif %} |
 {% endfor %}
-Run `jczl-flow help <command>` for the syntax of each one.
+Run `jacazul-flow help <command>` for the syntax of each one.

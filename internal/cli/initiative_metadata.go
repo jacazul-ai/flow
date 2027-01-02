@@ -13,7 +13,7 @@ type GoalCommand struct {
 // Execute stores all remaining arguments as one initiative goal.
 func (cmd *GoalCommand) Execute(args []string) error {
 	if len(args) < 2 {
-		return fmt.Errorf("goal requires an initiative reference and message\nACTION: Run 'jczl-flow goal <initiative> <message>'.")
+		return fmt.Errorf("goal requires an initiative reference and message\nACTION: Run 'jacazul-flow goal <initiative> <message>'.")
 	}
 	store, err := openStore(cmd.appOpts)
 	if err != nil {

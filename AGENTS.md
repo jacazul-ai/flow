@@ -150,7 +150,7 @@ Preserve these domain contracts unless a design decision explicitly changes
 ## Repository Layout
 
 ```text
-cmd/jczl-flow/    CLI executable entry point: main.go only
+cmd/jacazul-flow/ CLI executable entry point: main.go only
 cmd/jczl-silo/    development tool that generates silos: main.go only
 flow.go           public boundary: Run, Init, MigrateTaskwarrior, Env, Streams, EnvFromOS
 *_test.go         tests of the public Go API: Run, Init, MigrateTaskwarrior, embedding
@@ -166,7 +166,7 @@ go.mod            module and dependency declarations
 The command model is intentionally Git-like:
 
 ```text
-jczl-flow <command> [<args>]
+jacazul-flow <command> [<args>]
 ```
 
 The command registry should become the source of truth for command metadata,
@@ -186,7 +186,7 @@ or a behavioral source for workflow semantics. The parent
 
 Adopt the following composition style for `flow`:
 
-- Keep `cmd/jczl-flow/` to `main.go` only: build `Env` and `Streams`, call
+- Keep `cmd/jacazul-flow/` to `main.go` only: build `Env` and `Streams`, call
   `flow.Run`, and map its result to the exit status. Tests, helpers, and
   fixtures never live under `cmd/`; another binary gets its own
   `cmd/<name>/main.go`.
@@ -268,8 +268,8 @@ Adopt the following composition style for `flow`:
   Update its source templates under `internal/cli/templates/jacazul-flow/` and
   the command table in `internal/cli/command_specs.go` when behavior or
   help changes; never fix only a rendered artifact.
-- Run the skill contract tests and verify `jczl-flow skill` renders the updated
-  hub and references. `SKILLS/jacazul-flow` is a committed render: run
+- Run the skill contract tests and verify `jacazul-flow skill` renders the
+  updated hub and references. `SKILLS/jacazul-flow` is a committed render: run
   `make skill` after changing a template or the registry; a contract test
   fails when it is behind. Keep `docs/jacazul-flow-skill.md` synchronized with
   generator guarantees and decisions; generated skill output must not teach a
@@ -390,7 +390,7 @@ make test     # go clean -testcache && go test -race -v ./...
 ```
 
 It always runs with the race detector and without the test cache, so there is
-no separate race target to remember. `make build` produces `bin/jczl-flow`
+no separate race target to remember. `make build` produces `bin/jacazul-flow`
 with `CGO_ENABLED=0`, which holds the pure-Go driver in place. If `goimports` is unavailable, use
 `gofmt` and report that import organization was skipped. Add focused tests for
 new command behavior and regression tests for compatibility-sensitive workflow

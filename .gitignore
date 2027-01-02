@@ -1,6 +1,6 @@
 # Built executables
 /bin/
-/jczl-flow
+/jacazul-flow
 /jczl-silo
 
 # Test and profiling output

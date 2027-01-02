@@ -169,17 +169,17 @@ reintroducing Taskwarrior as the native source of truth:
 The native context command surface is:
 
 ```text
-jczl-flow note <uuid> <type> <message...>
-jczl-flow notes <uuid>
-jczl-flow context <uuid>
-jczl-flow ticket <uuid> <ticket>
-jczl-flow handoff <uuid> <message...>
-jczl-flow focus ind task <uuid>
-jczl-flow focus back
-jczl-flow session <list|show|resume|ack|dump|finalize|dumps|purge>
-jczl-flow active [initiative]
-jczl-flow blocked [initiative]
-jczl-flow overdue [initiative]
+jacazul-flow note <uuid> <type> <message...>
+jacazul-flow notes <uuid>
+jacazul-flow context <uuid>
+jacazul-flow ticket <uuid> <ticket>
+jacazul-flow handoff <uuid> <message...>
+jacazul-flow focus ind task <uuid>
+jacazul-flow focus back
+jacazul-flow session <list|show|resume|ack|dump|finalize|dumps|purge>
+jacazul-flow active [initiative]
+jacazul-flow blocked [initiative]
+jacazul-flow overdue [initiative]
 ```
 
 `note` normalizes semantic aliases to uppercase kinds, `notes` exposes
@@ -272,7 +272,7 @@ Follow the `nvimim` CLI pattern:
 
 ```text
 flow.go                    public boundary: Run, Env, Streams, EnvFromOS
-cmd/jczl-flow/main.go      thin main: builds Env and Streams, maps the exit code
+cmd/jacazul-flow/main.go   thin main: builds Env and Streams, maps the exit code
 *_test.go                  tests of the public Go API
 internal/contracttest/     command contract tests, through flow.Run
 internal/config/           option resolution and the per-invocation handoff

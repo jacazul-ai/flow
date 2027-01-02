@@ -31,7 +31,7 @@ func (cmd *HelpCommand) Execute(args []string) error {
 	if command != "" && command != "help" {
 		entry, ok := registry.Find(command)
 		if !ok {
-			return fmt.Errorf("unknown help topic %q; use 'jczl-flow help' to list commands", command)
+			return fmt.Errorf("unknown help topic %q; use 'jacazul-flow help' to list commands", command)
 		}
 		writeCommandHelp(cmd.appOpts.Out(), entry)
 		return nil
@@ -47,7 +47,7 @@ func PrintRootHelp(writer io.Writer) {
 }
 
 func writeRootHelp(writer io.Writer) {
-	fmt.Fprintln(writer, "jczl-flow — local project workflow engine")
+	fmt.Fprintln(writer, "jacazul-flow — local project workflow engine")
 	fmt.Fprintln(writer, "")
 	fmt.Fprintln(writer, "ROLE")
 	fmt.Fprintln(writer, "  Preserve initiatives, chained tasks, dependencies, focus, and context.")
@@ -70,15 +70,15 @@ func writeRootHelp(writer io.Writer) {
 		fmt.Fprintln(writer, "")
 	}
 	fmt.Fprintln(writer, "ALIASES")
-	fmt.Fprintln(writer, "  Use 'jczl-flow help <alias>' for compatibility command details.")
+	fmt.Fprintln(writer, "  Use 'jacazul-flow help <alias>' for compatibility command details.")
 	fmt.Fprintln(writer, "")
 	fmt.Fprintln(writer, "AGENT RULES")
 	fmt.Fprintln(writer, "  Use short UUIDs by default (or --uuid-display=full), but resolve and persist full UUIDs.")
 	fmt.Fprintln(writer, "  Read status before acting. Treat errors and ACTION lines as workflow guidance.")
-	fmt.Fprintln(writer, "  Use 'jczl-flow help <command>' for prerequisites, effects, examples, and next action.")
+	fmt.Fprintln(writer, "  Use 'jacazul-flow help <command>' for prerequisites, effects, examples, and next action.")
 	fmt.Fprintln(writer, "")
 	fmt.Fprintln(writer, "NEXT")
-	fmt.Fprintln(writer, "  Run 'jczl-flow status' to see the current project's pending work.")
+	fmt.Fprintln(writer, "  Run 'jacazul-flow status' to see the current project's pending work.")
 	fmt.Fprintln(writer, "")
 	writeGlobalOptions(writer)
 }
@@ -97,7 +97,7 @@ func helpGroupOrder() []string {
 }
 
 func writeCommandHelp(writer io.Writer, entry CommandSpec) {
-	fmt.Fprintf(writer, "jczl-flow %s — %s\n\n", entry.Name, entry.Summary)
+	fmt.Fprintf(writer, "jacazul-flow %s — %s\n\n", entry.Name, entry.Summary)
 	fmt.Fprintf(writer, "USAGE\n  %s\n\n", entry.ArgsUsage)
 	fmt.Fprintf(writer, "ROLE\n  %s\n\n", entry.Description)
 	writeList(writer, "PREREQUISITES", entry.Prerequisites)

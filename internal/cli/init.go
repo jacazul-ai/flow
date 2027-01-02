@@ -62,7 +62,7 @@ type InitCommand struct {
 // Execute settles the project database and reports what that changed.
 func (cmd *InitCommand) Execute(args []string) error {
 	if len(args) != 0 {
-		return fmt.Errorf("init accepts no arguments\nACTION: Run 'jczl-flow init', or 'jczl-flow help init' for its options.")
+		return fmt.Errorf("init accepts no arguments\nACTION: Run 'jacazul-flow init', or 'jacazul-flow help init' for its options.")
 	}
 	result, err := InitStorage(cmd.appOpts)
 	if err != nil {

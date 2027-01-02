@@ -43,7 +43,7 @@ type OutcomeCommand struct {
 // Execute records all remaining arguments as one outcome message.
 func (cmd *OutcomeCommand) Execute(args []string) error {
 	if len(args) < 2 {
-		return fmt.Errorf("outcome requires a task UUID and message\nACTION: Run 'jczl-flow outcome <uuid> <message>'.")
+		return fmt.Errorf("outcome requires a task UUID and message\nACTION: Run 'jacazul-flow outcome <uuid> <message>'.")
 	}
 	store, err := openStore(cmd.appOpts)
 	if err != nil {

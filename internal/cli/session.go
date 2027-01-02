@@ -27,7 +27,7 @@ type SessionCommand struct {
 
 // Execute requires a session subcommand.
 func (cmd *SessionCommand) Execute(args []string) error {
-	return fmt.Errorf("session requires a subcommand\nACTION: Run 'jczl-flow help session'.")
+	return fmt.Errorf("session requires a subcommand\nACTION: Run 'jacazul-flow help session'.")
 }
 
 // SessionListCommand lists persisted sessions for the current project.
@@ -571,9 +571,9 @@ func renderSessionDump(ctx context.Context, store *sqlite.Store, opts *config.Ap
 	}
 	output.WriteString("\n**Restore focus:**\n\n")
 	if focus.FocusedTaskID != "" {
-		output.WriteString(fmt.Sprintf("jczl-flow focus task %s\n", focus.FocusedTaskID))
+		output.WriteString(fmt.Sprintf("jacazul-flow focus task %s\n", focus.FocusedTaskID))
 	} else if focus.InitiativeID != "" {
-		output.WriteString(fmt.Sprintf("jczl-flow focus plan %s\n", focus.InitiativeID))
+		output.WriteString(fmt.Sprintf("jacazul-flow focus plan %s\n", focus.InitiativeID))
 	} else {
 		output.WriteString("No focus command.\n")
 	}

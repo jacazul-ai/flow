@@ -28,7 +28,7 @@ func (cmd *MigrateCommand) SetAppOptions(opts *config.AppOptions) {
 
 // Execute requires a migration source subcommand.
 func (cmd *MigrateCommand) Execute(args []string) error {
-	return fmt.Errorf("migrate requires a subcommand\nACTION: Run 'jczl-flow help migrate'.")
+	return fmt.Errorf("migrate requires a subcommand\nACTION: Run 'jacazul-flow help migrate'.")
 }
 
 // TaskwarriorMigrationCommand imports Taskwarrior state into native flow.

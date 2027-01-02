@@ -14,7 +14,7 @@ type NextCommand struct {
 // Execute renders pending tasks whose dependencies are complete.
 func (cmd *NextCommand) Execute(args []string) error {
 	if len(args) > 1 {
-		return fmt.Errorf("next accepts at most one initiative name\nACTION: Run 'jczl-flow next [initiative]'.")
+		return fmt.Errorf("next accepts at most one initiative name\nACTION: Run 'jacazul-flow next [initiative]'.")
 	}
 	format, err := cmd.resolve(cmd.appOpts)
 	if err != nil {

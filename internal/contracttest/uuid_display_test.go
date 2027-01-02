@@ -151,7 +151,7 @@ func TestUUIDDisplaySavedDumpAlwaysUsesFullTaskReference(t *testing.T) {
 			t.Errorf("dump exit %d: %q", code, stderr)
 			continue
 		}
-		if !strings.Contains(output, "**Task:** `"+id+"`") || !strings.Contains(output, "jczl-flow focus task "+id+"\n") {
+		if !strings.Contains(output, "**Task:** `"+id+"`") || !strings.Contains(output, "jacazul-flow focus task "+id+"\n") {
 			t.Fatalf("dump must preserve the full task UUID: %s", output)
 		}
 		match := regexp.MustCompile(`Session dump draft ([0-9a-f-]+) created`).FindStringSubmatch(output)
@@ -167,7 +167,7 @@ func TestUUIDDisplaySavedDumpAlwaysUsesFullTaskReference(t *testing.T) {
 		}
 		mustFlow(t, h, "session", "finalize", match[1], "--actions", "Continue task")
 		resumed := mustFlow(t, h, mode, "session", "resume")
-		if !strings.Contains(resumed, "jczl-flow focus task "+id+"\n") {
+		if !strings.Contains(resumed, "jacazul-flow focus task "+id+"\n") {
 			t.Fatal(resumed)
 		}
 		mustFlow(t, h, mode, "focus", "task", id)

@@ -37,7 +37,7 @@ mandatory, default priority, and raise priority with `urgent` only for the
 immediate focus or a blocker, never while planning.
 
 ```bash
-jczl-flow plan parity 'DESIGN|Define schema' 'EXECUTE|Implement store||tomorrow'
+jacazul-flow plan parity 'DESIGN|Define schema' 'EXECUTE|Implement store||tomorrow'
 ```
 
 ## Stored tags
@@ -97,12 +97,12 @@ Dependencies express order; do not hide ordering in prose.
 6. Re-anchor to a ready task of the same initiative ([focus](focus.md)).
 
 ```bash
-jczl-flow plan parity 'DESIGN|Define schema' 'EXECUTE|Implement store'
-jczl-flow next parity
-jczl-flow execute <first-uuid>
-jczl-flow outcome <first-uuid> 'Schema defined and covered by contract tests'
-jczl-flow done <first-uuid>
-jczl-flow execute <second-uuid>
+jacazul-flow plan parity 'DESIGN|Define schema' 'EXECUTE|Implement store'
+jacazul-flow next parity
+jacazul-flow execute <first-uuid>
+jacazul-flow outcome <first-uuid> 'Schema defined and covered by contract tests'
+jacazul-flow done <first-uuid>
+jacazul-flow execute <second-uuid>
 ```
 
 - `reopen` returns a completed task to pending; `discard` drops a task and
@@ -129,4 +129,4 @@ jczl-flow execute <second-uuid>
 | `unblock` | Remove a task dependency |
 | `wait` | Postpone task readiness |
 
-Run `jczl-flow help <command>` for the syntax of each one.
+Run `jacazul-flow help <command>` for the syntax of each one.

@@ -73,9 +73,9 @@ neither replaces the project's knowledge repository.
 The first collaboration primitive is explicit initiative transport:
 
 ```text
-jczl-flow send <ini> --to <target>
-jczl-flow receive <ini>
-jczl-flow sync <ini>
+jacazul-flow send <ini> --to <target>
+jacazul-flow receive <ini>
+jacazul-flow sync <ini>
 ```
 
 `send` and `receive` establish a portable workflow handoff. `sync` reconciles

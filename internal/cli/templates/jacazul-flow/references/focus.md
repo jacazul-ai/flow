@@ -36,11 +36,11 @@ in an independent focus stays independent.
 - `focus clear` removes the anchor but keeps the session record.
 
 ```bash
-jczl-flow plan parity 'Define schema' 'Implement store'
-jczl-flow focus plan parity
-jczl-flow focus task <first-uuid>
-jczl-flow focus pop
-jczl-flow focus show
+jacazul-flow plan parity 'Define schema' 'Implement store'
+jacazul-flow focus plan parity
+jacazul-flow focus task <first-uuid>
+jacazul-flow focus pop
+jacazul-flow focus show
 ```
 
 ## Independent focus
@@ -54,9 +54,9 @@ the next `focus ind`, and only
 `session purge --hard --confirm` deletes session history.
 
 ```bash
-jczl-flow plan parity 'Define schema'
-jczl-flow focus ind task <first-uuid>
-jczl-flow focus back
+jacazul-flow plan parity 'Define schema'
+jacazul-flow focus ind task <first-uuid>
+jacazul-flow focus back
 ```
 
 ## Re-anchor after done
@@ -67,11 +67,11 @@ task that is still blocked, and never jump to another initiative because of
 the project-wide urgency order.
 
 ```bash
-jczl-flow plan parity 'Define schema' 'Implement store'
-jczl-flow execute <first-uuid>
-jczl-flow outcome <first-uuid> 'Schema defined'
-jczl-flow done <first-uuid>
-jczl-flow focus task <second-uuid>
+jacazul-flow plan parity 'Define schema' 'Implement store'
+jacazul-flow execute <first-uuid>
+jacazul-flow outcome <first-uuid> 'Schema defined'
+jacazul-flow done <first-uuid>
+jacazul-flow focus task <second-uuid>
 ```
 
 ## Commands
@@ -80,4 +80,4 @@ jczl-flow focus task <second-uuid>
 |---|---|
 {% for command in topics.focus.Commands %}| `{{ command.Name|safe }}` | {{ command.Summary|safe }}{% if command.Aliases %} (alias: {{ command.Aliases|join:", "|safe }}){% endif %} |
 {% endfor %}
-Run `jczl-flow help <command>` for the syntax of each one.
+Run `jacazul-flow help <command>` for the syntax of each one.

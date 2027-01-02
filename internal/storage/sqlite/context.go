@@ -112,7 +112,7 @@ func (s *Store) DeleteAnnotation(ctx context.Context, taskID string, createdAt s
 		}
 		if removed == 0 {
 			return fmt.Errorf(
-				"no annotation found with timestamp [%s] on task %s\nACTION: Run 'jczl-flow notes %s' to list valid timestamps.",
+				"no annotation found with timestamp [%s] on task %s\nACTION: Run 'jacazul-flow notes %s' to list valid timestamps.",
 				createdAt, s.uuidDisplay.Format(current.ID), s.uuidDisplay.Format(current.ID),
 			)
 		}

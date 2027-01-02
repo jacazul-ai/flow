@@ -9,7 +9,7 @@ import (
 	"github.com/jacazul-ai/flow/internal/testharness"
 )
 
-const helpPinPrompt = "$ jczl-flow "
+const helpPinPrompt = "$ jacazul-flow "
 
 // TestHelpOutputIsPinned holds every help text and the usage error byte for
 // byte, so the command table can be restructured without changing what an agent

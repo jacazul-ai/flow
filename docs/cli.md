@@ -2,16 +2,16 @@
 
 `flow`'s root help is organized by operator intent rather than alphabetic
 command name. Use it to choose the workflow family first, then use
-`jczl-flow help <command>` for the exact contract.
+`jacazul-flow help <command>` for the exact contract.
 
 ```bash
-jczl-flow help
-jczl-flow --help
-jczl-flow help status
-jczl-flow help migrate
+jacazul-flow help
+jacazul-flow --help
+jacazul-flow help status
+jacazul-flow help migrate
 ```
 
-`jczl-flow help` and `jczl-flow --help` render the same agent-facing root briefing.
+`jacazul-flow help` and `jacazul-flow --help` render the same agent-facing root briefing.
 The parser remains responsible for recognizing options, but it does not own
 primary help presentation. Root help includes these global options:
 
@@ -37,7 +37,7 @@ removing a value-taking global option fails it, and the change must be
 announced to the launcher.
 
 Compatibility aliases remain routable and are documented with
-`jczl-flow help <alias>` without appearing as duplicate canonical commands in the
+`jacazul-flow help <alias>` without appearing as duplicate canonical commands in the
 root taxonomy. Legacy runtime flags are different: `--project-id` and
 `--session-id` are rejected by the new CLI.
 
@@ -51,19 +51,19 @@ deferred to [flow-config-layer / GitHub #18](https://github.com/jacazul-ai/flow/
 
 ## Canonical embedded skill
 
-`jczl-flow skill` prints the `SKILL.md` hub of the canonical `jacazul-flow`
-agent skill; `jczl-flow skill --out <dir>` writes the hub and its references
+`jacazul-flow skill` prints the `SKILL.md` hub of the canonical `jacazul-flow`
+agent skill; `jacazul-flow skill --out <dir>` writes the hub and its references
 below `<dir>`. The skill is generated from the command registry, the task and
 annotation catalogs, and the runtime names, and every example it contains is
-executed by the test suite. Rendered text always uses `jczl-flow ...`, the
+executed by the test suite. Rendered text always uses `jacazul-flow ...`, the
 same form as the help. The command never opens workflow storage. Layout, sources, guarantees, and known gaps are
 recorded in [jacazul-flow-skill.md](jacazul-flow-skill.md).
 
 ## Deterministic agent onboarding
 
-`jczl-flow onboard` is the one-shot bootstrap briefing for an agent. It composes
-existing workflow primitives without creating a second persistence model or
-replacing the individual commands:
+`jacazul-flow onboard` is the one-shot bootstrap briefing for an agent. It
+composes existing workflow primitives without creating a second persistence
+model or replacing the individual commands:
 
 1. render a pending session handoff first;
 2. render the current session focus and focused task context;
@@ -75,7 +75,7 @@ replacing the individual commands:
 
 ### Ponder dashboard
 
-`jczl-flow ponder` is bounded agent context with the shape of the reference
+`jacazul-flow ponder` is bounded agent context with the shape of the reference
 `tw-flow ponder`. Plans with nothing left to do are not listed in it; they are
 found through `plans --closed`. Its sections, in order:
 
@@ -103,11 +103,11 @@ list and count only in the `Registry`.
     Goal: Ship deterministic workflow parity
 ```
 
-`jczl-flow session dump` creates a native draft. Finalize it before delivery:
+`jacazul-flow session dump` creates a native draft. Finalize it before delivery:
 
 ```bash
-jczl-flow session dump
-jczl-flow session finalize <dump-id> \
+jacazul-flow session dump
+jacazul-flow session finalize <dump-id> \
   --references 'Refs: #27; internal/cli/session.go:223' \
   --actions 'Run the next command' \
   --notes 'Record gotchas and decisions'
@@ -117,7 +117,7 @@ The finalized dump contains fixed `Focus`, `References`, `Actions`, and `Notes`
 sections. `Actions` is mandatory; the other agent-owned fields may use their
 explicit empty defaults. `session resume` and `onboard` deliver the latest
 pending dump and record delivery without acknowledging it. Use
-`jczl-flow session ack` to release the next dump. A legacy tw-flow session
+`jacazul-flow session ack` to release the next dump. A legacy tw-flow session
 note arrives through `migrate taskwarrior` as the session's first dump, with
 its free text and no fixed sections, and follows the same lifecycle. Onboard is observational: it does not execute or
 start the focused task, and output failure leaves the native handoff pending for
@@ -125,14 +125,14 @@ retry.
 
 ### Runtime info report
 
-`jczl-flow info` resolves and reports the invocation context without opening
+`jacazul-flow info` resolves and reports the invocation context without opening
 SQLite or mutating runtime state. It shows project and session identity, home,
 Taskwarrior data, native and legacy database paths, output format, working
 directory, version, path existence, and the source of each resolved value.
 
 ```bash
-jczl-flow info
-jczl-flow info --format json
+jacazul-flow info
+jacazul-flow info --format json
 ```
 
 Sources are reported as `flag`, `environment`, `runtime`, `default`, or
@@ -141,16 +141,16 @@ read focus files, or create missing directories.
 
 ### Project database init
 
-`jczl-flow init` settles the project database ahead of the first workflow
+`jacazul-flow init` settles the project database ahead of the first workflow
 command. Any command that opens SQLite still creates the database lazily; `init`
 only makes that step explicit and observable. It accepts no arguments and reads
-the global `--verbose` flag, so `jczl-flow init --verbose` and
-`jczl-flow -v init` are equivalent.
+the global `--verbose` flag, so `jacazul-flow init --verbose` and
+`jacazul-flow -v init` are equivalent.
 
 ```bash
-jczl-flow init
-jczl-flow init --verbose
-jczl-flow --database-path /tmp/flow.sqlite3 init
+jacazul-flow init
+jacazul-flow init --verbose
+jacazul-flow --database-path /tmp/flow.sqlite3 init
 ```
 
 | Database state | stdout | stderr | Exit |
@@ -164,7 +164,7 @@ jczl-flow --database-path /tmp/flow.sqlite3 init
 `init` writes no initiatives, tasks, sessions, focus, or cache entries, and it
 never reads Taskwarrior data. That last rule is a trap for direct callers: a
 project that still has an unmigrated `tw-flow`/Taskwarrior silo must run
-`jczl-flow migrate taskwarrior` before the first `init`, because an empty
+`jacazul-flow migrate taskwarrior` before the first `init`, because an empty
 native database blocks that migration. The `jacazul` launcher checks the silo
 and migrates it before running any engine command that opens storage,
 including `init`, so the trap only applies when the engine is called directly.
@@ -199,7 +199,7 @@ it does not restore the v1 schema.
 
 ### Session list report
 
-`jczl-flow session list` renders the current state of every session of the
+`jacazul-flow session list` renders the current state of every session of the
 project as a compact text table:
 
 ```text
@@ -229,8 +229,8 @@ Structured formats preserve the existing session identity fields and add
 `scope`, `state`, `plan`, `task`, and `handoff` fields:
 
 ```bash
-jczl-flow session list --all
-jczl-flow session list --format json
+jacazul-flow session list --all
+jacazul-flow session list --format json
 ```
 
 ### Smart focus: global and independent scopes
@@ -265,7 +265,7 @@ keep their project-wide view.
 
 ### Leaving an independent focus
 
-`jczl-flow focus back` drops the current session's independent focus and its
+`jacazul-flow focus back` drops the current session's independent focus and its
 cached output and moves the session to the global focus; `session list` shows
 it with `SCOPE` `global`. Like removing the legacy `focus-<session>.json` file,
 it keeps the session's handoff notes and dumps: `session resume` now reads the
@@ -280,8 +280,8 @@ payloads. Each row includes the creation time, lifecycle status, short dump ID,
 and focus summary. Statuses are `draft`, `pending`, and `acknowledged`:
 
 ```bash
-jczl-flow session dumps
-jczl-flow session dumps --all
+jacazul-flow session dumps
+jacazul-flow session dumps --all
 ```
 
 The default view is session-scoped. `--all` adds the session ID and exposes
@@ -289,9 +289,9 @@ history, including logically purged sessions, until an explicit hard purge
 removes their records. Logical purge preserves session dumps and notes:
 
 ```bash
-jczl-flow session purge
-jczl-flow session purge --hard
-jczl-flow session purge --hard --confirm
+jacazul-flow session purge
+jacazul-flow session purge --hard
+jacazul-flow session purge --hard --confirm
 ```
 
 The default purge changes only the session state: it marks orphan sessions as
@@ -308,7 +308,7 @@ Initiatives keep contract metadata separate from task lifecycle and annotations.
 Set the first-class goal with:
 
 ```bash
-jczl-flow goal parity "Ship deterministic workflow parity"
+jacazul-flow goal parity "Ship deterministic workflow parity"
 ```
 
 `plans`, `ponder`, and structured reports render the goal and the persisted
@@ -341,9 +341,9 @@ one-word stored tags; tags are preserved in native storage, shown in text and
 structured task reports, and can be filtered with `+tag` and `-tag` predicates:
 
 ```bash
-jczl-flow status +research -legacy
-jczl-flow next parity +urgent
-jczl-flow amend 57c3fc80 +urgent -legacy
+jacazul-flow status +research -legacy
+jacazul-flow next parity +urgent
+jacazul-flow amend 57c3fc80 +urgent -legacy
 ```
 
 In filters, `+tag` requires a tag and `-tag` excludes it. In `amend`, `+tag`
@@ -462,9 +462,9 @@ canonical list:
 Detailed help remains available for aliases:
 
 ```bash
-jczl-flow help ini
-jczl-flow help initiatives
-jczl-flow help ship
+jacazul-flow help ini
+jacazul-flow help initiatives
+jacazul-flow help ship
 ```
 
 ## History references
@@ -472,10 +472,10 @@ jczl-flow help ship
 History requires an explicit subject scope:
 
 ```bash
-jczl-flow history task <task-reference>
-jczl-flow history initiative <initiative-reference>
-jczl-flow history ini <initiative-reference>
-jczl-flow history plan <initiative-reference>
+jacazul-flow history task <task-reference>
+jacazul-flow history initiative <initiative-reference>
+jacazul-flow history ini <initiative-reference>
+jacazul-flow history plan <initiative-reference>
 ```
 
 Task references accept a full or unambiguous short UUID. They are read as a
@@ -493,21 +493,22 @@ INITIATIVES:
 - [ACTIVE] parity [id:91b2c3d4] pending:2 active:0 completed:0 blocked:1
 ```
 
-A bare `jczl-flow history <reference>` is rejected with an `ACTION:` prompt; the
-CLI never guesses whether the reference identifies a task or initiative.
-Unknown and ambiguous references also return actionable errors. History reads
-only the selected project database and does not mutate workflow state.
+A bare `jacazul-flow history <reference>` is rejected with an `ACTION:`
+prompt; the CLI never guesses whether the reference identifies a task or
+initiative. Unknown and ambiguous references also return actionable errors.
+History reads only the selected project database and does not mutate workflow
+state.
 
 ## Organize pending tasks
 
 Organization is explicit and scoped to one initiative:
 
 ```bash
-jczl-flow organize order <initiative-reference> <task-reference> <task-reference> [...]
-jczl-flow organize first <initiative-reference> <task-reference>
-jczl-flow organize after <initiative-reference> <task-reference> <anchor-reference>
-jczl-flow organize block <initiative-reference> <task-reference> <task-reference> [...] --first
-jczl-flow organize block <initiative-reference> <task-reference> <task-reference> [...] --after <anchor-reference>
+jacazul-flow organize order <initiative-reference> <task-reference> <task-reference> [...]
+jacazul-flow organize first <initiative-reference> <task-reference>
+jacazul-flow organize after <initiative-reference> <task-reference> <anchor-reference>
+jacazul-flow organize block <initiative-reference> <task-reference> <task-reference> [...] --first
+jacazul-flow organize block <initiative-reference> <task-reference> <task-reference> [...] --after <anchor-reference>
 ```
 
 Initiative references accept an exact name, full ID, or unambiguous short ID.
@@ -520,17 +521,17 @@ ordered block while preserving the relative order of all omitted pending tasks.
 For example, after tasks `One` and `Two` are completed:
 
 ```bash
-jczl-flow organize order parity 6f6f6f6f 4f4f4f4f 5f5f5f5f 3f3f3f3f
-jczl-flow organize first parity 5f5f5f5f
-jczl-flow organize after parity 3f3f3f3f 5f5f5f5f
-jczl-flow organize block parity 6f6f6f6f 4f4f4f4f --after 5f5f5f5f
+jacazul-flow organize order parity 6f6f6f6f 4f4f4f4f 5f5f5f5f 3f3f3f3f
+jacazul-flow organize first parity 5f5f5f5f
+jacazul-flow organize after parity 3f3f3f3f 5f5f5f5f
+jacazul-flow organize block parity 6f6f6f6f 4f4f4f4f --after 5f5f5f5f
 ```
 
 Only pending tasks can be moved or used as anchors. Completed and active tasks,
 duplicate references, ambiguous UUIDs, and cross-project or cross-initiative
 references fail with `ACTION:` guidance. Blocked pending tasks may be reordered,
 but ordering never changes dependencies, completion state, wait dates, or
-readiness. Run `jczl-flow next <initiative>` after organizing to identify the
+readiness. Run `jacazul-flow next <initiative>` after organizing to identify the
 actual executable task.
 
 ## Recommended navigation loop
@@ -544,13 +545,13 @@ orient → inspect → focus → execute → outcome → done → next focus
 Typical sequence:
 
 ```bash
-jczl-flow status
-jczl-flow next <initiative>
-jczl-flow focus task <uuid>
-jczl-flow execute <uuid>
-jczl-flow outcome <uuid> "Describe the result"
-jczl-flow done <uuid>
-jczl-flow focus plan <initiative>
+jacazul-flow status
+jacazul-flow next <initiative>
+jacazul-flow focus task <uuid>
+jacazul-flow execute <uuid>
+jacazul-flow outcome <uuid> "Describe the result"
+jacazul-flow done <uuid>
+jacazul-flow focus plan <initiative>
 ```
 
 Do not execute a blocked task. `pending` is not equivalent to `ready`; native
@@ -567,14 +568,14 @@ Report commands (`status`, `ponder`, `plans`, `tree`, `next`, `active`,
 `blocked`, `overdue`, `history`, `context`, `notes`, `focus`, `session list`,
 `roadmap show`, `cache info` and `onboard`) take `--format text|json|jsonl|xml`.
 `text` is the default; `JACAZUL_FLOW_FORMAT` sets another default for
-standalone `jczl-flow`. Commands that change state take no `--format`. The
+standalone `jacazul-flow`. Commands that change state take no `--format`. The
 envelope, the record fields and the cache signal are specified in
 [Output formats](output-formats.md).
 
 ```bash
-jczl-flow status --format json
-jczl-flow next --format jsonl
-JACAZUL_FLOW_FORMAT=xml jczl-flow plans
+jacazul-flow status --format json
+jacazul-flow next --format jsonl
+JACAZUL_FLOW_FORMAT=xml jacazul-flow plans
 ```
 
 The full UUID is the identity of a task, and every command accepts it or an

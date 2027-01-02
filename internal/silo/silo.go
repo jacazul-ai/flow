@@ -122,7 +122,7 @@ func run(ctx context.Context, env flow.Env, args ...string) (string, error) {
 	var stdout, stderr bytes.Buffer
 	streams := flow.Streams{Stdin: strings.NewReader(""), Stdout: &stdout, Stderr: &stderr}
 	if code := flow.Run(ctx, args, env, streams); code != 0 {
-		return "", fmt.Errorf("silo: jczl-flow %s: exit status %d: %s", strings.Join(args, " "), code, strings.TrimSpace(stderr.String()))
+		return "", fmt.Errorf("silo: jacazul-flow %s: exit status %d: %s", strings.Join(args, " "), code, strings.TrimSpace(stderr.String()))
 	}
 	return stdout.String(), nil
 }

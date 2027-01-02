@@ -80,7 +80,7 @@ type SkillCommand struct {
 // opening workflow storage.
 func (cmd *SkillCommand) Execute(args []string) error {
 	if len(args) != 0 {
-		return fmt.Errorf("skill accepts no arguments\nACTION: Run 'jczl-flow skill' or 'jczl-flow skill --out <dir>'.")
+		return fmt.Errorf("skill accepts no arguments\nACTION: Run 'jacazul-flow skill' or 'jacazul-flow skill --out <dir>'.")
 	}
 
 	tree, err := renderSkillTree(defaultSkillSource())

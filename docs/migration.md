@@ -193,7 +193,7 @@ TARGET_DB="$TARGET_HOME/flow/$PROJECT_ID/flow.sqlite3"
 LEGACY_STATE="$(mktemp -d "${TMPDIR:-/tmp}/flow-legacy.XXXXXX")"
 TASK_BINARY="/path/to/task"
 
-jczl-flow \
+jacazul-flow \
   --home "$TARGET_HOME" \
   --project "$PROJECT_ID" \
   --database-path "$TARGET_DB" \
@@ -283,7 +283,7 @@ LEGACY_STATE="$WORK_DIR/legacy-state"
 
 mkdir -p "$LEGACY_STATE"
 
-jczl-flow \
+jacazul-flow \
   --home "$TARGET_HOME" \
   --project "$PROJECT_ID" \
   --database-path "$TARGET_DB" \
@@ -307,7 +307,7 @@ does not count annotations it already has.
 After reviewing the report, apply the exact same snapshot and target:
 
 ```bash
-jczl-flow \
+jacazul-flow \
   --home "$TARGET_HOME" \
   --project "$PROJECT_ID" \
   --database-path "$TARGET_DB" \
@@ -324,7 +324,7 @@ and errors are persisted as a simple cutoff audit and can be inspected without
 re-running the migration:
 
 ```bash
-jczl-flow \
+jacazul-flow \
   --project "$PROJECT_ID" \
   --database-path "$TARGET_DB" \
   migrate taskwarrior \
@@ -440,9 +440,9 @@ The canonical contract must prove at least:
 After apply, verify through the public command boundary:
 
 ```bash
-jczl-flow --project "$PROJECT_ID" --database-path "$TARGET_DB" ponder
-jczl-flow --project "$PROJECT_ID" --database-path "$TARGET_DB" plans --all
-jczl-flow --project "$PROJECT_ID" --database-path "$TARGET_DB" status
+jacazul-flow --project "$PROJECT_ID" --database-path "$TARGET_DB" ponder
+jacazul-flow --project "$PROJECT_ID" --database-path "$TARGET_DB" plans --all
+jacazul-flow --project "$PROJECT_ID" --database-path "$TARGET_DB" status
 ```
 
 Verify the committed target once and compare normalized source and native
@@ -471,7 +471,7 @@ apply, idempotency, differential behavior, and rollback checks pass.
 - Do not force archive-bucket tasks into an archived task state.
 - Do not silently drop incompatible metadata.
 - Do not abort the whole migration for a record-level metadata ERROR.
-- Do not run raw `task` manually for the cutover; invoke `jczl-flow migrate taskwarrior`, which owns executable discovery, explicit data-directory selection, and error handling.
+- Do not run raw `task` manually for the cutover; invoke `jacazul-flow migrate taskwarrior`, which owns executable discovery, explicit data-directory selection, and error handling.
 - Do not run migration tests against the operator's real database.
 - Do not use stale handoff counts as canonical fixtures; recapture and checksum
   the launcher export first.

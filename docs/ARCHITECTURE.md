@@ -17,12 +17,12 @@ that is not implemented yet is marked as such where it appears.
 ## Distribution Model
 
 `flow` is a Go library with thin executables on top. A launcher reaches it
-either by running `jczl-flow` or by importing the library.
+either by running `jacazul-flow` or by importing the library.
 
 ```text
 github.com/jacazul-ai/flow          (this repository)
 ├── flow.go                         package flow: public boundary
-├── cmd/jczl-flow/                  standalone executable
+├── cmd/jacazul-flow/               standalone executable
 ├── cmd/jczl-silo/                  development tool: generates silos
 └── internal/...                    implementation packages
 
@@ -30,7 +30,7 @@ github.com/jacazul-ai/launcher
 └── jacazul flow ...                imports package flow and calls flow.Run
 ```
 
-- **`jczl-flow`** is the command agents run and the only form the generated
+- **`jacazul-flow`** is the command agents run and the only form the generated
   `jacazul-flow` skill teaches. The script-based launcher is to use it as its
   workflow engine.
 - **`jacazul flow`** is the embedded form in the Go `jacazul` CLI, which
@@ -41,7 +41,7 @@ github.com/jacazul-ai/launcher
 The standalone executable installs with:
 
 ```bash
-go install github.com/jacazul-ai/flow/cmd/jczl-flow@latest
+go install github.com/jacazul-ai/flow/cmd/jacazul-flow@latest
 ```
 
 ## Public API Boundary
@@ -68,7 +68,7 @@ Rules:
 - `Run` receives everything it needs. Inside `Run` the engine never reads
   process environment, never reads or mutates `os.Args`, never writes to the
   process stdout or stderr, and never calls `os.Exit`.
-- Thin mains own the process: `cmd/jczl-flow` builds `Env` with `EnvFromOS`;
+- Thin mains own the process: `cmd/jacazul-flow` builds `Env` with `EnvFromOS`;
   jacazul builds `Env` from the project and session it already resolved.
 - `ctx` carries cancellation from the caller.
 - `go-flags`, `internal/cli`, storage types, and domain types do not cross the
@@ -89,7 +89,7 @@ Rules:
 ## Runtime Layers
 
 ```text
-cmd/jczl-flow/main.go   or   jacazul/launcher
+cmd/jacazul-flow/main.go   or   jacazul/launcher
             ↓
         flow.Run(ctx, args, Env, Streams)
             ↓
@@ -352,7 +352,7 @@ During feature parity:
 - keep Taskwarrior as an import compatibility boundary only;
 - do not shell out to the Taskwarrior binary for normal workflow operations;
 - rename the module, executable, runtime paths, and environment variables to
-  `flow`, `jczl-flow`, and `JACAZUL_FLOW_*`;
+  `flow`, `jacazul-flow`, and `JACAZUL_FLOW_*`;
 - move the process boundary into `flow.Run` so jacazul can embed the engine;
 - port and validate observable `tw-flow` behavior;
 - design, but do not implement, server coordination and live sync;

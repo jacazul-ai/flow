@@ -12,7 +12,7 @@ type BlockCommand struct {
 // Execute makes the first task depend on the second task.
 func (cmd *BlockCommand) Execute(args []string) error {
 	if len(args) != 2 {
-		return fmt.Errorf("block requires a task UUID and dependency UUID\nACTION: Run 'jczl-flow block <uuid> <dependency-uuid>'.")
+		return fmt.Errorf("block requires a task UUID and dependency UUID\nACTION: Run 'jacazul-flow block <uuid> <dependency-uuid>'.")
 	}
 	store, err := openStore(cmd.appOpts)
 	if err != nil {
@@ -50,7 +50,7 @@ type UnblockCommand struct {
 // Execute removes one dependency edge.
 func (cmd *UnblockCommand) Execute(args []string) error {
 	if len(args) != 2 {
-		return fmt.Errorf("unblock requires a task UUID and dependency UUID\nACTION: Run 'jczl-flow unblock <uuid> <dependency-uuid>'.")
+		return fmt.Errorf("unblock requires a task UUID and dependency UUID\nACTION: Run 'jacazul-flow unblock <uuid> <dependency-uuid>'.")
 	}
 	store, err := openStore(cmd.appOpts)
 	if err != nil {

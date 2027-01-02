@@ -1,5 +1,5 @@
-$ jczl-flow help
-jczl-flow — local project workflow engine
+$ jacazul-flow help
+jacazul-flow — local project workflow engine
 
 ROLE
   Preserve initiatives, chained tasks, dependencies, focus, and context.
@@ -68,15 +68,15 @@ migrate legacy state
   migrate      Migrate legacy tw-flow workflow state
 
 ALIASES
-  Use 'jczl-flow help <alias>' for compatibility command details.
+  Use 'jacazul-flow help <alias>' for compatibility command details.
 
 AGENT RULES
   Use short UUIDs by default (or --uuid-display=full), but resolve and persist full UUIDs.
   Read status before acting. Treat errors and ACTION lines as workflow guidance.
-  Use 'jczl-flow help <command>' for prerequisites, effects, examples, and next action.
+  Use 'jacazul-flow help <command>' for prerequisites, effects, examples, and next action.
 
 NEXT
-  Run 'jczl-flow status' to see the current project's pending work.
+  Run 'jacazul-flow status' to see the current project's pending work.
 
 GLOBAL OPTIONS
   -v, --verbose        Enable verbose mode
@@ -89,8 +89,8 @@ GLOBAL OPTIONS
       --home=          Runtime home directory [$JACAZUL_HOME]
       --uuid-display=  UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]
   -h, --help           Show this help message
-$ jczl-flow help help
-jczl-flow — local project workflow engine
+$ jacazul-flow help help
+jacazul-flow — local project workflow engine
 
 ROLE
   Preserve initiatives, chained tasks, dependencies, focus, and context.
@@ -159,15 +159,15 @@ migrate legacy state
   migrate      Migrate legacy tw-flow workflow state
 
 ALIASES
-  Use 'jczl-flow help <alias>' for compatibility command details.
+  Use 'jacazul-flow help <alias>' for compatibility command details.
 
 AGENT RULES
   Use short UUIDs by default (or --uuid-display=full), but resolve and persist full UUIDs.
   Read status before acting. Treat errors and ACTION lines as workflow guidance.
-  Use 'jczl-flow help <command>' for prerequisites, effects, examples, and next action.
+  Use 'jacazul-flow help <command>' for prerequisites, effects, examples, and next action.
 
 NEXT
-  Run 'jczl-flow status' to see the current project's pending work.
+  Run 'jacazul-flow status' to see the current project's pending work.
 
 GLOBAL OPTIONS
   -v, --verbose        Enable verbose mode
@@ -180,11 +180,11 @@ GLOBAL OPTIONS
       --home=          Runtime home directory [$JACAZUL_HOME]
       --uuid-display=  UUID display: short (default) or full [$JACAZUL_FLOW_UUID_DISPLAY]
   -h, --help           Show this help message
-$ jczl-flow help skill
-jczl-flow skill — Render the canonical jacazul-flow agent skill
+$ jacazul-flow help skill
+jacazul-flow skill — Render the canonical jacazul-flow agent skill
 
 USAGE
-  jczl-flow skill [--out <dir>]
+  jacazul-flow skill [--out <dir>]
 
 ROLE
   Use this to generate the native workflow skill a launcher installs for its agents.
@@ -196,16 +196,16 @@ SIDE EFFECTS AND OUTPUT
   - Does not open workflow storage or change project, task, focus, session, or cache state.
 
 EXAMPLES
-  - jczl-flow skill
-  - jczl-flow skill --out ./skills/jacazul-flow
+  - jacazul-flow skill
+  - jacazul-flow skill --out ./skills/jacazul-flow
 
 NEXT ACTION
-  Install the written directory as the jacazul-flow skill; agents use 'jczl-flow help <command>' for live syntax.
-$ jczl-flow help info
-jczl-flow info — Show resolved runtime defaults
+  Install the written directory as the jacazul-flow skill; agents use 'jacazul-flow help <command>' for live syntax.
+$ jacazul-flow help info
+jacazul-flow info — Show resolved runtime defaults
 
 USAGE
-  jczl-flow info [--format text|json|jsonl|xml]
+  jacazul-flow info [--format text|json|jsonl|xml]
 
 ROLE
   Use this before touching workflow state to inspect the runtime context selected for the invocation.
@@ -218,23 +218,23 @@ SIDE EFFECTS AND OUTPUT
   - Does not open SQLite, migrate legacy state, export tasks, or write runtime data.
 
 EXAMPLES
-  - jczl-flow info
-  - jczl-flow info --format json
+  - jacazul-flow info
+  - jacazul-flow info --format json
 
 NEXT ACTION
-  Run 'jczl-flow focus' only after confirming the resolved database and project paths.
-$ jczl-flow help init
-jczl-flow init — Create or upgrade the project database
+  Run 'jacazul-flow focus' only after confirming the resolved database and project paths.
+$ jacazul-flow help init
+jacazul-flow init — Create or upgrade the project database
 
 USAGE
-  jczl-flow [--database-path <path>] init [--verbose]
+  jacazul-flow [--database-path <path>] init [--verbose]
 
 ROLE
   Use this to create the project database ahead of the first workflow command, or to apply pending schema upgrades on demand.
 
 PREREQUISITES
   - Runtime values resolve the project database path from flags, launcher environment, or safe defaults.
-  - init does not read or migrate Taskwarrior data; migrate an existing tw-flow/Taskwarrior silo with 'jczl-flow migrate taskwarrior' before the first init, or the empty database blocks that migration.
+  - init does not read or migrate Taskwarrior data; migrate an existing tw-flow/Taskwarrior silo with 'jacazul-flow migrate taskwarrior' before the first init, or the empty database blocks that migration.
   - For a pre-Goose v2/v3 database, back it up and use a release that still supports adopting those schemas before upgrading.
 
 SIDE EFFECTS AND OUTPUT
@@ -243,16 +243,16 @@ SIDE EFFECTS AND OUTPUT
   - Does not create initiatives, tasks, sessions, focus, or cache entries.
 
 EXAMPLES
-  - jczl-flow init
-  - jczl-flow init --verbose
+  - jacazul-flow init
+  - jacazul-flow init --verbose
 
 NEXT ACTION
-  Run 'jczl-flow plan <name> ...' or 'jczl-flow onboard' to start using the database.
-$ jczl-flow help onboard
-jczl-flow onboard — Render a one-shot agent context briefing
+  Run 'jacazul-flow plan <name> ...' or 'jacazul-flow onboard' to start using the database.
+$ jacazul-flow help onboard
+jacazul-flow onboard — Render a one-shot agent context briefing
 
 USAGE
-  jczl-flow onboard [+tag] [-tag]
+  jacazul-flow onboard [+tag] [-tag]
 
 ROLE
   Use this once at agent bootstrap to load handoff, focus, context, and the current workflow view in a deterministic order.
@@ -263,15 +263,15 @@ SIDE EFFECTS AND OUTPUT
   - Records native dump delivery after the complete briefing renders; explicit session ack remains required.
 
 EXAMPLES
-  - jczl-flow onboard
+  - jacazul-flow onboard
 
 NEXT ACTION
   Continue with the focused task, or use the lower-level focus, status, ponder, and session commands for diagnostics.
-$ jczl-flow help plan
-jczl-flow plan — Create an initiative and chained tasks
+$ jacazul-flow help plan
+jacazul-flow plan — Create an initiative and chained tasks
 
 USAGE
-  jczl-flow plan <initiative> <task> [<task>...]
+  jacazul-flow plan <initiative> <task> [<task>...]
 
 ROLE
   Use this to create a first-class initiative and its ordered work chain.
@@ -288,19 +288,19 @@ SIDE EFFECTS AND OUTPUT
   - Prints short UUIDs by default (or full with --uuid-display=full); full UUIDs remain the persisted identity.
 
 EXAMPLES
-  - jczl-flow plan parity 'Define schema' 'Implement store' 'Add tests'
-  - jczl-flow plan parity --database-path /tmp/parity.sqlite 'Define schema'
+  - jacazul-flow plan parity 'Define schema' 'Implement store' 'Add tests'
+  - jacazul-flow plan parity --database-path /tmp/parity.sqlite 'Define schema'
 
 ALIASES
   - initiative, ini
 
 NEXT ACTION
-  Run 'jczl-flow status <initiative>' to inspect pending work, then execute the first ready task.
-$ jczl-flow help goal
-jczl-flow goal — Set an initiative goal
+  Run 'jacazul-flow status <initiative>' to inspect pending work, then execute the first ready task.
+$ jacazul-flow help goal
+jacazul-flow goal — Set an initiative goal
 
 USAGE
-  jczl-flow goal <initiative> <message...>
+  jacazul-flow goal <initiative> <message...>
 
 ROLE
   Use this to persist the initiative's first-class goal without turning it into a task or annotation.
@@ -314,15 +314,15 @@ SIDE EFFECTS AND OUTPUT
   - Clears affected dashboard and plans caches.
 
 EXAMPLES
-  - jczl-flow goal parity 'Ship deterministic workflow parity'
+  - jacazul-flow goal parity 'Ship deterministic workflow parity'
 
 NEXT ACTION
-  Run 'jczl-flow plans --format json --force' to inspect the persisted goal.
-$ jczl-flow help organize
-jczl-flow organize — Reorder pending tasks within one initiative
+  Run 'jacazul-flow plans --format json --force' to inspect the persisted goal.
+$ jacazul-flow help organize
+jacazul-flow organize — Reorder pending tasks within one initiative
 
 USAGE
-  jczl-flow organize <order|first|after|block> <initiative> ...
+  jacazul-flow organize <order|first|after|block> <initiative> ...
 
 ROLE
   Use this to change presentation order without changing lifecycle state or dependency readiness.
@@ -337,18 +337,18 @@ SIDE EFFECTS AND OUTPUT
   - Does not add dependencies, change task status, or change ready-task selection.
 
 EXAMPLES
-  - jczl-flow organize order parity 9a1b2c3d 8e7f6a5b
-  - jczl-flow organize first parity 9a1b2c3d
-  - jczl-flow organize after parity 9a1b2c3d 8e7f6a5b
-  - jczl-flow organize block parity 9a1b2c3d 8e7f6a5b --after 7d6c5b4a
+  - jacazul-flow organize order parity 9a1b2c3d 8e7f6a5b
+  - jacazul-flow organize first parity 9a1b2c3d
+  - jacazul-flow organize after parity 9a1b2c3d 8e7f6a5b
+  - jacazul-flow organize block parity 9a1b2c3d 8e7f6a5b --after 7d6c5b4a
 
 NEXT ACTION
-  Run 'jczl-flow status <initiative> --force' to verify the new order.
-$ jczl-flow help status
-jczl-flow status — Show pending tasks for the current project
+  Run 'jacazul-flow status <initiative> --force' to verify the new order.
+$ jacazul-flow help status
+jacazul-flow status — Show pending tasks for the current project
 
 USAGE
-  jczl-flow status [initiative] [+tag] [-tag]
+  jacazul-flow status [initiative] [+tag] [-tag]
 
 ROLE
   Use this as the hands-on view before switching focus or starting work.
@@ -362,16 +362,16 @@ SIDE EFFECTS AND OUTPUT
   - Pending tasks are printed with UUIDs (short by default) and descriptions.
 
 EXAMPLES
-  - jczl-flow status
-  - jczl-flow status parity
+  - jacazul-flow status
+  - jacazul-flow status parity
 
 NEXT ACTION
   Choose the first ready task in the initiative chain; do not skip a blocking dependency.
-$ jczl-flow help history
-jczl-flow history — Show task or initiative history
+$ jacazul-flow help history
+jacazul-flow history — Show task or initiative history
 
 USAGE
-  jczl-flow history task <uuid> | initiative|ini|plan <reference>
+  jacazul-flow history task <uuid> | initiative|ini|plan <reference>
 
 ROLE
   Use this to inspect immutable workflow events without changing state.
@@ -380,16 +380,16 @@ SIDE EFFECTS AND OUTPUT
   - Reads task or initiative history in chronological order using an explicit scope.
 
 EXAMPLES
-  - jczl-flow history task 57c3fc80
-  - jczl-flow history initiative parity
+  - jacazul-flow history task 57c3fc80
+  - jacazul-flow history initiative parity
 
 NEXT ACTION
-  Use 'jczl-flow context <uuid>' for structured annotations and inherited context.
-$ jczl-flow help active
-jczl-flow active — List active tasks
+  Use 'jacazul-flow context <uuid>' for structured annotations and inherited context.
+$ jacazul-flow help active
+jacazul-flow active — List active tasks
 
 USAGE
-  jczl-flow active [initiative] [+tag] [-tag]
+  jacazul-flow active [initiative] [+tag] [-tag]
 
 ROLE
   Use this to inspect tasks currently being executed in the project or one initiative.
@@ -398,16 +398,16 @@ SIDE EFFECTS AND OUTPUT
   - Prints only tasks with active status and their direct or inherited ticket context.
 
 EXAMPLES
-  - jczl-flow active
-  - jczl-flow active parity
+  - jacazul-flow active
+  - jacazul-flow active parity
 
 NEXT ACTION
-  Use 'jczl-flow status' for the full workflow view.
-$ jczl-flow help blocked
-jczl-flow blocked — List blocked tasks
+  Use 'jacazul-flow status' for the full workflow view.
+$ jacazul-flow help blocked
+jacazul-flow blocked — List blocked tasks
 
 USAGE
-  jczl-flow blocked [initiative] [+tag] [-tag]
+  jacazul-flow blocked [initiative] [+tag] [-tag]
 
 ROLE
   Use this to inspect pending tasks whose dependencies are unfinished.
@@ -416,16 +416,16 @@ SIDE EFFECTS AND OUTPUT
   - Prints pending tasks that cannot start because a dependency is not completed.
 
 EXAMPLES
-  - jczl-flow blocked
-  - jczl-flow blocked parity
+  - jacazul-flow blocked
+  - jacazul-flow blocked parity
 
 NEXT ACTION
   Complete the blocking dependency before executing the task.
-$ jczl-flow help overdue
-jczl-flow overdue — List overdue tasks
+$ jacazul-flow help overdue
+jacazul-flow overdue — List overdue tasks
 
 USAGE
-  jczl-flow overdue [initiative] [+tag] [-tag]
+  jacazul-flow overdue [initiative] [+tag] [-tag]
 
 ROLE
   Use this to inspect pending tasks with a due date before today.
@@ -434,16 +434,16 @@ SIDE EFFECTS AND OUTPUT
   - Prints pending tasks whose normalized due date has elapsed.
 
 EXAMPLES
-  - jczl-flow overdue
-  - jczl-flow overdue parity
+  - jacazul-flow overdue
+  - jacazul-flow overdue parity
 
 NEXT ACTION
   Review the task, update its plan, or execute it when dependencies are ready.
-$ jczl-flow help execute
-jczl-flow execute — Start a ready task
+$ jacazul-flow help execute
+jacazul-flow execute — Start a ready task
 
 USAGE
-  jczl-flow execute <task-uuid>
+  jacazul-flow execute <task-uuid>
 
 ROLE
   Use this to begin work on the next task whose dependencies are complete.
@@ -457,15 +457,15 @@ SIDE EFFECTS AND OUTPUT
   - Does not silently switch to another initiative.
 
 EXAMPLES
-  - jczl-flow execute 57c3fc80
+  - jacazul-flow execute 57c3fc80
 
 NEXT ACTION
-  Do the work, then run 'jczl-flow outcome <uuid> <message>' before done.
-$ jczl-flow help outcome
-jczl-flow outcome — Record the result required for completion
+  Do the work, then run 'jacazul-flow outcome <uuid> <message>' before done.
+$ jacazul-flow help outcome
+jacazul-flow outcome — Record the result required for completion
 
 USAGE
-  jczl-flow outcome <task-uuid> <message...>
+  jacazul-flow outcome <task-uuid> <message...>
 
 ROLE
   Use this to persist the result and handoff context before closing a task.
@@ -475,15 +475,15 @@ SIDE EFFECTS AND OUTPUT
   - Does not complete the task by itself.
 
 EXAMPLES
-  - jczl-flow outcome 57c3fc80 'Schema contract implemented'
+  - jacazul-flow outcome 57c3fc80 'Schema contract implemented'
 
 NEXT ACTION
-  Run 'jczl-flow done <uuid>' after the outcome is recorded.
-$ jczl-flow help note
-jczl-flow note — Add or delete structured task context
+  Run 'jacazul-flow done <uuid>' after the outcome is recorded.
+$ jacazul-flow help note
+jacazul-flow note — Add or delete structured task context
 
 USAGE
-  jczl-flow note <task-uuid> <type> <message...>
+  jacazul-flow note <task-uuid> <type> <message...>
 
 ROLE
   Use this to persist decisions, research, outcomes, handoffs, and other task context.
@@ -497,16 +497,16 @@ SIDE EFFECTS AND OUTPUT
   - Notes remain allowed on completed tasks; delete removes one timestamped annotation.
 
 EXAMPLES
-  - jczl-flow note 57c3fc80 decision 'Use the native store'
-  - jczl-flow note 57c3fc80 delete 2026-08-29T21:36:32.123Z
+  - jacazul-flow note 57c3fc80 decision 'Use the native store'
+  - jacazul-flow note 57c3fc80 delete 2026-08-29T21:36:32.123Z
 
 NEXT ACTION
-  Run 'jczl-flow notes <uuid>' to inspect annotations or 'jczl-flow context <uuid>' for inherited context.
-$ jczl-flow help notes
-jczl-flow notes — List task annotations
+  Run 'jacazul-flow notes <uuid>' to inspect annotations or 'jacazul-flow context <uuid>' for inherited context.
+$ jacazul-flow help notes
+jacazul-flow notes — List task annotations
 
 USAGE
-  jczl-flow notes <task-uuid>
+  jacazul-flow notes <task-uuid>
 
 ROLE
   Use this to inspect the durable annotations attached to one task.
@@ -515,15 +515,15 @@ SIDE EFFECTS AND OUTPUT
   - Prints annotation timestamps, semantic kinds, and messages.
 
 EXAMPLES
-  - jczl-flow notes 57c3fc80
+  - jacazul-flow notes 57c3fc80
 
 NEXT ACTION
-  Use a listed timestamp with 'jczl-flow note <uuid> delete <timestamp>' when removal is required.
-$ jczl-flow help context
-jczl-flow context — Show direct and inherited task context
+  Use a listed timestamp with 'jacazul-flow note <uuid> delete <timestamp>' when removal is required.
+$ jacazul-flow help context
+jacazul-flow context — Show direct and inherited task context
 
 USAGE
-  jczl-flow context <task-uuid>
+  jacazul-flow context <task-uuid>
 
 ROLE
   Use this to inspect annotations on a task and relevant dependency ancestors.
@@ -533,15 +533,15 @@ SIDE EFFECTS AND OUTPUT
   - Dependency cycles are bounded and cannot recurse indefinitely.
 
 EXAMPLES
-  - jczl-flow context 57c3fc80
+  - jacazul-flow context 57c3fc80
 
 NEXT ACTION
-  Use 'jczl-flow status <initiative>' for the focused workflow view with inherited context.
-$ jczl-flow help ticket
-jczl-flow ticket — Link a task to an external ticket
+  Use 'jacazul-flow status <initiative>' for the focused workflow view with inherited context.
+$ jacazul-flow help ticket
+jacazul-flow ticket — Link a task to an external ticket
 
 USAGE
-  jczl-flow ticket <task-uuid> <ticket>
+  jacazul-flow ticket <task-uuid> <ticket>
 
 ROLE
   Use this to persist an external issue or ticket reference for commit and status awareness.
@@ -555,15 +555,15 @@ SIDE EFFECTS AND OUTPUT
   - Dependent tasks resolve the first available ticket recursively when no direct ticket exists.
 
 EXAMPLES
-  - jczl-flow ticket 57c3fc80 '#JAF-123'
+  - jacazul-flow ticket 57c3fc80 '#JAF-123'
 
 NEXT ACTION
-  Run 'jczl-flow status <initiative>' to verify direct or inherited ticket awareness.
-$ jczl-flow help handoff
-jczl-flow handoff — Start a task with handoff context
+  Run 'jacazul-flow status <initiative>' to verify direct or inherited ticket awareness.
+$ jacazul-flow help handoff
+jacazul-flow handoff — Start a task with handoff context
 
 USAGE
-  jczl-flow handoff <task-uuid> <message...>
+  jacazul-flow handoff <task-uuid> <message...>
 
 ROLE
   Use this to transfer execution context and begin the next ready task.
@@ -577,15 +577,15 @@ SIDE EFFECTS AND OUTPUT
   - Preserves the dependency chain and clears affected derived views.
 
 EXAMPLES
-  - jczl-flow handoff 57c3fc80 'Start implementation with the validated design'
+  - jacazul-flow handoff 57c3fc80 'Start implementation with the validated design'
 
 NEXT ACTION
-  Run 'jczl-flow notes <uuid>' or 'jczl-flow context <uuid>' to verify the handoff.
-$ jczl-flow help done
-jczl-flow done — Complete a task and expose ready work
+  Run 'jacazul-flow notes <uuid>' or 'jacazul-flow context <uuid>' to verify the handoff.
+$ jacazul-flow help done
+jacazul-flow done — Complete a task and expose ready work
 
 USAGE
-  jczl-flow done <task-uuid>
+  jacazul-flow done <task-uuid>
 
 ROLE
   Use this only after the task outcome is recorded.
@@ -599,15 +599,15 @@ SIDE EFFECTS AND OUTPUT
   - Preserves the dependency chain for the next focus switch.
 
 EXAMPLES
-  - jczl-flow done 57c3fc80
+  - jacazul-flow done 57c3fc80
 
 NEXT ACTION
-  Switch focus to the reported ready task, then run 'jczl-flow execute <uuid>'.
-$ jczl-flow help reopen
-jczl-flow reopen — Return a completed task to pending
+  Switch focus to the reported ready task, then run 'jacazul-flow execute <uuid>'.
+$ jacazul-flow help reopen
+jacazul-flow reopen — Return a completed task to pending
 
 USAGE
-  jczl-flow reopen <task-uuid>
+  jacazul-flow reopen <task-uuid>
 
 ROLE
   Use this when more work is required on a completed task.
@@ -618,15 +618,15 @@ SIDE EFFECTS AND OUTPUT
   - Keeps the recorded outcome as historical context.
 
 EXAMPLES
-  - jczl-flow reopen 57c3fc80
+  - jacazul-flow reopen 57c3fc80
 
 NEXT ACTION
-  Run 'jczl-flow execute <uuid>' after its dependencies are ready.
-$ jczl-flow help discard
-jczl-flow discard — Discard a task with an audit outcome
+  Run 'jacazul-flow execute <uuid>' after its dependencies are ready.
+$ jacazul-flow help discard
+jacazul-flow discard — Discard a task with an audit outcome
 
 USAGE
-  jczl-flow discard <task-uuid>
+  jacazul-flow discard <task-uuid>
 
 ROLE
   Use this instead of manually deleting or marking a task discarded.
@@ -636,15 +636,15 @@ SIDE EFFECTS AND OUTPUT
   - Adds an auditable OUTCOME record explaining the discard.
 
 EXAMPLES
-  - jczl-flow discard 57c3fc80
+  - jacazul-flow discard 57c3fc80
 
 NEXT ACTION
-  Run 'jczl-flow status' to inspect the remaining initiative chain.
-$ jczl-flow help focus
-jczl-flow focus — Switch the project and session focus
+  Run 'jacazul-flow status' to inspect the remaining initiative chain.
+$ jacazul-flow help focus
+jacazul-flow focus — Switch the project and session focus
 
 USAGE
-  jczl-flow focus [<initiative>|show|plan|ini|task|pop|clear|back|ind|interest] [value]
+  jacazul-flow focus [<initiative>|show|plan|ini|task|pop|clear|back|ind|interest] [value]
 
 ROLE
   Use this to move or inspect the agent anchor without losing the initiative chain.
@@ -663,18 +663,18 @@ SIDE EFFECTS AND OUTPUT
   - session list shows the scope of every session; a session writing the global focus is registered in it.
 
 EXAMPLES
-  - jczl-flow focus show
-  - jczl-flow focus plan parity
-  - jczl-flow focus task 57c3fc80
-  - jczl-flow focus pop
+  - jacazul-flow focus show
+  - jacazul-flow focus plan parity
+  - jacazul-flow focus task 57c3fc80
+  - jacazul-flow focus pop
 
 NEXT ACTION
-  Run 'jczl-flow execute <uuid>' only after the focused task is ready; use 'jczl-flow focus ind' for an isolated session.
-$ jczl-flow help session
-jczl-flow session — Manage native project sessions
+  Run 'jacazul-flow execute <uuid>' only after the focused task is ready; use 'jacazul-flow focus ind' for an isolated session.
+$ jacazul-flow help session
+jacazul-flow session — Manage native project sessions
 
 USAGE
-  jczl-flow session <list|show|resume|ack|dump|finalize|dumps|purge>
+  jacazul-flow session <list|show|resume|ack|dump|finalize|dumps|purge>
 
 ROLE
   Use this to inspect anchors, resume handoffs, and manage persisted session state.
@@ -693,41 +693,41 @@ SIDE EFFECTS AND OUTPUT
   - session purge marks orphan sessions as purged, a state that hides them and refuses their writes; --hard --confirm permanently deletes already-purged history.
 
 EXAMPLES
-  - jczl-flow session list
-  - jczl-flow session list --all
-  - jczl-flow session dump
-  - jczl-flow session finalize 57c3fc80 --actions 'Run the next command'
-  - jczl-flow session dumps --all
-  - jczl-flow session purge
-  - jczl-flow session purge --hard --confirm
+  - jacazul-flow session list
+  - jacazul-flow session list --all
+  - jacazul-flow session dump
+  - jacazul-flow session finalize 57c3fc80 --actions 'Run the next command'
+  - jacazul-flow session dumps --all
+  - jacazul-flow session purge
+  - jacazul-flow session purge --hard --confirm
 
 NEXT ACTION
-  Use 'jczl-flow focus task <uuid>' to switch the current session anchor.
-$ jczl-flow help ponder
-jczl-flow ponder — Render the project initiative dashboard
+  Use 'jacazul-flow focus task <uuid>' to switch the current session anchor.
+$ jacazul-flow help ponder
+jacazul-flow ponder — Render the project initiative dashboard
 
 USAGE
-  jczl-flow ponder [--all] [--with-backlog] [--force]
+  jacazul-flow ponder [--all] [--with-backlog] [--force]
 
 ROLE
   Use this as the horizon view for initiative health and blocked work.
 
 SIDE EFFECTS AND OUTPUT
   - Shows session context, pulse with Global and Registry counts, the plans with open tasks, the 15 most urgent open tasks, and the 3 most recently closed plans.
-  - Plans without open tasks are left out; use 'jczl-flow plans --closed' to find them.
+  - Plans without open tasks are left out; use 'jacazul-flow plans --closed' to find them.
   - Uses a project/session-scoped cache unless --force is supplied.
 
 EXAMPLES
-  - jczl-flow ponder
-  - jczl-flow ponder --with-backlog --force
+  - jacazul-flow ponder
+  - jacazul-flow ponder --with-backlog --force
 
 NEXT ACTION
-  Use 'jczl-flow status' for the focused initiative and 'jczl-flow focus' to switch.
-$ jczl-flow help plans
-jczl-flow plans — List initiative summaries
+  Use 'jacazul-flow status' for the focused initiative and 'jacazul-flow focus' to switch.
+$ jacazul-flow help plans
+jacazul-flow plans — List initiative summaries
 
 USAGE
-  jczl-flow plans [--all|--closed] [--with-backlog]
+  jacazul-flow plans [--all|--closed] [--with-backlog]
 
 ROLE
   Use this to compare initiative lifecycle and work counts.
@@ -736,20 +736,20 @@ SIDE EFFECTS AND OUTPUT
   - Backlog initiatives are hidden unless --with-backlog is supplied; --closed shows completed initiatives only.
 
 EXAMPLES
-  - jczl-flow plans
-  - jczl-flow plans --all
-  - jczl-flow plans --closed
+  - jacazul-flow plans
+  - jacazul-flow plans --all
+  - jacazul-flow plans --closed
 
 ALIASES
   - inis, initiatives
 
 NEXT ACTION
-  Choose an initiative and run 'jczl-flow focus plan <name>'.
-$ jczl-flow help backlog
-jczl-flow backlog — Hide an initiative from default dashboards
+  Choose an initiative and run 'jacazul-flow focus plan <name>'.
+$ jacazul-flow help backlog
+jacazul-flow backlog — Hide an initiative from default dashboards
 
 USAGE
-  jczl-flow backlog <initiative>
+  jacazul-flow backlog <initiative>
 
 ROLE
   Use this when an initiative is intentionally paused but must remain recoverable.
@@ -759,15 +759,15 @@ SIDE EFFECTS AND OUTPUT
   - Keeps it in backlog until activate, even when its tasks change.
 
 EXAMPLES
-  - jczl-flow backlog old-plan
+  - jacazul-flow backlog old-plan
 
 NEXT ACTION
-  Use 'jczl-flow activate <initiative>' when work resumes.
-$ jczl-flow help activate
-jczl-flow activate — Restore a backlog initiative
+  Use 'jacazul-flow activate <initiative>' when work resumes.
+$ jacazul-flow help activate
+jacazul-flow activate — Restore a backlog initiative
 
 USAGE
-  jczl-flow activate <initiative>
+  jacazul-flow activate <initiative>
 
 ROLE
   Use this to return a paused initiative to normal dashboards.
@@ -776,15 +776,15 @@ SIDE EFFECTS AND OUTPUT
   - Marks the initiative active, or completed when all of its tasks are, and clears derived dashboard cache.
 
 EXAMPLES
-  - jczl-flow activate old-plan
+  - jacazul-flow activate old-plan
 
 NEXT ACTION
-  Run 'jczl-flow focus plan <initiative>' to resume work.
-$ jczl-flow help tree
-jczl-flow tree — Show task dependency markers
+  Run 'jacazul-flow focus plan <initiative>' to resume work.
+$ jacazul-flow help tree
+jacazul-flow tree — Show task dependency markers
 
 USAGE
-  jczl-flow tree [initiative] [+tag] [-tag]
+  jacazul-flow tree [initiative] [+tag] [-tag]
 
 ROLE
   Use this to inspect ready, waiting, blocked, active, and completed tasks together.
@@ -794,15 +794,15 @@ SIDE EFFECTS AND OUTPUT
   - Marks each task READY, WAITING (only a future wait date holds it), BLOCKED (a dependency is unfinished), ACTIVE, or DONE.
 
 EXAMPLES
-  - jczl-flow tree parity
+  - jacazul-flow tree parity
 
 NEXT ACTION
   Start the first READY task; blocked tasks need their dependency completed.
-$ jczl-flow help commit
-jczl-flow commit — Draft a conventional commit from focus
+$ jacazul-flow help commit
+jacazul-flow commit — Draft a conventional commit from focus
 
 USAGE
-  jczl-flow commit [--fix]
+  jacazul-flow commit [--fix]
 
 ROLE
   Use this after validation to derive a commit title from the focused task.
@@ -816,16 +816,16 @@ SIDE EFFECTS AND OUTPUT
   - Carries an inherited ticket as Refs unless --fix is explicitly supplied.
 
 EXAMPLES
-  - jczl-flow commit
-  - jczl-flow commit --fix
+  - jacazul-flow commit
+  - jacazul-flow commit --fix
 
 NEXT ACTION
   Review the draft, stage only task-relevant files, and use git commit -F with approval.
-$ jczl-flow help roadmap
-jczl-flow roadmap — Manage the project roadmap ledger
+$ jacazul-flow help roadmap
+jacazul-flow roadmap — Manage the project roadmap ledger
 
 USAGE
-  jczl-flow roadmap <show|init|add|ship>
+  jacazul-flow roadmap <show|init|add|ship>
 
 ROLE
   Use this to keep strategic initiative phases separate from operational task chains.
@@ -840,86 +840,86 @@ SIDE EFFECTS AND OUTPUT
   - Duplicate initialization fails with an ACTION instead of creating a second ledger.
 
 EXAMPLES
-  - jczl-flow roadmap show
-  - jczl-flow roadmap init
-  - jczl-flow roadmap add --phase next --description 'Define release plan'
-  - jczl-flow roadmap ship roadmap-123
+  - jacazul-flow roadmap show
+  - jacazul-flow roadmap init
+  - jacazul-flow roadmap add --phase next --description 'Define release plan'
+  - jacazul-flow roadmap ship roadmap-123
 
 NEXT ACTION
-  Use 'jczl-flow roadmap show' before changing an existing phase.
-$ jczl-flow help initiative
-jczl-flow initiative — Alias for creating an initiative
+  Use 'jacazul-flow roadmap show' before changing an existing phase.
+$ jacazul-flow help initiative
+jacazul-flow initiative — Alias for creating an initiative
 
 USAGE
-  jczl-flow initiative <initiative> <task> [<task>...]
+  jacazul-flow initiative <initiative> <task> [<task>...]
 
 ROLE
-  Use this compatibility alias for 'jczl-flow plan'.
+  Use this compatibility alias for 'jacazul-flow plan'.
 
 SIDE EFFECTS AND OUTPUT
-  - Creates the same ordered initiative task chain as 'jczl-flow plan'.
+  - Creates the same ordered initiative task chain as 'jacazul-flow plan'.
 
 EXAMPLES
-  - jczl-flow initiative parity 'Define contract'
+  - jacazul-flow initiative parity 'Define contract'
 
 NEXT ACTION
-  Run 'jczl-flow status <initiative>' to inspect the created work.
-$ jczl-flow help ini
-jczl-flow ini — Short alias for creating an initiative
+  Run 'jacazul-flow status <initiative>' to inspect the created work.
+$ jacazul-flow help ini
+jacazul-flow ini — Short alias for creating an initiative
 
 USAGE
-  jczl-flow ini <initiative> <task> [<task>...]
+  jacazul-flow ini <initiative> <task> [<task>...]
 
 ROLE
-  Use this compatibility alias for 'jczl-flow plan'.
+  Use this compatibility alias for 'jacazul-flow plan'.
 
 SIDE EFFECTS AND OUTPUT
-  - Creates the same ordered initiative task chain as 'jczl-flow plan'.
+  - Creates the same ordered initiative task chain as 'jacazul-flow plan'.
 
 EXAMPLES
-  - jczl-flow ini parity 'Define contract'
+  - jacazul-flow ini parity 'Define contract'
 
 NEXT ACTION
-  Run 'jczl-flow status <initiative>' to inspect the created work.
-$ jczl-flow help inis
-jczl-flow inis — Alias for listing initiatives
+  Run 'jacazul-flow status <initiative>' to inspect the created work.
+$ jacazul-flow help inis
+jacazul-flow inis — Alias for listing initiatives
 
 USAGE
-  jczl-flow inis [--all] [--closed] [--with-backlog]
+  jacazul-flow inis [--all] [--closed] [--with-backlog]
 
 ROLE
-  Use this compatibility alias for 'jczl-flow plans'.
+  Use this compatibility alias for 'jacazul-flow plans'.
 
 SIDE EFFECTS AND OUTPUT
-  - Lists the same initiative summaries as 'jczl-flow plans'.
+  - Lists the same initiative summaries as 'jacazul-flow plans'.
 
 EXAMPLES
-  - jczl-flow inis --all
+  - jacazul-flow inis --all
 
 NEXT ACTION
-  Focus the initiative with 'jczl-flow focus plan <initiative>'.
-$ jczl-flow help initiatives
-jczl-flow initiatives — Alias for listing initiatives
+  Focus the initiative with 'jacazul-flow focus plan <initiative>'.
+$ jacazul-flow help initiatives
+jacazul-flow initiatives — Alias for listing initiatives
 
 USAGE
-  jczl-flow initiatives [--all] [--closed] [--with-backlog]
+  jacazul-flow initiatives [--all] [--closed] [--with-backlog]
 
 ROLE
-  Use this compatibility alias for 'jczl-flow plans'.
+  Use this compatibility alias for 'jacazul-flow plans'.
 
 SIDE EFFECTS AND OUTPUT
-  - Lists the same initiative summaries as 'jczl-flow plans'.
+  - Lists the same initiative summaries as 'jacazul-flow plans'.
 
 EXAMPLES
-  - jczl-flow initiatives --all
+  - jacazul-flow initiatives --all
 
 NEXT ACTION
-  Focus the initiative with 'jczl-flow focus plan <initiative>'.
-$ jczl-flow help next
-jczl-flow next — List ready tasks
+  Focus the initiative with 'jacazul-flow focus plan <initiative>'.
+$ jacazul-flow help next
+jacazul-flow next — List ready tasks
 
 USAGE
-  jczl-flow next [initiative] [+tag] [-tag]
+  jacazul-flow next [initiative] [+tag] [-tag]
 
 ROLE
   Use this to find executable work without selecting blocked pending tasks.
@@ -929,16 +929,16 @@ SIDE EFFECTS AND OUTPUT
   - Reports no ready work without changing focus or task state.
 
 EXAMPLES
-  - jczl-flow next parity
-  - jczl-flow next +urgent
+  - jacazul-flow next parity
+  - jacazul-flow next +urgent
 
 NEXT ACTION
-  Run 'jczl-flow execute <uuid>' for a ready task.
-$ jczl-flow help amend
-jczl-flow amend — Correct a task description or ticket
+  Run 'jacazul-flow execute <uuid>' for a ready task.
+$ jacazul-flow help amend
+jacazul-flow amend — Correct a task description or ticket
 
 USAGE
-  jczl-flow amend <task-uuid> [description="..."] [ticket="..."] [+tag] [-tag]
+  jacazul-flow amend <task-uuid> [description="..."] [ticket="..."] [+tag] [-tag]
 
 ROLE
   Use this to correct a task's description, ticket, or stored tags without reopening completed work.
@@ -949,16 +949,16 @@ SIDE EFFECTS AND OUTPUT
   - Warns when the new description is over 79 characters; rejects it over 120. Record extra context with note.
 
 EXAMPLES
-  - jczl-flow amend 57c3fc80 description="Updated contract"
-  - jczl-flow amend 57c3fc80 +urgent -legacy
+  - jacazul-flow amend 57c3fc80 description="Updated contract"
+  - jacazul-flow amend 57c3fc80 +urgent -legacy
 
 NEXT ACTION
-  Run 'jczl-flow status <initiative>' to verify the metadata.
-$ jczl-flow help rename
-jczl-flow rename — Rename an initiative
+  Run 'jacazul-flow status <initiative>' to verify the metadata.
+$ jacazul-flow help rename
+jacazul-flow rename — Rename an initiative
 
 USAGE
-  jczl-flow rename <old-name> <new-name>
+  jacazul-flow rename <old-name> <new-name>
 
 ROLE
   Use this to rename an initiative while preserving its task identities.
@@ -969,15 +969,15 @@ SIDE EFFECTS AND OUTPUT
   - Warns when the new name is over 79 characters; rejects it over 120. Record extra context with goal.
 
 EXAMPLES
-  - jczl-flow rename old-plan new-plan
+  - jacazul-flow rename old-plan new-plan
 
 NEXT ACTION
-  Run 'jczl-flow status <new-name>' to verify the rename.
-$ jczl-flow help urgent
-jczl-flow urgent — Raise task urgency
+  Run 'jacazul-flow status <new-name>' to verify the rename.
+$ jacazul-flow help urgent
+jacazul-flow urgent — Raise task urgency
 
 USAGE
-  jczl-flow urgent <task-uuid>
+  jacazul-flow urgent <task-uuid>
 
 ROLE
   Use this to mark a task high priority; urgency is derived.
@@ -986,15 +986,15 @@ SIDE EFFECTS AND OUTPUT
   - Sets high priority without writing the derived urgency score.
 
 EXAMPLES
-  - jczl-flow urgent 57c3fc80
+  - jacazul-flow urgent 57c3fc80
 
 NEXT ACTION
-  Run 'jczl-flow status' to continue with the urgent task.
-$ jczl-flow help block
-jczl-flow block — Add a task dependency
+  Run 'jacazul-flow status' to continue with the urgent task.
+$ jacazul-flow help block
+jacazul-flow block — Add a task dependency
 
 USAGE
-  jczl-flow block <task-uuid> <dependency-uuid>
+  jacazul-flow block <task-uuid> <dependency-uuid>
 
 ROLE
   Use this to make one task wait for another task.
@@ -1004,15 +1004,15 @@ SIDE EFFECTS AND OUTPUT
   - Repeating an existing dependency changes nothing and reports that it already exists.
 
 EXAMPLES
-  - jczl-flow block 57c3fc80 4f8a1d20
+  - jacazul-flow block 57c3fc80 4f8a1d20
 
 NEXT ACTION
   Complete the dependency before executing the blocked task.
-$ jczl-flow help unblock
-jczl-flow unblock — Remove a task dependency
+$ jacazul-flow help unblock
+jacazul-flow unblock — Remove a task dependency
 
 USAGE
-  jczl-flow unblock <task-uuid> <dependency-uuid>
+  jacazul-flow unblock <task-uuid> <dependency-uuid>
 
 ROLE
   Use this to remove one dependency edge when the plan changes.
@@ -1021,15 +1021,15 @@ SIDE EFFECTS AND OUTPUT
   - Removes the selected dependency without changing task completion state.
 
 EXAMPLES
-  - jczl-flow unblock 57c3fc80 4f8a1d20
+  - jacazul-flow unblock 57c3fc80 4f8a1d20
 
 NEXT ACTION
-  Run 'jczl-flow next' to inspect newly ready work.
-$ jczl-flow help wait
-jczl-flow wait — Postpone task readiness
+  Run 'jacazul-flow next' to inspect newly ready work.
+$ jacazul-flow help wait
+jacazul-flow wait — Postpone task readiness
 
 USAGE
-  jczl-flow wait <task-uuid> <YYYY-MM-DD|today|tomorrow>
+  jacazul-flow wait <task-uuid> <YYYY-MM-DD|today|tomorrow>
 
 ROLE
   Use this to keep a task out of ready work until a date.
@@ -1039,15 +1039,15 @@ SIDE EFFECTS AND OUTPUT
   - Until that date the task is WAITING: neither ready nor blocked. An explicit execute still starts it.
 
 EXAMPLES
-  - jczl-flow wait 57c3fc80 tomorrow
+  - jacazul-flow wait 57c3fc80 tomorrow
 
 NEXT ACTION
-  Run 'jczl-flow next' after the wait date to inspect readiness.
-$ jczl-flow help ship
-jczl-flow ship — Ship a roadmap phase
+  Run 'jacazul-flow next' after the wait date to inspect readiness.
+$ jacazul-flow help ship
+jacazul-flow ship — Ship a roadmap phase
 
 USAGE
-  jczl-flow ship <roadmap-entry-id>
+  jacazul-flow ship <roadmap-entry-id>
 
 ROLE
   Use this compatibility alias to mark one roadmap phase as shipped.
@@ -1056,15 +1056,15 @@ SIDE EFFECTS AND OUTPUT
   - Marks a pending roadmap entry completed without changing operational tasks.
 
 EXAMPLES
-  - jczl-flow ship roadmap-123
+  - jacazul-flow ship roadmap-123
 
 NEXT ACTION
-  Run 'jczl-flow roadmap show' to verify the shipped phase.
-$ jczl-flow help migrate
-jczl-flow migrate — Migrate legacy tw-flow workflow state
+  Run 'jacazul-flow roadmap show' to verify the shipped phase.
+$ jacazul-flow help migrate
+jacazul-flow migrate — Migrate legacy tw-flow workflow state
 
 USAGE
-  jczl-flow [--taskdata <dir>] [--task-binary <path>] migrate taskwarrior [--source <export.json>] [--legacy-map <path>] [--legacy-data-dir <dir>] [--apply] | --issues
+  jacazul-flow [--taskdata <dir>] [--task-binary <path>] migrate taskwarrior [--source <export.json>] [--legacy-map <path>] [--legacy-data-dir <dir>] [--apply] | --issues
 
 ROLE
   Use only to migrate an existing tw-flow/Taskwarrior workflow; green-field projects should use native flow commands.
@@ -1087,20 +1087,20 @@ SIDE EFFECTS AND OUTPUT
   - Never imports derived caches or calls a ticket broker.
 
 EXAMPLES
-  - jczl-flow --taskdata /path/to/taskdata --task-binary /usr/bin/task migrate taskwarrior
-  - jczl-flow migrate taskwarrior --source /tmp/tasks.json --legacy-map /tmp/legacy-map.json
-  - jczl-flow --taskdata /path/to/taskdata migrate taskwarrior --legacy-data-dir /tmp/legacy-state --dry-run
-  - jczl-flow --taskdata /path/to/taskdata migrate taskwarrior --legacy-data-dir /tmp/legacy-state --apply
-  - jczl-flow migrate taskwarrior --source /tmp/tasks.json
-  - jczl-flow migrate taskwarrior --issues
+  - jacazul-flow --taskdata /path/to/taskdata --task-binary /usr/bin/task migrate taskwarrior
+  - jacazul-flow migrate taskwarrior --source /tmp/tasks.json --legacy-map /tmp/legacy-map.json
+  - jacazul-flow --taskdata /path/to/taskdata migrate taskwarrior --legacy-data-dir /tmp/legacy-state --dry-run
+  - jacazul-flow --taskdata /path/to/taskdata migrate taskwarrior --legacy-data-dir /tmp/legacy-state --apply
+  - jacazul-flow migrate taskwarrior --source /tmp/tasks.json
+  - jacazul-flow migrate taskwarrior --issues
 
 NEXT ACTION
   Run the dry-run first, review the report, then use --apply and --issues after the cutoff audit is understood.
-$ jczl-flow help cache
-jczl-flow cache — Inspect or clear derived output cache
+$ jacazul-flow help cache
+jacazul-flow cache — Inspect or clear derived output cache
 
 USAGE
-  jczl-flow cache [info|clear [status|ponder]]
+  jacazul-flow cache [info|clear [status|ponder]]
 
 ROLE
   Use this to inspect cache entries or force a clean report boundary.
@@ -1110,16 +1110,16 @@ SIDE EFFECTS AND OUTPUT
   - Clears all cache entries or only status/ponder entries when scoped.
 
 EXAMPLES
-  - jczl-flow cache info
-  - jczl-flow cache clear status
+  - jacazul-flow cache info
+  - jacazul-flow cache clear status
 
 NEXT ACTION
-  Run 'jczl-flow status --force' or 'jczl-flow ponder --force' for a direct refresh.
-$ jczl-flow no-such-command
+  Run 'jacazul-flow status --force' or 'jacazul-flow ponder --force' for a direct refresh.
+$ jacazul-flow no-such-command
 ERROR: Unknown command `no-such-command'. Please specify one command of: activate, active, amend, backlog, block, blocked, cache, commit, context, discard, done, execute, focus, goal, handoff, help, history, info, init, migrate, next, note, notes, onboard, organize, outcome, overdue, plan, plans, ponder, rename, reopen, roadmap, session, skill, status, ticket, tree, unblock, urgent or wait
-ACTION: Review the command syntax or run 'jczl-flow help'.
+ACTION: Review the command syntax or run 'jacazul-flow help'.
 Usage:
-  jczl-flow [Options] command <command>
+  jacazul-flow [Options] command <command>
 
 Application Options:
   -v, --verbose              Enable verbose mode

@@ -12,7 +12,7 @@ type WaitCommand struct {
 // Execute stores a normalized wait-until date.
 func (cmd *WaitCommand) Execute(args []string) error {
 	if len(args) != 2 {
-		return fmt.Errorf("wait requires a task UUID and date\nACTION: Run 'jczl-flow wait <uuid> <YYYY-MM-DD|today|tomorrow>'.")
+		return fmt.Errorf("wait requires a task UUID and date\nACTION: Run 'jacazul-flow wait <uuid> <YYYY-MM-DD|today|tomorrow>'.")
 	}
 	waitUntil, err := normalizeDueDate(args[1])
 	if err != nil {

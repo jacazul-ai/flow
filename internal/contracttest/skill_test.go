@@ -41,11 +41,11 @@ func TestSkillPrintsHubToStdout(t *testing.T) {
 		t.Fatalf("hub must start with frontmatter naming jacazul-flow:\n%s", output)
 	}
 	for _, expected := range []string{
-		"jczl-flow onboard",
-		"jczl-flow focus",
-		"jczl-flow status",
-		"jczl-flow ponder",
-		"jczl-flow help <command>",
+		"jacazul-flow onboard",
+		"jacazul-flow focus",
+		"jacazul-flow status",
+		"jacazul-flow ponder",
+		"jacazul-flow help <command>",
 		"`jacazul-flow` is the name of this skill, not a command",
 		"(references/initiatives.md)",
 	} {
@@ -126,7 +126,7 @@ func TestSkillOutWritesLinkedTree(t *testing.T) {
 		"embedded Goose schema",
 		"newer than the binary",
 		"Pre-Goose v2/v3 databases with task lifecycle columns are not adopted",
-		"jczl-flow init --verbose",
+		"jacazul-flow init --verbose",
 		"never reads Taskwarrior data: a project with an unmigrated `tw-flow` silo must",
 		"| `init` | Create or upgrade the project database |",
 	} {
@@ -255,9 +255,9 @@ func runSkillScenario(t *testing.T, block string) {
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
-		command, ok := strings.CutPrefix(line, "jczl-flow ")
+		command, ok := strings.CutPrefix(line, "jacazul-flow ")
 		if !ok {
-			t.Fatalf("scenario line is not a jczl-flow command: %q", line)
+			t.Fatalf("scenario line is not a jacazul-flow command: %q", line)
 		}
 		for placeholder, value := range bindings {
 			command = strings.ReplaceAll(command, placeholder, value)

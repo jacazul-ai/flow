@@ -304,8 +304,8 @@ func TestUsageErrorsNameTheCommand(t *testing.T) {
 	if code != 1 {
 		t.Fatalf("exit = %d, want 1", code)
 	}
-	if !strings.Contains(stderr, "Usage:\n  jczl-flow [Options] command <command>\n") {
-		t.Fatalf("stderr = %q, want usage that names jczl-flow", stderr)
+	if !strings.Contains(stderr, "Usage:\n  jacazul-flow [Options] command <command>\n") {
+		t.Fatalf("stderr = %q, want usage that names jacazul-flow", stderr)
 	}
 	if host := filepath.Base(os.Args[0]); strings.Contains(stderr, host) {
 		t.Fatalf("stderr = %q, leaked the host program name %q", stderr, host)

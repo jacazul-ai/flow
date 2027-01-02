@@ -36,7 +36,7 @@ func runFlow(t *testing.T, harness *testharness.Harness, args ...string) (string
 	var output bytes.Buffer
 	streams := flow.Streams{Stdin: strings.NewReader(""), Stdout: &output, Stderr: &output}
 	if code := flow.Run(context.Background(), args, flowEnv(harness), streams); code != 0 {
-		return output.String(), fmt.Errorf("jczl-flow %s: exit status %d", strings.Join(args, " "), code)
+		return output.String(), fmt.Errorf("jacazul-flow %s: exit status %d", strings.Join(args, " "), code)
 	}
 	return output.String(), nil
 }

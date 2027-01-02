@@ -14,17 +14,17 @@ Owner of: reading workflow state, output formats, the cache, and errors.
   `overdue` filter tasks by state; `history` shows what changed.
 
 ```bash
-jczl-flow plan parity 'Define schema' 'Implement store'
-jczl-flow status
-jczl-flow ponder
-jczl-flow tree parity
-jczl-flow blocked
+jacazul-flow plan parity 'Define schema' 'Implement store'
+jacazul-flow status
+jacazul-flow ponder
+jacazul-flow tree parity
+jacazul-flow blocked
 ```
 
 ## Formats
 
 Text is the default conversation format. Use a structured format only when a
-program must parse a complete report; `jczl-flow help <command>` lists the
+program must parse a complete report; `jacazul-flow help <command>` lists the
 formats a report accepts. Full UUIDs are the identity in structured output.
 
 ## Cache
@@ -55,4 +55,4 @@ report.
 | `tree` | Show task dependency markers |
 | `cache` | Inspect or clear derived output cache |
 
-Run `jczl-flow help <command>` for the syntax of each one.
+Run `jacazul-flow help <command>` for the syntax of each one.

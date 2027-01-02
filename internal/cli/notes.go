@@ -19,7 +19,7 @@ type NoteCommand struct {
 // Execute adds an annotation or deletes one by creation timestamp.
 func (cmd *NoteCommand) Execute(args []string) error {
 	if len(args) < 3 {
-		return fmt.Errorf("note requires a task UUID, type, and message\nACTION: Run 'jczl-flow help note'.")
+		return fmt.Errorf("note requires a task UUID, type, and message\nACTION: Run 'jacazul-flow help note'.")
 	}
 
 	store, err := openStore(cmd.appOpts)
@@ -35,7 +35,7 @@ func (cmd *NoteCommand) Execute(args []string) error {
 	kind := strings.TrimSpace(args[1])
 	if isAnnotationDelete(kind) {
 		if len(args) != 3 {
-			return fmt.Errorf("note delete requires one annotation timestamp\nACTION: Run 'jczl-flow notes %s' to list valid timestamps.", cmd.displayID(current.ID))
+			return fmt.Errorf("note delete requires one annotation timestamp\nACTION: Run 'jacazul-flow notes %s' to list valid timestamps.", cmd.displayID(current.ID))
 		}
 		if err := store.DeleteAnnotation(cmd.appOpts.Context(), current.ID, args[2]); err != nil {
 			return err
@@ -77,7 +77,7 @@ type NotesCommand struct {
 // Execute renders annotations with their creation timestamps.
 func (cmd *NotesCommand) Execute(args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("notes requires exactly one task UUID\nACTION: Run 'jczl-flow help notes'.")
+		return fmt.Errorf("notes requires exactly one task UUID\nACTION: Run 'jacazul-flow help notes'.")
 	}
 	format, err := cmd.resolve(cmd.appOpts)
 	if err != nil {
@@ -120,7 +120,7 @@ type ContextCommand struct {
 // Execute renders the task context and dependency-inherited annotations.
 func (cmd *ContextCommand) Execute(args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("context requires exactly one task UUID\nACTION: Run 'jczl-flow help context'.")
+		return fmt.Errorf("context requires exactly one task UUID\nACTION: Run 'jacazul-flow help context'.")
 	}
 	format, err := cmd.resolve(cmd.appOpts)
 	if err != nil {

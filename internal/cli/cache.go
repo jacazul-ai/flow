@@ -16,7 +16,7 @@ func (cmd *CacheCommand) Execute(args []string) error {
 		args = []string{"info"}
 	}
 	if args[0] != "info" && cmd.Format != "" {
-		return fmt.Errorf("cache %s takes no --format: it changes state\nACTION: Use --format only with 'jczl-flow cache info'.", args[0])
+		return fmt.Errorf("cache %s takes no --format: it changes state\nACTION: Use --format only with 'jacazul-flow cache info'.", args[0])
 	}
 	format, err := cmd.resolve(cmd.appOpts)
 	if err != nil && args[0] == "info" {
@@ -48,7 +48,7 @@ func (cmd *CacheCommand) Execute(args []string) error {
 		return nil
 	case "clear":
 		if len(args) > 2 {
-			return fmt.Errorf("cache clear accepts an optional status or ponder scope\nACTION: Run 'jczl-flow cache clear [status|ponder]'.")
+			return fmt.Errorf("cache clear accepts an optional status or ponder scope\nACTION: Run 'jacazul-flow cache clear [status|ponder]'.")
 		}
 		prefix := ""
 		if len(args) == 2 {

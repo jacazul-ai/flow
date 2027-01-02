@@ -188,7 +188,7 @@ func ValidateTaskTitle(title string) error {
 	if length <= TitleMaxLength {
 		return nil
 	}
-	return fmt.Errorf("task title has %d characters; the maximum is %d\nACTION: Shorten it to %d to %d characters, run the command again, then record the rest with 'jczl-flow note <task-uuid> decision \"...\"'.",
+	return fmt.Errorf("task title has %d characters; the maximum is %d\nACTION: Shorten it to %d to %d characters, run the command again, then record the rest with 'jacazul-flow note <task-uuid> decision \"...\"'.",
 		length, TitleMaxLength, TitleTargetLength, TitleWarningLength)
 }
 
@@ -199,7 +199,7 @@ func TaskTitleWarning(title string, shortID string) string {
 	if length <= TitleWarningLength || length > TitleMaxLength {
 		return ""
 	}
-	return fmt.Sprintf("WARNING: task title has %d characters; allowed up to %d, but avoid going over %d\nACTION: Aim for %d to %d characters with 'jczl-flow amend %s description=\"...\"' and record the rest with 'jczl-flow note %s decision \"...\"'.",
+	return fmt.Sprintf("WARNING: task title has %d characters; allowed up to %d, but avoid going over %d\nACTION: Aim for %d to %d characters with 'jacazul-flow amend %s description=\"...\"' and record the rest with 'jacazul-flow note %s decision \"...\"'.",
 		length, TitleMaxLength, TitleWarningLength, TitleTargetLength, TitleWarningLength, shortID, shortID)
 }
 
@@ -212,7 +212,7 @@ func ValidateInitiativeName(name string) error {
 	if length <= TitleMaxLength {
 		return nil
 	}
-	return fmt.Errorf("initiative name has %d characters; the maximum is %d\nACTION: Use a short kebab-case name and record the context with 'jczl-flow goal <initiative> \"...\"'.",
+	return fmt.Errorf("initiative name has %d characters; the maximum is %d\nACTION: Use a short kebab-case name and record the context with 'jacazul-flow goal <initiative> \"...\"'.",
 		length, TitleMaxLength)
 }
 
@@ -223,7 +223,7 @@ func InitiativeNameWarning(name string) string {
 	if length <= TitleWarningLength || length > TitleMaxLength {
 		return ""
 	}
-	return fmt.Sprintf("WARNING: initiative name has %d characters; allowed up to %d, but avoid going over %d\nACTION: Use a short kebab-case name with 'jczl-flow rename <old-name> <new-name>' and record the context with 'jczl-flow goal <initiative> \"...\"'.",
+	return fmt.Sprintf("WARNING: initiative name has %d characters; allowed up to %d, but avoid going over %d\nACTION: Use a short kebab-case name with 'jacazul-flow rename <old-name> <new-name>' and record the context with 'jacazul-flow goal <initiative> \"...\"'.",
 		length, TitleMaxLength, TitleWarningLength)
 }
 

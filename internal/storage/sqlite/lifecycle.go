@@ -22,7 +22,7 @@ func (s *Store) GetTask(ctx context.Context, taskID string) (task.Task, error) {
 func (s *Store) FindTask(ctx context.Context, projectID string, reference string) (task.Task, error) {
 	reference = strings.TrimSpace(reference)
 	if projectID == "" || reference == "" {
-		return task.Task{}, errors.New("project ID and task reference are required\nACTION: Pass a task UUID from 'jczl-flow status'.")
+		return task.Task{}, errors.New("project ID and task reference are required\nACTION: Pass a task UUID from 'jacazul-flow status'.")
 	}
 	matches, err := s.matchTaskIDs(ctx, projectID, reference)
 	if err != nil {
@@ -68,7 +68,7 @@ func (s *Store) matchTaskIDs(ctx context.Context, projectID string, reference st
 }
 
 func taskNotFoundError(reference string) error {
-	return fmt.Errorf("task %q not found\nACTION: Run 'jczl-flow status' to list the tasks of this project.", reference)
+	return fmt.Errorf("task %q not found\nACTION: Run 'jacazul-flow status' to list the tasks of this project.", reference)
 }
 
 func getTask(ctx context.Context, db querier, taskID string) (task.Task, error) {
@@ -267,7 +267,7 @@ func (s *Store) CompleteTask(ctx context.Context, taskID string) error {
 		}
 		if strings.TrimSpace(current.Outcome) == "" {
 			return fmt.Errorf(
-				"task %s cannot be completed without an OUTCOME record\nACTION: Run 'jczl-flow outcome %s <message>' first.",
+				"task %s cannot be completed without an OUTCOME record\nACTION: Run 'jacazul-flow outcome %s <message>' first.",
 				s.uuidDisplay.Format(current.ID), s.uuidDisplay.Format(current.ID),
 			)
 		}
@@ -373,7 +373,7 @@ func (s *Store) DiscardTask(ctx context.Context, taskID string) error {
 func (s *Store) completedTaskError(taskID string, operation string) error {
 	displayID := s.uuidDisplay.Format(taskID)
 	return fmt.Errorf(
-		"task %s is already COMPLETED; cannot %s\nACTION: Use 'jczl-flow amend %s ...' for metadata or 'jczl-flow reopen %s' for more work.",
+		"task %s is already COMPLETED; cannot %s\nACTION: Use 'jacazul-flow amend %s ...' for metadata or 'jacazul-flow reopen %s' for more work.",
 		displayID, operation, displayID, displayID,
 	)
 }

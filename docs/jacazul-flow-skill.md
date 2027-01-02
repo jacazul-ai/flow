@@ -11,7 +11,7 @@ it, and the known gaps. It is tracked by
 
 ## Ownership
 
-`jczl-flow skill` is flow's own hatch: it forges the `jacazul-flow` tree from
+`jacazul-flow skill` is flow's own hatch: it forges the `jacazul-flow` tree from
 the engine's code. The tree is the same for every client.
 
 - `flow` owns the skill content: workflow-domain agent rules such as
@@ -42,19 +42,19 @@ and structured UUID fields are unchanged.
 
 The hub stays short: it is what every session needs. Each reference starts
 with an `Owner of:` line and ends with its commands table and a pointer to
-`jczl-flow help <command>`, which remains the live authority for syntax.
+`jacazul-flow help <command>`, which remains the live authority for syntax.
 
 ## Usage
 
 ```bash
-jczl-flow skill                  # print the SKILL.md hub
-jczl-flow skill --out <dir>      # write the whole tree below <dir>
+jacazul-flow skill                  # print the SKILL.md hub
+jacazul-flow skill --out <dir>      # write the whole tree below <dir>
 ```
 
 `--out` replaces the generated files, removes reference files the skill no
 longer produces, and leaves every other file alone, such as hand-written
 evals. The command never opens workflow storage. Rendered text uses only the
-`jczl-flow` command form, as the registry and the help do.
+`jacazul-flow` command form, as the registry and the help do.
 
 ## Sources
 
@@ -89,7 +89,7 @@ The tests verify that:
 - every visible command appears in its topic's reference and in the index;
 - every mode, annotation kind and alias, title limit, due form, and runtime
   name appears in the reference that owns it;
-- every command uses `jczl-flow`, and no file exposes `jacazul flow`, `TODO`,
+- every command uses `jacazul-flow`, and no file exposes `jacazul flow`, `TODO`,
   or template syntax;
 - schema upgrades are silent when unnecessary, announced before automatic
   application when pending, and rejected when the database is newer;
@@ -114,7 +114,7 @@ diff.
 1. The skill is a complete operating contract with a lean hub. Syntax is
    delegated to `help`; the skill never duplicates the registry's
    prerequisites, effects, and examples.
-2. Onboarding is deterministic: `jczl-flow onboard` renders the pending
+2. Onboarding is deterministic: `jacazul-flow onboard` renders the pending
    session handoff, focus, context, and status or ponder, records native dump
    delivery without acknowledging it, and never starts work. Native dumps use
    fixed Focus, References, Actions, and Notes sections; explicit `session ack`
@@ -191,6 +191,6 @@ is an idempotent no-op, and the due date error names every accepted form.
 
 - Skill behavior evals beside the tree, outside the generated paths, so
   `--out` keeps them. Initial scenarios: closing without an outcome, a
-  blocked next task after `done`, onboard then stop, `jczl-flow` instead
+  blocked next task after `done`, onboard then stop, `jacazul-flow` instead
   of `jacazul flow`, and a plan spec with a tag.
 - The native `PR-REVIEW` mode and its awaiting-review state.

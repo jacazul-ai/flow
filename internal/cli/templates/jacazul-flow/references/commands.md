@@ -2,7 +2,7 @@
 
 Owner of: the index of every command, by topic.
 
-Run `jczl-flow help <command>` for the syntax, prerequisites, effects, and
+Run `jacazul-flow help <command>` for the syntax, prerequisites, effects, and
 examples of any command.
 {% for topic in topic_list %}
 ## [{{ topic.Name|capfirst|safe }}]({{ topic.Name|safe }}.md)

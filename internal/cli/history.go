@@ -17,7 +17,7 @@ type HistoryCommand struct {
 // Execute reads task history or initiative history without mutating state.
 func (cmd *HistoryCommand) Execute(args []string) error {
 	if len(args) != 2 {
-		return fmt.Errorf("history requires an explicit scope and reference\nACTION: Run 'jczl-flow history task <uuid>' or 'jczl-flow history initiative <reference>'.")
+		return fmt.Errorf("history requires an explicit scope and reference\nACTION: Run 'jacazul-flow history task <uuid>' or 'jacazul-flow history initiative <reference>'.")
 	}
 	format, err := cmd.resolve(cmd.appOpts)
 	if err != nil {
