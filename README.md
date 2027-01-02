@@ -116,6 +116,8 @@ The local engine should also be designed so it can connect to a centralized serv
   boundary for parity tests against `tw-flow`.
 - [Contributing](CONTRIBUTING.md): checks to run, and what maintainers need from
   a pull request.
+- [Release notes](docs/release-notes.md): the template every release uses, and
+  how to collect its tickets.
 
 ## Consumer project
 
